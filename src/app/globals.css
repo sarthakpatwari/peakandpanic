@@ -296,8 +296,132 @@
 
 .sector-banking-method strong { color: var(--white); }
 
+.sector-automobiles {
+  background: rgba(1, 9, 7, 0.58);
+}
+
+.auto-sector-heading { margin-bottom: 22px; }
+
+.auto-sector-context {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  margin-bottom: 18px;
+  padding: 14px 18px;
+  border: 1px solid rgba(110, 231, 183, 0.14);
+  border-radius: 12px;
+  background: rgba(4, 18, 15, 0.46);
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.auto-sector-context strong {
+  color: var(--white);
+  font-size: 20px;
+  font-variant-numeric: tabular-nums;
+}
+
+.auto-metric-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  align-items: stretch;
+}
+
+.auto-metric-card { min-height: 410px; }
+
+.auto-change-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin: 12px 0 6px;
+}
+
+.auto-change {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  border: 1px solid rgba(110, 231, 183, 0.1);
+  border-radius: 9px;
+  background: rgba(0, 0, 0, 0.16);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+.auto-change span { color: var(--muted); }
+.auto-change--positive strong { color: var(--highlight); }
+.auto-change--negative strong { color: rgba(238, 244, 242, 0.94); }
+.auto-change--neutral strong { color: #c8d9d2; }
+.auto-mini-trend { margin-top: 14px; }
+.auto-mini-trend svg { height: 72px; }
+.auto-mini-trend circle { fill: var(--highlight); stroke: none; }
+.auto-trend-label {
+  grid-column: 1 / -1;
+  margin-bottom: 2px;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 650;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.auto-metric-card--unavailable {
+  border-color: rgba(167, 187, 179, 0.14);
+  background: rgba(4, 14, 12, 0.58);
+}
+
+.auto-unavailable-value {
+  color: rgba(238, 244, 242, 0.78);
+  font-size: clamp(25px, 2.4vw, 35px);
+}
+
+.auto-methodology {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 22px;
+  margin-top: 24px;
+}
+
+.auto-methodology p,
+.auto-coverage-note {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.auto-methodology p {
+  padding-left: 14px;
+  border-left: 1px solid rgba(110, 231, 183, 0.28);
+}
+
+.auto-coverage-note {
+  max-width: 82ch;
+  margin-top: 18px;
+}
+
+.auto-comparison-note {
+  max-width: 82ch;
+  margin-top: 20px;
+  padding: 16px 18px;
+  border: 1px solid rgba(110, 231, 183, 0.14);
+  border-radius: 12px;
+  background: rgba(4, 18, 15, 0.44);
+}
+
+.auto-comparison-note strong { color: var(--white); }
+.auto-comparison-note p {
+  margin-top: 5px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
 @media (max-width: 1000px) {
   .sector-metric-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .auto-metric-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (max-width: 600px) {
@@ -305,10 +429,14 @@
   .snapshot .glass { min-height: 0; }
   .financial-value__number { font-size: clamp(36px, 12vw, 48px); }
   .sector-metric-grid,
-  .sector-banking-method { grid-template-columns: minmax(0, 1fr); }
+  .sector-banking-method,
+  .auto-metric-grid,
+  .auto-methodology { grid-template-columns: minmax(0, 1fr); }
   .sector-metric-card { padding: 20px; }
+  .auto-metric-card { min-height: 0; }
   .sector-metric-value { font-size: clamp(30px, 10vw, 40px); }
   .sector-history-table table { min-width: 680px; }
+  .auto-sector-context { align-items: flex-start; flex-direction: column; }
 }
 
 /* ================= Sector Pulse ================= */

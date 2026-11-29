@@ -5,6 +5,7 @@ import Footer from "@/components/common/Footer";
 import ExternalLinkIcon from "@/components/common/ExternalLinkIcon";
 import { displayDate, displayTimestamp } from "@/lib/display-date";
 import sectorData from "../../../sector-data.json";
+import autoData from "../../../auto-sector-data.json";
 
 export const metadata: Metadata = {
   title: "Sector Pulse | Peak and Panic",
@@ -16,6 +17,31 @@ type Indicator = {
   name: string; unit: string; frequency: string; comparisonBasis: string; classification: string; sourceName: string;
   current: HistoryPoint & { verifiedAt: string }; history: HistoryPoint[];
 };
+
+type AutoPoint = {
+  reportingPeriod: string;
+  available?: boolean;
+  status?: string;
+  registrations: number | null;
+  momChange?: number;
+  yoyChange?: number;
+  publicationDate?: string;
+  sourceUrl?: string;
+};
+
+type AutoCategory = {
+  name: string;
+  unit: string;
+  classification: string;
+  current: AutoPoint;
+  previousMonthComparable: AutoPoint;
+  previousYearComparable: AutoPoint;
+  momChange: number;
+  yoyChange: number;
+  history: AutoPoint[];
+};
+
+const autoCategoryOrder = ["passengerVehicles", "twoWheelers", "threeWheelers", "commercialVehicles", "tractors"] as const;
 
 const drivers = [
   { name: "Credit", description: "Funding availability and system liquidity.", sectors: "Banking · Real estate · Consumer" },
@@ -61,6 +87,60 @@ function MiniTrend({ indicator }: { indicator: Indicator }) {
   );
 }
 
+function formatMonth(period: string) {
+  const match = /^(\d{4})-(\d{2})$/.exec(period);
+  if (!match) return "Unavailable";
+  const month = Number(match[2]);
+  if (month < 1 || month > 12) return "Unavailable";
+  return `${["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"][month - 1]} ${match[1]}`;
+}
+
+function changeDirection(value: number) {
+  if (value > 0) return "positive";
+  if (value < 0) return "negative";
+  return "neutral";
+}
+
+function formatChange(value: number) {
+  if (!Number.isFinite(value)) return "Unavailable";
+  return `${value > 0 ? "+" : ""}${value.toFixed(2)}%`;
+}
+
+function AutoTrend({ category }: { category: AutoCategory }) {
+  const points = category.history.filter((point) => point.available !== false && Number.isFinite(point.registrations));
+  if (points.length < 2) return <p className="sector-trend-unavailable">Trend unavailable — fewer than two compatible observations.</p>;
+  const values = points.map((point) => point.registrations as number);
+  const min = Math.min(...values);
+  const span = Math.max(...values) - min || 1;
+  const coordinates = category.history.map((point, index) => point.available === false || !Number.isFinite(point.registrations) ? null : {
+    point,
+    x: index / (category.history.length - 1) * 100,
+    y: 38 - (((point.registrations as number) - min) / span) * 32,
+  });
+  const segments: Array<Array<{ x: number; y: number }>> = [];
+  let segment: Array<{ x: number; y: number }> = [];
+  for (const coordinate of coordinates) {
+    if (coordinate) segment.push(coordinate);
+    else if (segment.length) { segments.push(segment); segment = []; }
+  }
+  if (segment.length) segments.push(segment);
+  const descriptionId = `auto-${category.name.replace(/\W/g, "-")}-description`;
+  const complete = category.history.length === 12 && category.history.every((point) => point.available === true);
+  return (
+    <div className="sector-mini-trend auto-mini-trend">
+      <p className="auto-trend-label">{complete ? "12-month trend" : "Available monthly history"}</p>
+      <svg viewBox="0 0 100 44" role="img" aria-label={`${category.name} official FADA retail history`} aria-describedby={descriptionId} preserveAspectRatio="none">
+        <desc id={descriptionId}>{points.length} available observations across the calendar span from {formatMonth(category.history[0].reportingPeriod)} to {formatMonth(category.history.at(-1)?.reportingPeriod ?? "")}. Gaps are not connected.</desc>
+        {segments.map((line, index) => line.length > 1
+          ? <polyline key={index} points={line.map((coordinate) => `${coordinate.x},${coordinate.y}`).join(" ")} vectorEffect="non-scaling-stroke" />
+          : <circle key={index} cx={line[0].x} cy={line[0].y} r="1.4" vectorEffect="non-scaling-stroke" />)}
+      </svg>
+      <span>{formatMonth(category.history[0].reportingPeriod)}</span>
+      <span>{formatMonth(category.history.at(-1)?.reportingPeriod ?? "")}</span>
+    </div>
+  );
+}
+
 export default function SectorPulsePage() {
   const sectors = sectorData.sectors;
   const indicatorCount = sectors.reduce((total, sector) => total + sector.indicators.length, 0);
@@ -68,6 +148,10 @@ export default function SectorPulsePage() {
   const indicators = banking?.indicators as Record<string, Indicator> | undefined;
   const liveIndicators = indicators ? Object.values(indicators) : [];
   const observationCount = liveIndicators.reduce((total, indicator) => total + indicator.history.length, 0);
+  const automobileCategories = autoData.status === "live"
+    ? autoCategoryOrder.map((key) => autoData.categories[key] as unknown as AutoCategory)
+    : [];
+  const automobileHistoryCount = automobileCategories.reduce((total, category) => total + category.history.length, 0);
 
   return (
     <div className="page sector-pulse-page">
@@ -85,9 +169,9 @@ export default function SectorPulsePage() {
               <dl className="sector-stat-list">
                 <div><dt>Sectors mapped</dt><dd>{sectors.length}</dd></div>
                 <div><dt>Indicators mapped</dt><dd>{indicatorCount}</dd></div>
-                <div><dt>Sectors live</dt><dd className="sector-state">1</dd></div>
+                <div><dt>Sectors live</dt><dd className="sector-state">2</dd></div>
               </dl>
-              <p className="sector-summary-note">Banking is connected to official RBI releases. Other sectors remain integration pending.</p>
+              <p className="sector-summary-note">Banking and Automobiles are connected to official RBI and FADA releases. Other sectors remain integration pending.</p>
             </aside>
           </div>
         </section>
@@ -115,9 +199,9 @@ export default function SectorPulsePage() {
                   </article>
                 ))}
               </div>
-              <details className="sector-history-disclosure">
-                <summary><span>View full banking history</span><span>{observationCount} observations</span></summary>
-                <div className="table-wrap sector-history-table">
+              <details className="sector-history-disclosure" id="banking-history">
+                <summary aria-controls="banking-history-table"><span>View full banking history</span><span>{observationCount} observations</span></summary>
+                <div className="table-wrap sector-history-table" id="banking-history-table">
                   <table>
                     <caption>Official and derived Banking sector history represented in the trend charts</caption>
                     <thead><tr><th>Indicator</th><th>Period</th><th>Value</th><th>Classification</th><th>Published</th></tr></thead>
@@ -135,9 +219,80 @@ export default function SectorPulsePage() {
           </div>
         </section>
 
+        <section className="sector-section sector-automobiles" aria-labelledby="automobiles-title">
+          <div className="wrap">
+            <div className="sector-section-heading auto-sector-heading">
+              <p className="eyebrow">Live official data</p>
+              <h2 id="automobiles-title">Automobiles</h2>
+              <p>Monthly retail registrations reported by FADA from VAHAN data. These are registrations, not manufacturer wholesale dispatches.</p>
+            </div>
+            {automobileCategories.length ? <>
+              <aside className="auto-sector-context" aria-label="Automobile reporting context">
+                <span>Total vehicle retail · {formatMonth(autoData.currentPeriod)}</span>
+                <strong>{formatIndianNumber(autoData.categories.totalVehicleRetail.current.registrations)}</strong>
+                <span>MoM {formatChange(autoData.categories.totalVehicleRetail.momChange)} · YoY {formatChange(autoData.categories.totalVehicleRetail.yoyChange)}</span>
+              </aside>
+              <div className="auto-metric-grid">
+                {automobileCategories.map((category) => (
+                  <article className="sector-metric-card auto-metric-card" key={category.name}>
+                    <div className="sector-metric-heading"><h3>{category.name}</h3><span>Official</span></div>
+                    <p className="sector-metric-value">{formatIndianNumber(category.current.registrations as number, 0)}</p>
+                    <div className="auto-change-grid">
+                      <p className={`auto-change auto-change--${changeDirection(category.momChange)}`}><span>MoM</span><strong>{formatChange(category.momChange)}</strong></p>
+                      <p className={`auto-change auto-change--${changeDirection(category.yoyChange)}`}><span>YoY</span><strong>{formatChange(category.yoyChange)}</strong></p>
+                    </div>
+                    <p className="sector-metric-period">{formatMonth(category.current.reportingPeriod)} · Retail registrations</p>
+                    <AutoTrend category={category} />
+                    <div className="sector-metric-source">
+                      <a className="source-link" href={autoData.sourceUrl} target="_blank" rel="noopener noreferrer">FADA source <ExternalLinkIcon /></a>
+                      <span>Published {displayDate(autoData.publicationDate)}</span>
+                      <span>Verified {displayTimestamp(autoData.verifiedAt)}</span>
+                    </div>
+                  </article>
+                ))}
+                <article className="sector-metric-card auto-metric-card auto-metric-card--unavailable">
+                  <div className="sector-metric-heading"><h3>EV penetration</h3><span>Derived</span></div>
+                  <p className="sector-metric-value auto-unavailable-value">Unavailable</p>
+                  <p className="sector-metric-period">No compatible exact monthly numerator</p>
+                  <p className="sector-trend-unavailable">FADA’s release does not provide an exact monthly EV registration count compatible with the monthly total. No estimate is substituted.</p>
+                  <div className="sector-metric-source">
+                    <a className="source-link" href={autoData.sourceUrl} target="_blank" rel="noopener noreferrer">FADA source <ExternalLinkIcon /></a>
+                    <span>Published {displayDate(autoData.publicationDate)}</span>
+                    <span>Verified {displayTimestamp(autoData.verifiedAt)}</span>
+                  </div>
+                </article>
+              </div>
+              <details className="sector-history-disclosure auto-history-disclosure" id="automobile-history">
+                <summary aria-controls="automobile-history-table"><span>View full automobile history</span><span>{automobileHistoryCount} observations</span></summary>
+                <div className="table-wrap sector-history-table" id="automobile-history-table">
+                  <table>
+                    <caption>Official FADA monthly automobile retail history represented in the trend charts</caption>
+                    <thead><tr><th>Reporting month</th><th>Category</th><th>Retail registrations</th><th>MoM</th><th>YoY</th><th>Status</th><th>Source</th></tr></thead>
+                    <tbody>{automobileCategories.flatMap((category) => category.history.map((point) => (
+                      <tr key={`${category.name}-${point.reportingPeriod}`}><td>{formatMonth(point.reportingPeriod)}</td><td>{category.name}</td><td>{point.available === false ? "Unavailable" : formatIndianNumber(point.registrations as number, 0)}</td><td>{point.momChange == null ? "Unavailable" : formatChange(point.momChange)}</td><td>{point.yoyChange == null ? "Unavailable" : formatChange(point.yoyChange)}</td><td>{point.status === "official-comparable" ? "Official comparable" : point.available === false ? "Unavailable" : "Official"}</td><td>{point.available === false ? "—" : <a className="source-link" href={point.sourceUrl ?? autoData.sourceUrl} target="_blank" rel="noopener noreferrer">FADA <ExternalLinkIcon /></a>}</td></tr>
+                    )))}</tbody>
+                  </table>
+                </div>
+              </details>
+              <div className="auto-methodology">
+                <p>FADA represents retail registrations, not manufacturer wholesale dispatches.</p>
+                <p>Registration timing can differ from the actual purchase date.</p>
+                <p>Month-on-month comparisons may be affected by festivals and differing month lengths.</p>
+                <p>Year-on-year comparisons can be distorted by festive-calendar shifts and base effects.</p>
+                <p>EV penetration is derived only when compatible EV and total registrations are available for the same period.</p>
+              </div>
+              <aside className="auto-comparison-note" aria-label="FADA comparison-value disclosure">
+                <strong>About comparable values</strong>
+                <p>January 2026 is an official same-category comparator from FADA’s February release, so no January MoM or YoY is shown. FADA’s October 2026 release restates its October 2025 comparison values; headline YoY uses those current-release comparators while the original October release remains preserved separately.</p>
+              </aside>
+              <p className="auto-coverage-note">{autoData.coverageDisclaimer}</p>
+            </> : <p className="sector-data-unavailable">Automobile data is unavailable. No substitute values are shown.</p>}
+          </div>
+        </section>
+
         <section className="sector-section" aria-labelledby="drivers-title"><div className="wrap"><div className="sector-section-heading"><p className="eyebrow">Cross-sector lens</p><h2 id="drivers-title">Five forces connect the signals.</h2><p>No sector moves alone. These lenses connect releases without collapsing them into an unverified score.</p></div><div className="driver-grid">{drivers.map((driver) => <article className="driver-card" key={driver.name}><h3>{driver.name}</h3><p>{driver.description}</p><span>{driver.sectors}</span></article>)}</div></div></section>
 
-        <section className="sector-section sector-register" aria-labelledby="register-title"><div className="wrap"><div className="sector-section-heading"><p className="eyebrow">Coverage register</p><h2 id="register-title">The indicators behind each sector.</h2><p>Open a sector to see its planned series, update frequency and primary source owner.</p></div><div className="sector-register-grid">{sectors.map((sector) => <details className="sector-register-card" key={sector.id}><summary><span className="sector-card-title"><strong>{sector.name}</strong><span>{sector.description}</span></span><span className="sector-card-count">{sector.id === banking?.id ? "Live" : `${sector.indicators.length} indicators`}</span></summary><div className="sector-card-body"><div className="sector-source-row" aria-label="Primary sources">{sector.sources.map((source) => <span key={source}>{source}</span>)}</div><div className="sector-indicator-list" role="list">{sector.indicators.map((indicator) => <div className="sector-indicator" role="listitem" key={`${sector.id}-${indicator.name}`}><strong>{indicator.name}</strong><span>{indicator.frequency}</span><small>{sector.id === banking?.id ? "Live · official RBI" : "Integration pending"}</small></div>)}</div>{"relatedRoute" in sector && sector.relatedRoute ? <Link className="sector-related-link" href={sector.relatedRoute}>Open the validated Fiscal Tracker</Link> : null}</div></details>)}</div></div></section>
+        <section className="sector-section sector-register" aria-labelledby="register-title"><div className="wrap"><div className="sector-section-heading"><p className="eyebrow">Coverage register</p><h2 id="register-title">The indicators behind each sector.</h2><p>Open a sector to see its planned series, update frequency and primary source owner.</p></div><div className="sector-register-grid">{sectors.map((sector) => <details className="sector-register-card" key={sector.id}><summary><span className="sector-card-title"><strong>{sector.name}</strong><span>{sector.description}</span></span><span className="sector-card-count">{sector.id === banking?.id || sector.id === "automobiles" ? "Live" : `${sector.indicators.length} indicators`}</span></summary><div className="sector-card-body"><div className="sector-source-row" aria-label="Primary sources">{sector.sources.map((source) => <span key={source}>{source}</span>)}</div><div className="sector-indicator-list" role="list">{sector.indicators.map((indicator) => <div className="sector-indicator" role="listitem" key={`${sector.id}-${indicator.name}`}><strong>{indicator.name}</strong><span>{indicator.frequency}</span><small>{sector.id === banking?.id ? "Live · official RBI" : sector.id === "automobiles" ? "Live · official FADA" : "Integration pending"}</small></div>)}</div>{"relatedRoute" in sector && sector.relatedRoute ? <Link className="sector-related-link" href={sector.relatedRoute}>Open the validated Fiscal Tracker</Link> : null}</div></details>)}</div></div></section>
 
         <section className="sector-section sector-method" aria-labelledby="method-title"><div className="wrap sector-method__layout"><div className="sector-section-heading"><p className="eyebrow">Data standard</p><h2 id="method-title">Designed to fail honestly.</h2><p>A delayed release never becomes a made-up reading. Last validated observations remain attached to their actual reporting periods.</p></div><div className="sector-method-list"><article><span>01</span><div><h3>Actual</h3><p>Published by the named official source.</p></div></article><article><span>02</span><div><h3>Derived</h3><p>Calculated only from compatible validated observations, with the method disclosed.</p></div></article><article><span>03</span><div><h3>Unavailable</h3><p>Shown when identity, period, units or reconciliation cannot be verified.</p></div></article></div></div></section>
       </main>

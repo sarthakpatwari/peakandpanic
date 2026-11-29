@@ -44,51 +44,48 @@
       "name": "Automobiles",
       "description": "Demand and transition signals across vehicle categories, channels and powertrains.",
       "sources": [
-        "SIAM",
-        "FADA",
-        "Vahan",
-        "MoRTH"
+        "FADA"
       ],
       "indicators": [
         {
           "name": "Passenger-vehicle sales",
           "frequency": "Monthly",
-          "source": "SIAM / FADA"
+          "source": "FADA Vehicle Retail Data"
         },
         {
           "name": "Two-wheeler sales",
           "frequency": "Monthly",
-          "source": "SIAM / FADA"
+          "source": "FADA Vehicle Retail Data"
         },
         {
           "name": "Three-wheeler sales",
           "frequency": "Monthly",
-          "source": "SIAM / FADA"
+          "source": "FADA Vehicle Retail Data"
         },
         {
           "name": "Commercial-vehicle sales",
           "frequency": "Monthly",
-          "source": "SIAM / FADA"
+          "source": "FADA Vehicle Retail Data"
         },
         {
           "name": "Tractor sales",
           "frequency": "Monthly",
-          "source": "Company filings / industry releases"
+          "source": "FADA Vehicle Retail Data"
         },
         {
           "name": "Electric-vehicle penetration",
           "frequency": "Monthly",
-          "source": "Vahan / MoRTH"
+          "source": "Derived only from compatible FADA registrations"
         },
         {
           "name": "Month-on-month sales growth",
           "frequency": "Monthly",
-          "source": "Derived from validated sales"
+          "source": "Derived from validated FADA retail registrations"
         },
         {
           "name": "Year-on-year sales growth",
           "frequency": "Monthly",
-          "source": "Derived from validated sales"
+          "source": "Derived from validated FADA retail registrations"
         }
       ]
     },

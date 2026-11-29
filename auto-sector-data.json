@@ -1,0 +1,981 @@
+{
+  "schemaVersion": 1,
+  "sectorId": "automobiles",
+  "status": "live",
+  "currentPeriod": "2026-10",
+  "publicationDate": "2026-11-06",
+  "fetchedAt": "2026-11-29T06:22:15.779Z",
+  "verifiedAt": "2026-11-29T06:22:15.779Z",
+  "sourceName": "Federation of Automobile Dealers Associations — VAHAN vehicle retail data",
+  "sourceUrl": "https://www.fada.in/images/press-release/16aed49cca8e14FADA_Press_Release_Oct_26.pdf",
+  "coverageDisclaimer": "Disclaimer: 1- Vehicle Retail Data has been collated as on 04.11.26 in collaboration with Ministry of Road Transport & Highways, Government of India and has been gathered from 1,468 out of 1,469 RTOs. 2- Commercial Vehicle is subdivided in the following manner a. LCV – Light Commercial Vehicle (incl. Passenger & Goods Vehicle) b. MCV – Medium Commercial Vehicle (incl. Passenger & Goods Vehicle) c. HCV – Heavy Commercial Vehicle (incl. Passenger & Goods Vehicle) 3- 3-Wheeler is sub-divided in the following manner a. E-Rickshaw – Passenger b. E-Rickshaw – Goods c. 3-Wheeler – Goods d. 3-Wheeler – Passenger e. 3-Wheeler – Personal 4- For the month of Oct’26, Vehicle Registration Data for 3W, CV and Trac categories are not available for Telangana (TS) 5- Period Considered for Navaratri – From 1st Navratri till Dussehra a. Navratri'26 – 11th Oct'26 – 20th Oct'26 b. Navratri'25 - 22nd Sep'25 - 02nd Oct'25 c. Navratri'24 - 3rd Oct'24 - 12th Oct'24",
+  "categories": {
+    "passengerVehicles": {
+      "name": "Passenger vehicles",
+      "unit": "registrations",
+      "classification": "official",
+      "current": {
+        "category": "passengerVehicles",
+        "reportingPeriod": "2026-10",
+        "registrations": 507768,
+        "publicationDate": "2026-11-06",
+        "sourceUrl": "https://www.fada.in/images/press-release/16aed49cca8e14FADA_Press_Release_Oct_26.pdf",
+        "fetchedAt": "2026-11-29T06:22:15.779Z",
+        "verifiedAt": "2026-11-29T06:22:15.779Z"
+      },
+      "previousMonthComparable": {
+        "category": "passengerVehicles",
+        "reportingPeriod": "2026-09",
+        "registrations": 427213,
+        "sourceUrl": "https://www.fada.in/images/press-release/16aed49cca8e14FADA_Press_Release_Oct_26.pdf",
+        "basis": "comparison-column-in-current-release",
+        "directReleaseRegistrations": 427213,
+        "directReleaseSourceUrl": "https://www.fada.in/images/press-release/16ac46ad2e0388FADA%20Releases%20September%202026%20Vehicle%20Retail%20Data.pdf",
+        "reconcilesWithDirectRelease": true
+      },
+      "previousYearComparable": {
+        "category": "passengerVehicles",
+        "reportingPeriod": "2025-10",
+        "registrations": 592032,
+        "sourceUrl": "https://www.fada.in/images/press-release/16aed49cca8e14FADA_Press_Release_Oct_26.pdf",
+        "basis": "comparison-column-in-current-release",
+        "directReleaseRegistrations": 557373,
+        "directReleaseSourceUrl": "https://www.fada.in/images/press-release/1690d68d7a2e6cFADA%20releases%20October%202025%20&%2042-Days%20Festive%20Vehicle%20Retail%20Data.pdf",
+        "reconcilesWithDirectRelease": false
+      },
+      "momChange": 18.855933691156412,
+      "yoyChange": -14.233014431652347,
+      "reportedMomChange": 18.86,
+      "reportedYoyChange": -14.23,
+      "history": [
+        {
+          "reportingPeriod": "2025-11",
+          "available": true,
+          "registrations": 394152,
+          "momChange": -28.882698095368696,
+          "yoyChange": 19.710982132281263,
+          "status": "official",
+          "publicationDate": "2025-12-07",
+          "sourceUrl": "https://www.fada.in/images/press-release/1693661428b2e7FADA%20releases%20November%202025%20Vehicle%20Retail%20Data.pdf"
+        },
+        {
+          "reportingPeriod": "2025-12",
+          "available": true,
+          "registrations": 379671,
+          "momChange": -4.240282685512364,
+          "yoyChange": 26.64185003952648,
+          "status": "official",
+          "publicationDate": "2026-01-06",
+          "sourceUrl": "https://www.fada.in/images/press-release/1695cc82c07602FADA%20releases%20CY%202025%20and%20December%202025%20Vehicle%20Retail%20Data.pdf"
+        },
+        {
+          "reportingPeriod": "2026-01",
+          "available": true,
+          "registrations": 513475,
+          "momChange": null,
+          "yoyChange": null,
+          "status": "official-comparable",
+          "publicationDate": "2026-03-05",
+          "sourceUrl": "https://www.fada.in/images/press-release/169a8f8bd834feFADA%20releases%20February%202026%20Vehicle%20Retail%20Data.pdf"
+        },
+        {
+          "reportingPeriod": "2026-02",
+          "available": true,
+          "registrations": 394768,
+          "momChange": -23.118360192803934,
+          "yoyChange": 26.117917671677084,
+          "status": "official",
+          "publicationDate": "2026-03-05",
+          "sourceUrl": "https://www.fada.in/images/press-release/169a8f8bd834feFADA%20releases%20February%202026%20Vehicle%20Retail%20Data.pdf"
+        },
+        {
+          "reportingPeriod": "2026-03",
+          "available": true,
+          "registrations": 440144,
+          "momChange": 11.494346046285408,
+          "yoyChange": 21.484720014131774,
+          "status": "official",
+          "publicationDate": "2026-04-06",
+          "sourceUrl": "https://www.fada.in/images/press-release/169d329fc83770FADA%20releases%20FY%202026%20and%20March%202026%20Vehicle%20Retail%20Data.pdf"
+        },
+        {
+          "reportingPeriod": "2026-04",
+          "available": true,
+          "registrations": 407355,
+          "momChange": -7.449607401214154,
+          "yoyChange": 12.210352920435884,
+          "status": "official",
+          "publicationDate": "2026-05-05",
+          "sourceUrl": "https://www.fada.in/images/press-release/169f9644078df6FADA%20Releases%20April%202026%20Vehicle%20Retail%20Data.pdf"
+        },
+        {
+          "reportingPeriod": "2026-05",
+          "available": true,
+          "registrations": 402591,
+          "momChange": -6.097720264779561,
+          "yoyChange": 23.246167221786827,
+          "status": "official",
+          "publicationDate": "2026-06-08",
+          "sourceUrl": "https://www.fada.in/images/press-release/16a26372eac5e2FADA%20Releases%20May%202026%20Vehicle%20Retail%20Data.pdf"
+        },
+        {
+          "reportingPeriod": "2026-06",
+          "available": true,
+          "registrations": 410853,
+          "momChange": 2.0522068302570196,
+          "yoyChange": 28.627916296194257,
+          "status": "official",
+          "publicationDate": "2026-07-06",
+          "sourceUrl": "https://www.fada.in/images/press-release/16a74145d12b0dFADA%20Releases%20June%202026%20Vehicle%20Retail%20Data.pdf"
+        },
+        {
+          "reportingPeriod": "2026-07",
+          "available": true,
+          "registrations": 416555,
+          "momChange": -1.680997552380703,
+          "yoyChange": 19.126672271887536,
+          "status": "official",
+          "publicationDate": "2026-08-06",
+          "sourceUrl": "https://www.fada.in/images/press-release/16a7445b80cd73FADA%20Releases%20July%202026%20Vehicle%20Retail%20Data.pdf"
+        },
+        {
+          "reportingPeriod": "2026-08",
+          "available": true,
+          "registrations": 402398,
+          "momChange": -3.398590822340386,
+          "yoyChange": 16.142904972465,
+          "status": "official",
+          "publicationDate": "2026-09-07",
+          "sourceUrl": "https://www.fada.in/images/press-release/16a9e2ff1d6502FADA%20Releases%20August%202026%20Vehicle%20Retail%20Data.pdf"
+        },
+        {
+          "reportingPeriod": "2026-09",
+          "available": true,
+          "registrations": 427213,
+          "momChange": 6.166780152982865,
+          "yoyChange": 32.10417111175017,
+          "status": "official",
+          "publicationDate": "2026-10-06",
+          "sourceUrl": "https://www.fada.in/images/press-release/16ac46ad2e0388FADA%20Releases%20September%202026%20Vehicle%20Retail%20Data.pdf"
+        },
+        {
+          "reportingPeriod": "2026-10",
+          "available": true,
+          "registrations": 507768,
+          "momChange": 18.855933691156412,
+          "yoyChange": -14.233014431652347,
+          "status": "official",
+          "publicationDate": "2026-11-06",
+          "sourceUrl": "https://www.fada.in/images/press-release/16aed49cca8e14FADA_Press_Release_Oct_26.pdf"
+        }
+      ]
+    },
+    "twoWheelers": {
+      "name": "Two-wheelers",
+      "unit": "registrations",
+      "classification": "official",
+      "current": {
+        "category": "twoWheelers",
+        "reportingPeriod": "2026-10",
+        "registrations": 2321419,
+        "publicationDate": "2026-11-06",
+        "sourceUrl": "https://www.fada.in/images/press-release/16aed49cca8e14FADA_Press_Release_Oct_26.pdf",
+        "fetchedAt": "2026-11-29T06:22:15.779Z",
+        "verifiedAt": "2026-11-29T06:22:15.779Z"
+      },
+      "previousMonthComparable": {
+        "category": "twoWheelers",
+        "reportingPeriod": "2026-09",
+        "registrations": 1790188,
+        "sourceUrl": "https://www.fada.in/images/press-release/16aed49cca8e14FADA_Press_Release_Oct_26.pdf",
+        "basis": "comparison-column-in-current-release",
+        "directReleaseRegistrations": 1790188,
+        "directReleaseSourceUrl": "https://www.fada.in/images/press-release/16ac46ad2e0388FADA%20Releases%20September%202026%20Vehicle%20Retail%20Data.pdf",
+        "reconcilesWithDirectRelease": true
+      },
+      "previousYearComparable": {
+        "category": "twoWheelers",
+        "reportingPeriod": "2025-10",
+        "registrations": 3239949,
+        "sourceUrl": "https://www.fada.in/images/press-release/16aed49cca8e14FADA_Press_Release_Oct_26.pdf",
+        "basis": "comparison-column-in-current-release",
+        "directReleaseRegistrations": 3149846,
+        "directReleaseSourceUrl": "https://www.fada.in/images/press-release/1690d68d7a2e6cFADA%20releases%20October%202025%20&%2042-Days%20Festive%20Vehicle%20Retail%20Data.pdf",
+        "reconcilesWithDirectRelease": false
+      },
+      "momChange": 29.674592836059666,
+      "yoyChange": -28.350137610190774,
+      "reportedMomChange": 29.67,
+      "reportedYoyChange": -28.35,
+      "history": [
+        {
+          "reportingPeriod": "2025-11",
+          "available": true,
+          "registrations": 2546184,
+          "momChange": -19.16480996213783,
+          "yoyChange": -3.0991198488973137,
+          "status": "official",
+          "publicationDate": "2025-12-07",
+          "sourceUrl": "https://www.fada.in/images/press-release/1693661428b2e7FADA%20releases%20November%202025%20Vehicle%20Retail%20Data.pdf"
+        },
+        {
+          "reportingPeriod": "2025-12",
+          "available": true,
+          "registrations": 1316891,
+          "momChange": -48.279817955026026,
+          "yoyChange": 9.50365873939798,
+          "status": "official",
+          "publicationDate": "2026-01-06",
+          "sourceUrl": "https://www.fada.in/images/press-release/1695cc82c07602FADA%20releases%20CY%202025%20and%20December%202025%20Vehicle%20Retail%20Data.pdf"
+        },
+        {
+          "reportingPeriod": "2026-01",
+          "available": true,
+          "registrations": 1852870,
+          "momChange": null,
+          "yoyChange": null,
+          "status": "official-comparable",
+          "publicationDate": "2026-03-05",
+          "sourceUrl": "https://www.fada.in/images/press-release/169a8f8bd834feFADA%20releases%20February%202026%20Vehicle%20Retail%20Data.pdf"
+        },
+        {
+          "reportingPeriod": "2026-02",
+          "available": true,
+          "registrations": 1700505,
+          "momChange": -8.223188890747867,
+          "yoyChange": 25.022883421374775,
+          "status": "official",
+          "publicationDate": "2026-03-05",
+          "sourceUrl": "https://www.fada.in/images/press-release/169a8f8bd834feFADA%20releases%20February%202026%20Vehicle%20Retail%20Data.pdf"
+        },
+        {
+          "reportingPeriod": "2026-03",
+          "available": true,
+          "registrations": 1951006,
+          "momChange": 14.730976974486998,
+          "yoyChange": 28.681594829007693,
+          "status": "official",
+          "publicationDate": "2026-04-06",
+          "sourceUrl": "https://www.fada.in/images/press-release/169d329fc83770FADA%20releases%20FY%202026%20and%20March%202026%20Vehicle%20Retail%20Data.pdf"
+        },
+        {
+          "reportingPeriod": "2026-04",
+          "available": true,
+          "registrations": 1916258,
+          "momChange": -1.7810298891956289,
+          "yoyChange": 13.011031835804566,
+          "status": "official",
+          "publicationDate": "2026-05-05",
+          "sourceUrl": "https://www.fada.in/images/press-release/169f9644078df6FADA%20Releases%20April%202026%20Vehicle%20Retail%20Data.pdf"
+        },
+        {
+          "reportingPeriod": "2026-05",
+          "available": true,
+          "registrations": 1844947,
+          "momChange": -7.190269437657482,
+          "yoyChange": 7.5406524087175075,
+          "status": "official",
+          "publicationDate": "2026-06-08",
+          "sourceUrl": "https://www.fada.in/images/press-release/16a26372eac5e2FADA%20Releases%20May%202026%20Vehicle%20Retail%20Data.pdf"
+        },
+        {
+          "reportingPeriod": "2026-06",
+          "available": true,
+          "registrations": 1828458,
+          "momChange": -0.8937384109137025,
+          "yoyChange": 21.22014508299643,
+          "status": "official",
+          "publicationDate": "2026-07-06",
+          "sourceUrl": "https://www.fada.in/images/press-release/16a74145d12b0dFADA%20Releases%20June%202026%20Vehicle%20Retail%20Data.pdf"
+        },
+        {
+          "reportingPeriod": "2026-07",
+          "available": true,
+          "registrations": 1818289,
+          "momChange": -1.258295048494129,
+          "yoyChange": 28.250199080666995,
+          "status": "official",
+          "publicationDate": "2026-08-06",
+          "sourceUrl": "https://www.fada.in/images/press-release/16a7445b80cd73FADA%20Releases%20July%202026%20Vehicle%20Retail%20Data.pdf"
+        },
+        {
+          "reportingPeriod": "2026-08",
+          "available": true,
+          "registrations": 1714610,
+          "momChange": -5.702008866577312,
+          "yoyChange": 19.690451276302113,
+          "status": "official",
+          "publicationDate": "2026-09-07",
+          "sourceUrl": "https://www.fada.in/images/press-release/16a9e2ff1d6502FADA%20Releases%20August%202026%20Vehicle%20Retail%20Data.pdf"
+        },
+        {
+          "reportingPeriod": "2026-09",
+          "available": true,
+          "registrations": 1790188,
+          "momChange": 4.407882842162358,
+          "yoyChange": 33.08434059173937,
+          "status": "official",
+          "publicationDate": "2026-10-06",
+          "sourceUrl": "https://www.fada.in/images/press-release/16ac46ad2e0388FADA%20Releases%20September%202026%20Vehicle%20Retail%20Data.pdf"
+        },
+        {
+          "reportingPeriod": "2026-10",
+          "available": true,
+          "registrations": 2321419,
+          "momChange": 29.674592836059666,
+          "yoyChange": -28.350137610190774,
+          "status": "official",
+          "publicationDate": "2026-11-06",
+          "sourceUrl": "https://www.fada.in/images/press-release/16aed49cca8e14FADA_Press_Release_Oct_26.pdf"
+        }
+      ]
+    },
+    "threeWheelers": {
+      "name": "Three-wheelers",
+      "unit": "registrations",
+      "classification": "official",
+      "current": {
+        "category": "threeWheelers",
+        "reportingPeriod": "2026-10",
+        "registrations": 141420,
+        "publicationDate": "2026-11-06",
+        "sourceUrl": "https://www.fada.in/images/press-release/16aed49cca8e14FADA_Press_Release_Oct_26.pdf",
+        "fetchedAt": "2026-11-29T06:22:15.779Z",
+        "verifiedAt": "2026-11-29T06:22:15.779Z"
+      },
+      "previousMonthComparable": {
+        "category": "threeWheelers",
+        "reportingPeriod": "2026-09",
+        "registrations": 132570,
+        "sourceUrl": "https://www.fada.in/images/press-release/16aed49cca8e14FADA_Press_Release_Oct_26.pdf",
+        "basis": "comparison-column-in-current-release",
+        "directReleaseRegistrations": 132570,
+        "directReleaseSourceUrl": "https://www.fada.in/images/press-release/16ac46ad2e0388FADA%20Releases%20September%202026%20Vehicle%20Retail%20Data.pdf",
+        "reconcilesWithDirectRelease": true
+      },
+      "previousYearComparable": {
+        "category": "threeWheelers",
+        "reportingPeriod": "2025-10",
+        "registrations": 136025,
+        "sourceUrl": "https://www.fada.in/images/press-release/16aed49cca8e14FADA_Press_Release_Oct_26.pdf",
+        "basis": "comparison-column-in-current-release",
+        "directReleaseRegistrations": 129517,
+        "directReleaseSourceUrl": "https://www.fada.in/images/press-release/1690d68d7a2e6cFADA%20releases%20October%202025%20&%2042-Days%20Festive%20Vehicle%20Retail%20Data.pdf",
+        "reconcilesWithDirectRelease": false
+      },
+      "momChange": 6.675718488345783,
+      "yoyChange": 3.966182687006059,
+      "reportedMomChange": 6.68,
+      "reportedYoyChange": 3.97,
+      "history": [
+        {
+          "reportingPeriod": "2025-11",
+          "available": true,
+          "registrations": 133951,
+          "momChange": 3.423488808418962,
+          "yoyChange": 23.66572190884164,
+          "status": "official",
+          "publicationDate": "2025-12-07",
+          "sourceUrl": "https://www.fada.in/images/press-release/1693661428b2e7FADA%20releases%20November%202025%20Vehicle%20Retail%20Data.pdf"
+        },
+        {
+          "reportingPeriod": "2025-12",
+          "available": true,
+          "registrations": 127772,
+          "momChange": -4.612880829557076,
+          "yoyChange": 36.10285580374737,
+          "status": "official",
+          "publicationDate": "2026-01-06",
+          "sourceUrl": "https://www.fada.in/images/press-release/1695cc82c07602FADA%20releases%20CY%202025%20and%20December%202025%20Vehicle%20Retail%20Data.pdf"
+        },
+        {
+          "reportingPeriod": "2026-01",
+          "available": true,
+          "registrations": 127134,
+          "momChange": null,
+          "yoyChange": null,
+          "status": "official-comparable",
+          "publicationDate": "2026-03-05",
+          "sourceUrl": "https://www.fada.in/images/press-release/169a8f8bd834feFADA%20releases%20February%202026%20Vehicle%20Retail%20Data.pdf"
+        },
+        {
+          "reportingPeriod": "2026-02",
+          "available": true,
+          "registrations": 117130,
+          "momChange": -7.86886277471015,
+          "yoyChange": 24.392005267517682,
+          "status": "official",
+          "publicationDate": "2026-03-05",
+          "sourceUrl": "https://www.fada.in/images/press-release/169a8f8bd834feFADA%20releases%20February%202026%20Vehicle%20Retail%20Data.pdf"
+        },
+        {
+          "reportingPeriod": "2026-03",
+          "available": true,
+          "registrations": 109777,
+          "momChange": -6.277640228805604,
+          "yoyChange": 10.523030455575121,
+          "status": "official",
+          "publicationDate": "2026-04-06",
+          "sourceUrl": "https://www.fada.in/images/press-release/169d329fc83770FADA%20releases%20FY%202026%20and%20March%202026%20Vehicle%20Retail%20Data.pdf"
+        },
+        {
+          "reportingPeriod": "2026-04",
+          "available": true,
+          "registrations": 106908,
+          "momChange": -2.613480055020634,
+          "yoyChange": 7.1856107317953555,
+          "status": "official",
+          "publicationDate": "2026-05-05",
+          "sourceUrl": "https://www.fada.in/images/press-release/169f9644078df6FADA%20Releases%20April%202026%20Vehicle%20Retail%20Data.pdf"
+        },
+        {
+          "reportingPeriod": "2026-05",
+          "available": true,
+          "registrations": 111526,
+          "momChange": 1.2915062123083576,
+          "yoyChange": 3.5639997028452663,
+          "status": "official",
+          "publicationDate": "2026-06-08",
+          "sourceUrl": "https://www.fada.in/images/press-release/16a26372eac5e2FADA%20Releases%20May%202026%20Vehicle%20Retail%20Data.pdf"
+        },
+        {
+          "reportingPeriod": "2026-06",
+          "available": true,
+          "registrations": 120889,
+          "momChange": 8.39535175654107,
+          "yoyChange": 16.200317200941996,
+          "status": "official",
+          "publicationDate": "2026-07-06",
+          "sourceUrl": "https://www.fada.in/images/press-release/16a74145d12b0dFADA%20Releases%20June%202026%20Vehicle%20Retail%20Data.pdf"
+        },
+        {
+          "reportingPeriod": "2026-07",
+          "available": true,
+          "registrations": 133778,
+          "momChange": 6.887294459802806,
+          "yoyChange": 16.161019745410975,
+          "status": "official",
+          "publicationDate": "2026-08-06",
+          "sourceUrl": "https://www.fada.in/images/press-release/16a7445b80cd73FADA%20Releases%20July%202026%20Vehicle%20Retail%20Data.pdf"
+        },
+        {
+          "reportingPeriod": "2026-08",
+          "available": true,
+          "registrations": 122281,
+          "momChange": -8.594088714138348,
+          "yoyChange": 8.64303927927288,
+          "status": "official",
+          "publicationDate": "2026-09-07",
+          "sourceUrl": "https://www.fada.in/images/press-release/16a9e2ff1d6502FADA%20Releases%20August%202026%20Vehicle%20Retail%20Data.pdf"
+        },
+        {
+          "reportingPeriod": "2026-09",
+          "available": true,
+          "registrations": 132570,
+          "momChange": 8.414226249376444,
+          "yoyChange": 22.247427243554284,
+          "status": "official",
+          "publicationDate": "2026-10-06",
+          "sourceUrl": "https://www.fada.in/images/press-release/16ac46ad2e0388FADA%20Releases%20September%202026%20Vehicle%20Retail%20Data.pdf"
+        },
+        {
+          "reportingPeriod": "2026-10",
+          "available": true,
+          "registrations": 141420,
+          "momChange": 6.675718488345783,
+          "yoyChange": 3.966182687006059,
+          "status": "official",
+          "publicationDate": "2026-11-06",
+          "sourceUrl": "https://www.fada.in/images/press-release/16aed49cca8e14FADA_Press_Release_Oct_26.pdf"
+        }
+      ]
+    },
+    "commercialVehicles": {
+      "name": "Commercial vehicles",
+      "unit": "registrations",
+      "classification": "official",
+      "current": {
+        "category": "commercialVehicles",
+        "reportingPeriod": "2026-10",
+        "registrations": 115140,
+        "publicationDate": "2026-11-06",
+        "sourceUrl": "https://www.fada.in/images/press-release/16aed49cca8e14FADA_Press_Release_Oct_26.pdf",
+        "fetchedAt": "2026-11-29T06:22:15.779Z",
+        "verifiedAt": "2026-11-29T06:22:15.779Z"
+      },
+      "previousMonthComparable": {
+        "category": "commercialVehicles",
+        "reportingPeriod": "2026-09",
+        "registrations": 103557,
+        "sourceUrl": "https://www.fada.in/images/press-release/16aed49cca8e14FADA_Press_Release_Oct_26.pdf",
+        "basis": "comparison-column-in-current-release",
+        "directReleaseRegistrations": 103557,
+        "directReleaseSourceUrl": "https://www.fada.in/images/press-release/16ac46ad2e0388FADA%20Releases%20September%202026%20Vehicle%20Retail%20Data.pdf",
+        "reconcilesWithDirectRelease": true
+      },
+      "previousYearComparable": {
+        "category": "commercialVehicles",
+        "reportingPeriod": "2025-10",
+        "registrations": 112561,
+        "sourceUrl": "https://www.fada.in/images/press-release/16aed49cca8e14FADA_Press_Release_Oct_26.pdf",
+        "basis": "comparison-column-in-current-release",
+        "directReleaseRegistrations": 107841,
+        "directReleaseSourceUrl": "https://www.fada.in/images/press-release/1690d68d7a2e6cFADA%20releases%20October%202025%20&%2042-Days%20Festive%20Vehicle%20Retail%20Data.pdf",
+        "reconcilesWithDirectRelease": false
+      },
+      "momChange": 11.185144413221714,
+      "yoyChange": 2.29120210374818,
+      "reportedMomChange": 11.19,
+      "reportedYoyChange": 2.29,
+      "history": [
+        {
+          "reportingPeriod": "2025-11",
+          "available": true,
+          "registrations": 94935,
+          "momChange": -14.462184419656532,
+          "yoyChange": 19.940115221346268,
+          "status": "official",
+          "publicationDate": "2025-12-07",
+          "sourceUrl": "https://www.fada.in/images/press-release/1693661428b2e7FADA%20releases%20November%202025%20Vehicle%20Retail%20Data.pdf"
+        },
+        {
+          "reportingPeriod": "2025-12",
+          "available": true,
+          "registrations": 83666,
+          "momChange": -9.651850891970104,
+          "yoyChange": 24.604959416188855,
+          "status": "official",
+          "publicationDate": "2026-01-06",
+          "sourceUrl": "https://www.fada.in/images/press-release/1695cc82c07602FADA%20releases%20CY%202025%20and%20December%202025%20Vehicle%20Retail%20Data.pdf"
+        },
+        {
+          "reportingPeriod": "2026-01",
+          "available": true,
+          "registrations": 107486,
+          "momChange": null,
+          "yoyChange": null,
+          "status": "official-comparable",
+          "publicationDate": "2026-03-05",
+          "sourceUrl": "https://www.fada.in/images/press-release/169a8f8bd834feFADA%20releases%20February%202026%20Vehicle%20Retail%20Data.pdf"
+        },
+        {
+          "reportingPeriod": "2026-02",
+          "available": true,
+          "registrations": 100820,
+          "momChange": -6.20173790074986,
+          "yoyChange": 28.894514120610083,
+          "status": "official",
+          "publicationDate": "2026-03-05",
+          "sourceUrl": "https://www.fada.in/images/press-release/169a8f8bd834feFADA%20releases%20February%202026%20Vehicle%20Retail%20Data.pdf"
+        },
+        {
+          "reportingPeriod": "2026-03",
+          "available": true,
+          "registrations": 102536,
+          "momChange": 1.7020432453878298,
+          "yoyChange": 15.122323643998348,
+          "status": "official",
+          "publicationDate": "2026-04-06",
+          "sourceUrl": "https://www.fada.in/images/press-release/169d329fc83770FADA%20releases%20FY%202026%20and%20March%202026%20Vehicle%20Retail%20Data.pdf"
+        },
+        {
+          "reportingPeriod": "2026-04",
+          "available": true,
+          "registrations": 99339,
+          "momChange": -3.117929312631662,
+          "yoyChange": 15.023620953174932,
+          "status": "official",
+          "publicationDate": "2026-05-05",
+          "sourceUrl": "https://www.fada.in/images/press-release/169f9644078df6FADA%20Releases%20April%202026%20Vehicle%20Retail%20Data.pdf"
+        },
+        {
+          "reportingPeriod": "2026-05",
+          "available": true,
+          "registrations": 83823,
+          "momChange": -18.33380423027835,
+          "yoyChange": 5.286758610294662,
+          "status": "official",
+          "publicationDate": "2026-06-08",
+          "sourceUrl": "https://www.fada.in/images/press-release/16a26372eac5e2FADA%20Releases%20May%202026%20Vehicle%20Retail%20Data.pdf"
+        },
+        {
+          "reportingPeriod": "2026-06",
+          "available": true,
+          "registrations": 90972,
+          "momChange": 8.52868544432912,
+          "yoyChange": 16.876509584254062,
+          "status": "official",
+          "publicationDate": "2026-07-06",
+          "sourceUrl": "https://www.fada.in/images/press-release/16a74145d12b0dFADA%20Releases%20June%202026%20Vehicle%20Retail%20Data.pdf"
+        },
+        {
+          "reportingPeriod": "2026-07",
+          "available": true,
+          "registrations": 99666,
+          "momChange": 4.942509371183079,
+          "yoyChange": 24.04291332702744,
+          "status": "official",
+          "publicationDate": "2026-08-06",
+          "sourceUrl": "https://www.fada.in/images/press-release/16a7445b80cd73FADA%20Releases%20July%202026%20Vehicle%20Retail%20Data.pdf"
+        },
+        {
+          "reportingPeriod": "2026-08",
+          "available": true,
+          "registrations": 90769,
+          "momChange": -8.926815563983704,
+          "yoyChange": 14.454139661564058,
+          "status": "official",
+          "publicationDate": "2026-09-07",
+          "sourceUrl": "https://www.fada.in/images/press-release/16a9e2ff1d6502FADA%20Releases%20August%202026%20Vehicle%20Retail%20Data.pdf"
+        },
+        {
+          "reportingPeriod": "2026-09",
+          "available": true,
+          "registrations": 103557,
+          "momChange": 14.08851039451795,
+          "yoyChange": 37.62459134040348,
+          "status": "official",
+          "publicationDate": "2026-10-06",
+          "sourceUrl": "https://www.fada.in/images/press-release/16ac46ad2e0388FADA%20Releases%20September%202026%20Vehicle%20Retail%20Data.pdf"
+        },
+        {
+          "reportingPeriod": "2026-10",
+          "available": true,
+          "registrations": 115140,
+          "momChange": 11.185144413221714,
+          "yoyChange": 2.29120210374818,
+          "status": "official",
+          "publicationDate": "2026-11-06",
+          "sourceUrl": "https://www.fada.in/images/press-release/16aed49cca8e14FADA_Press_Release_Oct_26.pdf"
+        }
+      ]
+    },
+    "tractors": {
+      "name": "Tractors",
+      "unit": "registrations",
+      "classification": "official",
+      "current": {
+        "category": "tractors",
+        "reportingPeriod": "2026-10",
+        "registrations": 79285,
+        "publicationDate": "2026-11-06",
+        "sourceUrl": "https://www.fada.in/images/press-release/16aed49cca8e14FADA_Press_Release_Oct_26.pdf",
+        "fetchedAt": "2026-11-29T06:22:15.779Z",
+        "verifiedAt": "2026-11-29T06:22:15.779Z"
+      },
+      "previousMonthComparable": {
+        "category": "tractors",
+        "reportingPeriod": "2026-09",
+        "registrations": 76906,
+        "sourceUrl": "https://www.fada.in/images/press-release/16aed49cca8e14FADA_Press_Release_Oct_26.pdf",
+        "basis": "comparison-column-in-current-release",
+        "directReleaseRegistrations": 76906,
+        "directReleaseSourceUrl": "https://www.fada.in/images/press-release/16ac46ad2e0388FADA%20Releases%20September%202026%20Vehicle%20Retail%20Data.pdf",
+        "reconcilesWithDirectRelease": true
+      },
+      "previousYearComparable": {
+        "category": "tractors",
+        "reportingPeriod": "2025-10",
+        "registrations": 76898,
+        "sourceUrl": "https://www.fada.in/images/press-release/16aed49cca8e14FADA_Press_Release_Oct_26.pdf",
+        "basis": "comparison-column-in-current-release",
+        "directReleaseRegistrations": 73577,
+        "directReleaseSourceUrl": "https://www.fada.in/images/press-release/1690d68d7a2e6cFADA%20releases%20October%202025%20&%2042-Days%20Festive%20Vehicle%20Retail%20Data.pdf",
+        "reconcilesWithDirectRelease": false
+      },
+      "momChange": 3.093386731854464,
+      "yoyChange": 3.1041119404926043,
+      "reportedMomChange": 3.09,
+      "reportedYoyChange": 3.1,
+      "history": [
+        {
+          "reportingPeriod": "2025-11",
+          "available": true,
+          "registrations": 126033,
+          "momChange": 71.29401851121955,
+          "yoyChange": 56.54911995230228,
+          "status": "official",
+          "publicationDate": "2025-12-07",
+          "sourceUrl": "https://www.fada.in/images/press-release/1693661428b2e7FADA%20releases%20November%202025%20Vehicle%20Retail%20Data.pdf"
+        },
+        {
+          "reportingPeriod": "2025-12",
+          "available": true,
+          "registrations": 115001,
+          "momChange": -8.753263034284675,
+          "yoyChange": 15.804684510502899,
+          "status": "official",
+          "publicationDate": "2026-01-06",
+          "sourceUrl": "https://www.fada.in/images/press-release/1695cc82c07602FADA%20releases%20CY%202025%20and%20December%202025%20Vehicle%20Retail%20Data.pdf"
+        },
+        {
+          "reportingPeriod": "2026-01",
+          "available": true,
+          "registrations": 114759,
+          "momChange": null,
+          "yoyChange": null,
+          "status": "official-comparable",
+          "publicationDate": "2026-03-05",
+          "sourceUrl": "https://www.fada.in/images/press-release/169a8f8bd834feFADA%20releases%20February%202026%20Vehicle%20Retail%20Data.pdf"
+        },
+        {
+          "reportingPeriod": "2026-02",
+          "available": true,
+          "registrations": 89418,
+          "momChange": -22.081928214780543,
+          "yoyChange": 36.35157596181704,
+          "status": "official",
+          "publicationDate": "2026-03-05",
+          "sourceUrl": "https://www.fada.in/images/press-release/169a8f8bd834feFADA%20releases%20February%202026%20Vehicle%20Retail%20Data.pdf"
+        },
+        {
+          "reportingPeriod": "2026-03",
+          "available": true,
+          "registrations": 82080,
+          "momChange": -8.206401395692142,
+          "yoyChange": 10.870974713637338,
+          "status": "official",
+          "publicationDate": "2026-04-06",
+          "sourceUrl": "https://www.fada.in/images/press-release/169d329fc83770FADA%20releases%20FY%202026%20and%20March%202026%20Vehicle%20Retail%20Data.pdf"
+        },
+        {
+          "reportingPeriod": "2026-04",
+          "available": true,
+          "registrations": 75109,
+          "momChange": -8.492933723196883,
+          "yoyChange": 23.218387033269906,
+          "status": "official",
+          "publicationDate": "2026-05-05",
+          "sourceUrl": "https://www.fada.in/images/press-release/169f9644078df6FADA%20Releases%20April%202026%20Vehicle%20Retail%20Data.pdf"
+        },
+        {
+          "reportingPeriod": "2026-05",
+          "available": true,
+          "registrations": 83092,
+          "momChange": 5.957663861259888,
+          "yoyChange": 11.168789468050955,
+          "status": "official",
+          "publicationDate": "2026-06-08",
+          "sourceUrl": "https://www.fada.in/images/press-release/16a26372eac5e2FADA%20Releases%20May%202026%20Vehicle%20Retail%20Data.pdf"
+        },
+        {
+          "reportingPeriod": "2026-06",
+          "available": true,
+          "registrations": 100818,
+          "momChange": 21.33298031098061,
+          "yoyChange": 25.308243014815556,
+          "status": "official",
+          "publicationDate": "2026-07-06",
+          "sourceUrl": "https://www.fada.in/images/press-release/16a74145d12b0dFADA%20Releases%20June%202026%20Vehicle%20Retail%20Data.pdf"
+        },
+        {
+          "reportingPeriod": "2026-07",
+          "available": true,
+          "registrations": 117349,
+          "momChange": 12.09510254377335,
+          "yoyChange": 28.104667918431513,
+          "status": "official",
+          "publicationDate": "2026-08-06",
+          "sourceUrl": "https://www.fada.in/images/press-release/16a7445b80cd73FADA%20Releases%20July%202026%20Vehicle%20Retail%20Data.pdf"
+        },
+        {
+          "reportingPeriod": "2026-08",
+          "available": true,
+          "registrations": 87977,
+          "momChange": -25.02961252332785,
+          "yoyChange": 0.8401723900784086,
+          "status": "official",
+          "publicationDate": "2026-09-07",
+          "sourceUrl": "https://www.fada.in/images/press-release/16a9e2ff1d6502FADA%20Releases%20August%202026%20Vehicle%20Retail%20Data.pdf"
+        },
+        {
+          "reportingPeriod": "2026-09",
+          "available": true,
+          "registrations": 76906,
+          "momChange": -12.583970810552758,
+          "yoyChange": 13.74608057741229,
+          "status": "official",
+          "publicationDate": "2026-10-06",
+          "sourceUrl": "https://www.fada.in/images/press-release/16ac46ad2e0388FADA%20Releases%20September%202026%20Vehicle%20Retail%20Data.pdf"
+        },
+        {
+          "reportingPeriod": "2026-10",
+          "available": true,
+          "registrations": 79285,
+          "momChange": 3.093386731854464,
+          "yoyChange": 3.1041119404926043,
+          "status": "official",
+          "publicationDate": "2026-11-06",
+          "sourceUrl": "https://www.fada.in/images/press-release/16aed49cca8e14FADA_Press_Release_Oct_26.pdf"
+        }
+      ]
+    },
+    "totalVehicleRetail": {
+      "name": "Total vehicle retail",
+      "unit": "registrations",
+      "classification": "official",
+      "current": {
+        "category": "totalVehicleRetail",
+        "reportingPeriod": "2026-10",
+        "registrations": 3172466,
+        "publicationDate": "2026-11-06",
+        "sourceUrl": "https://www.fada.in/images/press-release/16aed49cca8e14FADA_Press_Release_Oct_26.pdf",
+        "fetchedAt": "2026-11-29T06:22:15.779Z",
+        "verifiedAt": "2026-11-29T06:22:15.779Z"
+      },
+      "previousMonthComparable": {
+        "category": "totalVehicleRetail",
+        "reportingPeriod": "2026-09",
+        "registrations": 2536920,
+        "sourceUrl": "https://www.fada.in/images/press-release/16aed49cca8e14FADA_Press_Release_Oct_26.pdf",
+        "basis": "comparison-column-in-current-release",
+        "directReleaseRegistrations": 2536920,
+        "directReleaseSourceUrl": "https://www.fada.in/images/press-release/16ac46ad2e0388FADA%20Releases%20September%202026%20Vehicle%20Retail%20Data.pdf",
+        "reconcilesWithDirectRelease": true
+      },
+      "previousYearComparable": {
+        "category": "totalVehicleRetail",
+        "reportingPeriod": "2025-10",
+        "registrations": 4163555,
+        "sourceUrl": "https://www.fada.in/images/press-release/16aed49cca8e14FADA_Press_Release_Oct_26.pdf",
+        "basis": "comparison-column-in-current-release",
+        "directReleaseRegistrations": 4023923,
+        "directReleaseSourceUrl": "https://www.fada.in/images/press-release/1690d68d7a2e6cFADA%20releases%20October%202025%20&%2042-Days%20Festive%20Vehicle%20Retail%20Data.pdf",
+        "reconcilesWithDirectRelease": false
+      },
+      "momChange": 25.051873925862857,
+      "yoyChange": -23.803912762050693,
+      "reportedMomChange": 25.05,
+      "reportedYoyChange": -23.8,
+      "history": [
+        {
+          "reportingPeriod": "2025-11",
+          "available": true,
+          "registrations": 3300832,
+          "momChange": -17.96980210605421,
+          "yoyChange": 2.144683347743448,
+          "status": "official",
+          "publicationDate": "2025-12-07",
+          "sourceUrl": "https://www.fada.in/images/press-release/1693661428b2e7FADA%20releases%20November%202025%20Vehicle%20Retail%20Data.pdf"
+        },
+        {
+          "reportingPeriod": "2025-12",
+          "available": true,
+          "registrations": 2028821,
+          "momChange": -38.5360721175752,
+          "yoyChange": 14.630815526981023,
+          "status": "official",
+          "publicationDate": "2026-01-06",
+          "sourceUrl": "https://www.fada.in/images/press-release/1695cc82c07602FADA%20releases%20CY%202025%20and%20December%202025%20Vehicle%20Retail%20Data.pdf"
+        },
+        {
+          "reportingPeriod": "2026-01",
+          "available": true,
+          "registrations": 2722558,
+          "momChange": null,
+          "yoyChange": null,
+          "status": "official-comparable",
+          "publicationDate": "2026-03-05",
+          "sourceUrl": "https://www.fada.in/images/press-release/169a8f8bd834feFADA%20releases%20February%202026%20Vehicle%20Retail%20Data.pdf"
+        },
+        {
+          "reportingPeriod": "2026-02",
+          "available": true,
+          "registrations": 2409362,
+          "momChange": -11.503740232531323,
+          "yoyChange": 25.62277951170373,
+          "status": "official",
+          "publicationDate": "2026-03-05",
+          "sourceUrl": "https://www.fada.in/images/press-release/169a8f8bd834feFADA%20releases%20February%202026%20Vehicle%20Retail%20Data.pdf"
+        },
+        {
+          "reportingPeriod": "2026-03",
+          "available": true,
+          "registrations": 2692449,
+          "momChange": 11.749458985407756,
+          "yoyChange": 25.281697218763433,
+          "status": "official",
+          "publicationDate": "2026-04-06",
+          "sourceUrl": "https://www.fada.in/images/press-release/169d329fc83770FADA%20releases%20FY%202026%20and%20March%202026%20Vehicle%20Retail%20Data.pdf"
+        },
+        {
+          "reportingPeriod": "2026-04",
+          "available": true,
+          "registrations": 2611317,
+          "momChange": -3.013316129664856,
+          "yoyChange": 12.935441724644825,
+          "status": "official",
+          "publicationDate": "2026-05-05",
+          "sourceUrl": "https://www.fada.in/images/press-release/169f9644078df6FADA%20Releases%20April%202026%20Vehicle%20Retail%20Data.pdf"
+        },
+        {
+          "reportingPeriod": "2026-05",
+          "available": true,
+          "registrations": 2531067,
+          "momChange": -6.753470955819774,
+          "yoyChange": 9.548611937669316,
+          "status": "official",
+          "publicationDate": "2026-06-08",
+          "sourceUrl": "https://www.fada.in/images/press-release/16a26372eac5e2FADA%20Releases%20May%202026%20Vehicle%20Retail%20Data.pdf"
+        },
+        {
+          "reportingPeriod": "2026-06",
+          "available": true,
+          "registrations": 2557234,
+          "momChange": 1.0338327669713987,
+          "yoyChange": 21.8312945808377,
+          "status": "official",
+          "publicationDate": "2026-07-06",
+          "sourceUrl": "https://www.fada.in/images/press-release/16a74145d12b0dFADA%20Releases%20June%202026%20Vehicle%20Retail%20Data.pdf"
+        },
+        {
+          "reportingPeriod": "2026-07",
+          "available": true,
+          "registrations": 2591138,
+          "momChange": -0.15890495834331997,
+          "yoyChange": 25.885756622496437,
+          "status": "official",
+          "publicationDate": "2026-08-06",
+          "sourceUrl": "https://www.fada.in/images/press-release/16a7445b80cd73FADA%20Releases%20July%202026%20Vehicle%20Retail%20Data.pdf"
+        },
+        {
+          "reportingPeriod": "2026-08",
+          "available": true,
+          "registrations": 2423201,
+          "momChange": -6.48120632710415,
+          "yoyChange": 17.51485666122545,
+          "status": "official",
+          "publicationDate": "2026-09-07",
+          "sourceUrl": "https://www.fada.in/images/press-release/16a9e2ff1d6502FADA%20Releases%20August%202026%20Vehicle%20Retail%20Data.pdf"
+        },
+        {
+          "reportingPeriod": "2026-09",
+          "available": true,
+          "registrations": 2536920,
+          "momChange": 4.692924771820417,
+          "yoyChange": 31.819140722019633,
+          "status": "official",
+          "publicationDate": "2026-10-06",
+          "sourceUrl": "https://www.fada.in/images/press-release/16ac46ad2e0388FADA%20Releases%20September%202026%20Vehicle%20Retail%20Data.pdf"
+        },
+        {
+          "reportingPeriod": "2026-10",
+          "available": true,
+          "registrations": 3172466,
+          "momChange": 25.051873925862857,
+          "yoyChange": -23.803912762050693,
+          "status": "official",
+          "publicationDate": "2026-11-06",
+          "sourceUrl": "https://www.fada.in/images/press-release/16aed49cca8e14FADA_Press_Release_Oct_26.pdf"
+        }
+      ]
+    }
+  },
+  "evPenetration": {
+    "name": "Overall EV penetration",
+    "unit": "percent",
+    "classification": "derived",
+    "status": "unavailable",
+    "reason": "The monthly FADA release does not publish an exact same-period overall EV registration numerator."
+  }
+}
