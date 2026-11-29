@@ -52,11 +52,15 @@ const drivers = [
 ];
 
 function formatIndianNumber(value: number, maximumFractionDigits = 2) {
-  const fixed = value.toFixed(maximumFractionDigits).replace(/\.?0+$/, "");
-  const [integer, fraction] = fixed.split(".");
+  const fixed = value.toFixed(maximumFractionDigits);
+  const [rawInteger, rawFraction] = fixed.split(".");
+  const fraction = rawFraction?.replace(/0+$/, "");
+  const negative = rawInteger.startsWith("-");
+  const integer = negative ? rawInteger.slice(1) : rawInteger;
   const tail = integer.slice(-3);
   const head = integer.slice(0, -3).replace(/\B(?=(\d{2})+(?!\d))/g, ",");
-  return `${head ? `${head},` : ""}${tail}${fraction ? `.${fraction}` : ""}`;
+  const formattedInteger = `${head ? `${head},` : ""}${tail}`;
+  return `${negative ? "-" : ""}${formattedInteger}${fraction ? `.${fraction}` : ""}`;
 }
 
 function formatValue(indicator: Indicator) {
@@ -285,7 +289,13 @@ export default function SectorPulsePage() {
                 <strong>About comparable values</strong>
                 <p>January 2026 is an official same-category comparator from FADA’s February release, so no January MoM or YoY is shown. FADA’s October 2026 release restates its October 2025 comparison values; headline YoY uses those current-release comparators while the original October release remains preserved separately.</p>
               </aside>
-              <p className="auto-coverage-note">{autoData.coverageDisclaimer}</p>
+              <p className="auto-coverage-summary">Coverage: 1,468 of 1,469 RTOs. October 2026 registration data for three-wheelers, commercial vehicles and tractors excludes Telangana.</p>
+              <details className="auto-coverage-disclosure" id="fada-coverage-notes">
+                <summary id="fada-coverage-notes-summary" aria-controls="fada-coverage-notes-content">View complete FADA coverage notes</summary>
+                <div id="fada-coverage-notes-content">
+                  <p>{autoData.coverageDisclaimer}</p>
+                </div>
+              </details>
             </> : <p className="sector-data-unavailable">Automobile data is unavailable. No substitute values are shown.</p>}
           </div>
         </section>

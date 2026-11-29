@@ -386,7 +386,8 @@
 }
 
 .auto-methodology p,
-.auto-coverage-note {
+.auto-coverage-summary,
+.auto-coverage-disclosure {
   color: var(--muted);
   font-size: 14px;
   line-height: 1.6;
@@ -397,10 +398,40 @@
   border-left: 1px solid rgba(110, 231, 183, 0.28);
 }
 
-.auto-coverage-note {
+.auto-coverage-summary {
   max-width: 82ch;
   margin-top: 18px;
 }
+
+.auto-coverage-disclosure {
+  max-width: 82ch;
+  margin-top: 12px;
+  border: 1px solid rgba(110, 231, 183, 0.14);
+  border-radius: 12px;
+  background: rgba(4, 18, 15, 0.38);
+}
+
+.auto-coverage-disclosure summary {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 9px 16px;
+  color: var(--white);
+  cursor: pointer;
+  font-weight: 650;
+}
+
+.auto-coverage-disclosure summary:focus-visible {
+  outline: 2px solid var(--highlight);
+  outline-offset: 3px;
+}
+
+.auto-coverage-disclosure[open] summary {
+  border-bottom: 1px solid rgba(110, 231, 183, 0.12);
+}
+
+.auto-coverage-disclosure > div { padding: 14px 16px 16px; }
+.auto-coverage-disclosure p { max-width: 78ch; }
 
 .auto-comparison-note {
   max-width: 82ch;
