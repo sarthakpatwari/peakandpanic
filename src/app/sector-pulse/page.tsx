@@ -48,11 +48,11 @@ function MiniTrend({ indicator }: { indicator: Indicator }) {
   const span = Math.max(...values) - min || 1;
   const line = points.map((point, index) => `${index / (points.length - 1) * 100},${38 - ((point.value - min) / span) * 32}`).join(" ");
   const id = `trend-${indicator.name.replace(/\W/g, "-")}`;
+  const descriptionId = `${id}-description`;
   return (
     <div className="sector-mini-trend">
-      <svg viewBox="0 0 100 44" role="img" aria-labelledby={id} preserveAspectRatio="none">
-        <title id={id}>{indicator.name} official history</title>
-        <desc>{points.length} compatible RBI observations from {displayDate(points[0].reportingPeriod)} to {displayDate(points.at(-1)?.reportingPeriod)}.</desc>
+      <svg viewBox="0 0 100 44" role="img" aria-label={`${indicator.name} official history`} aria-describedby={descriptionId} preserveAspectRatio="none">
+        <desc id={descriptionId}>{points.length} compatible RBI observations from {displayDate(points[0].reportingPeriod)} to {displayDate(points.at(-1)?.reportingPeriod)}.</desc>
         <polyline points={line} vectorEffect="non-scaling-stroke" />
       </svg>
       <span>{displayDate(points[0].reportingPeriod)}</span>
