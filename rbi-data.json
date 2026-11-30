@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-30T08:26:56.282Z",
+  "updatedAt": "2026-11-30T12:45:06.895Z",
   "releaseSchedules": {
     "inflation": {
       "indicator": "All India Consumer Price Index (CPI)",
@@ -251,19 +251,19 @@
       "provenance": {
         "sourceUrl": "https://api.mospi.gov.in/api/nas/getNASData?base_year=2022-23&series=Current&frequency_code=1&indicator_code=5&limit=100",
         "publishedAt": "2026-06-05",
-        "fetchedAt": "2026-11-18T11:44:53.362Z",
-        "verifiedAt": "2026-11-18T11:44:53.362Z",
+        "fetchedAt": "2026-11-30T12:45:06.895Z",
+        "verifiedAt": "2026-11-30T12:45:06.895Z",
         "publicationUrl": "https://www.mospi.gov.in/uploads/latestReleases/latest_release_1780655857536_5ac01869-ca4a-422d-b7a7-57b81da60932_Press_Note_on_GDP_Estimates_for_Q4_2025-26_and_PE_FY_2025-26_F.pdf",
         "releaseTitle": "Press Note on Provisional Estimates of Annual GDP FY 2025-26 and Quarterly Estimates of GDP for Q4 of FY 2025-26"
       }
     },
     "quarter": {
-      "label": "Q1 FY2026-27",
-      "value": 81.36,
-      "nominalValue": 88.27,
-      "previousYearValue": 75.46,
+      "label": "Q2 FY2026-27",
+      "value": 81.39,
+      "nominalValue": 89.84,
+      "previousYearValue": 75.41,
       "decimals": 2,
-      "growth": 7.82,
+      "growth": 7.92,
       "classification": "constant-price real GDP",
       "baseYear": "2022-23",
       "series": "Current",
@@ -271,11 +271,11 @@
       "revisionStatus": "Not stated by API",
       "provenance": {
         "sourceUrl": "https://api.mospi.gov.in/api/nas/getNASData?base_year=2022-23&series=Current&frequency_code=2&indicator_code=5&limit=100",
-        "publishedAt": "2026-09-02",
-        "fetchedAt": "2026-11-18T11:44:53.362Z",
-        "verifiedAt": "2026-11-18T11:44:53.362Z",
-        "publicationUrl": "https://www.mospi.gov.in/uploads/latestReleases/latest_release_1788359345406_054ae876-9661-4bf2-b16c-29736e5f72e9_Press_Release_Page___Press_Information_Bureau.pdf",
-        "releaseTitle": "Press Release on additional information related to GDP estimates received after release of Q1 Estimates of FY 2026-27"
+        "publishedAt": "2026-11-30",
+        "fetchedAt": "2026-11-30T12:45:06.895Z",
+        "verifiedAt": "2026-11-30T12:45:06.895Z",
+        "publicationUrl": "https://www.mospi.gov.in/uploads/latestReleases/latest_release_1796034726977_7aa38d5e-44ef-4eda-9a1c-43e6f4666502_Press_Note_on_GDP_Estimates_for_Q2_2026-27.pdf",
+        "releaseTitle": "Press Note On Quarterly estimates of Gross Domestic Product for the Second quarter (July–September) of 2026-27"
       }
     },
     "unit": "₹ lakh crore",
@@ -323,8 +323,8 @@
         "provenance": {
           "sourceUrl": "https://api.mospi.gov.in/api/nas/getNASData?base_year=2022-23&series=Current&frequency_code=2&indicator_code=5&limit=100",
           "publishedAt": "2026-06-05",
-          "fetchedAt": "2026-11-18T11:44:53.362Z",
-          "verifiedAt": "2026-11-18T11:44:53.362Z",
+          "fetchedAt": "2026-11-30T12:45:06.895Z",
+          "verifiedAt": "2026-11-30T12:45:06.895Z",
           "publicationUrl": "https://www.mospi.gov.in/uploads/latestReleases/latest_release_1780655857536_5ac01869-ca4a-422d-b7a7-57b81da60932_Press_Note_on_GDP_Estimates_for_Q4_2025-26_and_PE_FY_2025-26_F.pdf",
           "releaseTitle": "Press Note on Provisional Estimates of Annual GDP FY 2025-26 and Quarterly Estimates of GDP for Q4 of FY 2025-26"
         }
@@ -372,10 +372,59 @@
         "provenance": {
           "sourceUrl": "https://api.mospi.gov.in/api/nas/getNASData?base_year=2022-23&series=Current&frequency_code=2&indicator_code=5&limit=100",
           "publishedAt": "2026-09-02",
-          "fetchedAt": "2026-11-18T11:44:53.362Z",
-          "verifiedAt": "2026-11-18T11:44:53.362Z",
+          "fetchedAt": "2026-11-30T12:45:06.895Z",
+          "verifiedAt": "2026-11-30T12:45:06.895Z",
           "publicationUrl": "https://www.mospi.gov.in/uploads/latestReleases/latest_release_1788359345406_054ae876-9661-4bf2-b16c-29736e5f72e9_Press_Release_Page___Press_Information_Bureau.pdf",
           "releaseTitle": "Press Release on additional information related to GDP estimates received after release of Q1 Estimates of FY 2026-27"
+        }
+      },
+      {
+        "label": "Q2 FY27",
+        "referencePeriod": "Q2 FY2026-27",
+        "indicatorName": "Gross Domestic Product",
+        "indicatorCode": 5,
+        "kind": "actual",
+        "provenanceStatus": "verified",
+        "baseYear": "2022-23",
+        "series": "Current",
+        "frequency": "Quarterly",
+        "revisionStatus": "Not stated by API",
+        "realLevel": 81.39,
+        "nominalLevel": 89.84,
+        "previousYearRealLevel": 75.41,
+        "previousYearNominalLevel": 79.86,
+        "rawRealLevel": 8138585,
+        "rawNominalLevel": 8983745,
+        "rawUnit": "₹ Crore",
+        "displayedUnit": "₹ lakh crore",
+        "realPriceBasis": "Constant prices",
+        "nominalPriceBasis": "Current prices",
+        "realGrowth": {
+          "value": 7.92,
+          "unrounded": 7.92078722144236,
+          "formula": "(current period / comparable previous period - 1) × 100",
+          "currentValue": 8138585,
+          "previousValue": 7541258,
+          "rawUnit": "₹ Crore",
+          "displayedUnit": "%"
+        },
+        "nominalGrowth": {
+          "value": 12.49,
+          "unrounded": 12.491380403830977,
+          "formula": "(current period / comparable previous period - 1) × 100",
+          "currentValue": 8983745,
+          "previousValue": 7986163,
+          "rawUnit": "₹ Crore",
+          "displayedUnit": "%"
+        },
+        "publicationDate": "2026-11-30",
+        "provenance": {
+          "sourceUrl": "https://api.mospi.gov.in/api/nas/getNASData?base_year=2022-23&series=Current&frequency_code=2&indicator_code=5&limit=100",
+          "publishedAt": "2026-11-30",
+          "fetchedAt": "2026-11-30T12:45:06.895Z",
+          "verifiedAt": "2026-11-30T12:45:06.895Z",
+          "publicationUrl": "https://www.mospi.gov.in/uploads/latestReleases/latest_release_1796034726977_7aa38d5e-44ef-4eda-9a1c-43e6f4666502_Press_Note_on_GDP_Estimates_for_Q2_2026-27.pdf",
+          "releaseTitle": "Press Note On Quarterly estimates of Gross Domestic Product for the Second quarter (July–September) of 2026-27"
         }
       }
     ],
@@ -423,8 +472,8 @@
         "provenance": {
           "sourceUrl": "https://api.mospi.gov.in/api/nas/getNASData?base_year=2022-23&series=Current&frequency_code=1&indicator_code=5&limit=100",
           "publishedAt": "2026-06-05",
-          "fetchedAt": "2026-11-18T11:44:53.362Z",
-          "verifiedAt": "2026-11-18T11:44:53.362Z",
+          "fetchedAt": "2026-11-30T12:45:06.895Z",
+          "verifiedAt": "2026-11-30T12:45:06.895Z",
           "publicationUrl": "https://www.mospi.gov.in/uploads/latestReleases/latest_release_1780655857536_5ac01869-ca4a-422d-b7a7-57b81da60932_Press_Note_on_GDP_Estimates_for_Q4_2025-26_and_PE_FY_2025-26_F.pdf",
           "releaseTitle": "Press Note on Provisional Estimates of Annual GDP FY 2025-26 and Quarterly Estimates of GDP for Q4 of FY 2025-26"
         }
@@ -472,8 +521,8 @@
         "provenance": {
           "sourceUrl": "https://api.mospi.gov.in/api/nas/getNASData?base_year=2022-23&series=Current&frequency_code=1&indicator_code=5&limit=100",
           "publishedAt": "2026-06-05",
-          "fetchedAt": "2026-11-18T11:44:53.362Z",
-          "verifiedAt": "2026-11-18T11:44:53.362Z",
+          "fetchedAt": "2026-11-30T12:45:06.895Z",
+          "verifiedAt": "2026-11-30T12:45:06.895Z",
           "publicationUrl": "https://www.mospi.gov.in/uploads/latestReleases/latest_release_1780655857536_5ac01869-ca4a-422d-b7a7-57b81da60932_Press_Note_on_GDP_Estimates_for_Q4_2025-26_and_PE_FY_2025-26_F.pdf",
           "releaseTitle": "Press Note on Provisional Estimates of Annual GDP FY 2025-26 and Quarterly Estimates of GDP for Q4 of FY 2025-26"
         }
@@ -521,8 +570,8 @@
         "provenance": {
           "sourceUrl": "https://api.mospi.gov.in/api/nas/getNASData?base_year=2022-23&series=Current&frequency_code=1&indicator_code=5&limit=100",
           "publishedAt": "2026-06-05",
-          "fetchedAt": "2026-11-18T11:44:53.362Z",
-          "verifiedAt": "2026-11-18T11:44:53.362Z",
+          "fetchedAt": "2026-11-30T12:45:06.895Z",
+          "verifiedAt": "2026-11-30T12:45:06.895Z",
           "publicationUrl": "https://www.mospi.gov.in/uploads/latestReleases/latest_release_1780655857536_5ac01869-ca4a-422d-b7a7-57b81da60932_Press_Note_on_GDP_Estimates_for_Q4_2025-26_and_PE_FY_2025-26_F.pdf",
           "releaseTitle": "Press Note on Provisional Estimates of Annual GDP FY 2025-26 and Quarterly Estimates of GDP for Q4 of FY 2025-26"
         }
@@ -545,8 +594,8 @@
           "provenance": {
             "sourceUrl": "https://api.mospi.gov.in/api/nas/getNASData?base_year=2022-23&series=Current&frequency_code=2&indicator_code=5&limit=100",
             "publishedAt": "2026-06-05",
-            "fetchedAt": "2026-11-18T11:44:53.362Z",
-            "verifiedAt": "2026-11-18T11:44:53.362Z",
+            "fetchedAt": "2026-11-30T12:45:06.895Z",
+            "verifiedAt": "2026-11-30T12:45:06.895Z",
             "publicationUrl": "https://www.mospi.gov.in/uploads/latestReleases/latest_release_1780655857536_5ac01869-ca4a-422d-b7a7-57b81da60932_Press_Note_on_GDP_Estimates_for_Q4_2025-26_and_PE_FY_2025-26_F.pdf",
             "releaseTitle": "Press Note on Provisional Estimates of Annual GDP FY 2025-26 and Quarterly Estimates of GDP for Q4 of FY 2025-26"
           }
@@ -566,25 +615,35 @@
           "provenance": {
             "sourceUrl": "https://api.mospi.gov.in/api/nas/getNASData?base_year=2022-23&series=Current&frequency_code=2&indicator_code=5&limit=100",
             "publishedAt": "2026-09-02",
-            "fetchedAt": "2026-11-18T11:44:53.362Z",
-            "verifiedAt": "2026-11-18T11:44:53.362Z",
+            "fetchedAt": "2026-11-30T12:45:06.895Z",
+            "verifiedAt": "2026-11-30T12:45:06.895Z",
             "publicationUrl": "https://www.mospi.gov.in/uploads/latestReleases/latest_release_1788359345406_054ae876-9661-4bf2-b16c-29736e5f72e9_Press_Release_Page___Press_Information_Bureau.pdf",
             "releaseTitle": "Press Release on additional information related to GDP estimates received after release of Q1 Estimates of FY 2026-27"
+          }
+        },
+        {
+          "label": "Q2 FY27",
+          "value": 7.92,
+          "kind": "actual",
+          "provenanceStatus": "verified",
+          "classification": "constant-price real GDP",
+          "baseYear": "2022-23",
+          "series": "Current",
+          "frequency": "Quarterly",
+          "revisionStatus": "Not stated by API",
+          "unit": "₹ Crore",
+          "publicationDate": "2026-11-30",
+          "provenance": {
+            "sourceUrl": "https://api.mospi.gov.in/api/nas/getNASData?base_year=2022-23&series=Current&frequency_code=2&indicator_code=5&limit=100",
+            "publishedAt": "2026-11-30",
+            "fetchedAt": "2026-11-30T12:45:06.895Z",
+            "verifiedAt": "2026-11-30T12:45:06.895Z",
+            "publicationUrl": "https://www.mospi.gov.in/uploads/latestReleases/latest_release_1796034726977_7aa38d5e-44ef-4eda-9a1c-43e6f4666502_Press_Note_on_GDP_Estimates_for_Q2_2026-27.pdf",
+            "releaseTitle": "Press Note On Quarterly estimates of Gross Domestic Product for the Second quarter (July–September) of 2026-27"
           }
         }
       ],
       "estimates": [
-        {
-          "label": "Q2 FY27",
-          "value": 7.2,
-          "kind": "projection",
-          "provenance": {
-            "sourceUrl": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=63742",
-            "publishedAt": "2026-10-07",
-            "fetchedAt": "2026-11-18T11:44:53.362Z",
-            "verifiedAt": "2026-11-18T11:44:53.362Z"
-          }
-        },
         {
           "label": "Q3 FY27",
           "value": 6.9,
@@ -592,8 +651,8 @@
           "provenance": {
             "sourceUrl": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=63742",
             "publishedAt": "2026-10-07",
-            "fetchedAt": "2026-11-18T11:44:53.362Z",
-            "verifiedAt": "2026-11-18T11:44:53.362Z"
+            "fetchedAt": "2026-11-30T12:45:06.895Z",
+            "verifiedAt": "2026-11-30T12:45:06.895Z"
           }
         },
         {
@@ -603,8 +662,8 @@
           "provenance": {
             "sourceUrl": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=63742",
             "publishedAt": "2026-10-07",
-            "fetchedAt": "2026-11-18T11:44:53.362Z",
-            "verifiedAt": "2026-11-18T11:44:53.362Z"
+            "fetchedAt": "2026-11-30T12:45:06.895Z",
+            "verifiedAt": "2026-11-30T12:45:06.895Z"
           }
         },
         {
@@ -614,19 +673,19 @@
           "provenance": {
             "sourceUrl": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=63742",
             "publishedAt": "2026-10-07",
-            "fetchedAt": "2026-11-18T11:44:53.362Z",
-            "verifiedAt": "2026-11-18T11:44:53.362Z"
+            "fetchedAt": "2026-11-30T12:45:06.895Z",
+            "verifiedAt": "2026-11-30T12:45:06.895Z"
           }
         }
       ]
     },
     "provenance": {
       "sourceUrl": "https://api.mospi.gov.in/api/nas/getNASData?base_year=2022-23&series=Current&frequency_code=2&indicator_code=5&limit=100",
-      "publishedAt": "2026-09-02",
-      "fetchedAt": "2026-11-18T11:44:53.362Z",
-      "verifiedAt": "2026-11-18T11:44:53.362Z",
-      "publicationUrl": "https://www.mospi.gov.in/uploads/latestReleases/latest_release_1788359345406_054ae876-9661-4bf2-b16c-29736e5f72e9_Press_Release_Page___Press_Information_Bureau.pdf",
-      "releaseTitle": "Press Release on additional information related to GDP estimates received after release of Q1 Estimates of FY 2026-27"
+      "publishedAt": "2026-11-30",
+      "fetchedAt": "2026-11-30T12:45:06.895Z",
+      "verifiedAt": "2026-11-30T12:45:06.895Z",
+      "publicationUrl": "https://www.mospi.gov.in/uploads/latestReleases/latest_release_1796034726977_7aa38d5e-44ef-4eda-9a1c-43e6f4666502_Press_Note_on_GDP_Estimates_for_Q2_2026-27.pdf",
+      "releaseTitle": "Press Note On Quarterly estimates of Gross Domestic Product for the Second quarter (July–September) of 2026-27"
     },
     "source": "MoSPI National Accounts Statistics"
   },

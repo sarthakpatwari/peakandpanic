@@ -5,219 +5,219 @@
     "country": "India"
   },
   "fiscalYear": "2026-27",
-  "referencePeriod": "Apr–Sep FY2026-27",
+  "referencePeriod": "Apr–Oct FY2026-27",
   "monthly": {
     "classification": "unaudited provisional",
     "coverage": "year-to-date",
-    "monthsElapsed": 6,
+    "monthsElapsed": 7,
     "cumulative": true,
     "actuals": {
       "revenueReceipts": {
         "indicatorId": "revenueReceipts",
         "indicatorLabel": "Revenue receipts",
         "fiscalYear": "2026-27",
-        "referencePeriod": "Apr–Sep FY2026-27",
+        "referencePeriod": "Apr–Oct FY2026-27",
         "startDate": "2026-04-01",
-        "endDate": "2026-09-30",
+        "endDate": "2026-10-31",
         "coverage": "year-to-date",
-        "monthsElapsed": 6,
+        "monthsElapsed": 7,
         "cumulative": true,
         "frequency": "monthly",
-        "value": 1756820,
+        "value": 1867848,
         "unit": "INR crore",
         "definition": "Revenue receipts",
         "estimateClass": "unaudited-provisional-actual",
         "source": {
           "agency": "Controller General of Accounts",
           "documentTitle": "Union Government Accounts at a Glance",
-          "sourceUrl": "https://cga.nic.in/writereaddata/MonthAccount/92026/DATA2627.htm",
-          "publicationDate": "2026-10-30"
+          "sourceUrl": "https://cga.nic.in/writereaddata/MonthAccount/102026/DATA2627.htm",
+          "publicationDate": "2026-11-30"
         },
-        "verifiedAt": "2026-11-20T05:11:38.707Z"
+        "verifiedAt": "2026-11-30T12:45:06.895Z"
       },
       "netTaxRevenueToCentre": {
         "indicatorId": "netTaxRevenueToCentre",
         "indicatorLabel": "Net tax revenue to Centre",
         "fiscalYear": "2026-27",
-        "referencePeriod": "Apr–Sep FY2026-27",
+        "referencePeriod": "Apr–Oct FY2026-27",
         "startDate": "2026-04-01",
-        "endDate": "2026-09-30",
+        "endDate": "2026-10-31",
         "coverage": "year-to-date",
-        "monthsElapsed": 6,
+        "monthsElapsed": 7,
         "cumulative": true,
         "frequency": "monthly",
-        "value": 1276088,
+        "value": 1357055,
         "unit": "INR crore",
         "definition": "Net tax revenue to Centre",
         "estimateClass": "unaudited-provisional-actual",
         "source": {
           "agency": "Controller General of Accounts",
           "documentTitle": "Union Government Accounts at a Glance",
-          "sourceUrl": "https://cga.nic.in/writereaddata/MonthAccount/92026/DATA2627.htm",
-          "publicationDate": "2026-10-30"
+          "sourceUrl": "https://cga.nic.in/writereaddata/MonthAccount/102026/DATA2627.htm",
+          "publicationDate": "2026-11-30"
         },
-        "verifiedAt": "2026-11-20T05:11:38.707Z"
+        "verifiedAt": "2026-11-30T12:45:06.895Z"
       },
       "nonDebtCapitalReceipts": {
         "indicatorId": "nonDebtCapitalReceipts",
         "indicatorLabel": "Non-debt capital receipts",
         "fiscalYear": "2026-27",
-        "referencePeriod": "Apr–Sep FY2026-27",
+        "referencePeriod": "Apr–Oct FY2026-27",
         "startDate": "2026-04-01",
-        "endDate": "2026-09-30",
+        "endDate": "2026-10-31",
         "coverage": "year-to-date",
-        "monthsElapsed": 6,
+        "monthsElapsed": 7,
         "cumulative": true,
         "frequency": "monthly",
-        "value": 78602,
+        "value": 83197,
         "unit": "INR crore",
         "definition": "Non-debt capital receipts",
         "estimateClass": "unaudited-provisional-actual",
         "source": {
           "agency": "Controller General of Accounts",
           "documentTitle": "Union Government Accounts at a Glance",
-          "sourceUrl": "https://cga.nic.in/writereaddata/MonthAccount/92026/DATA2627.htm",
-          "publicationDate": "2026-10-30"
+          "sourceUrl": "https://cga.nic.in/writereaddata/MonthAccount/102026/DATA2627.htm",
+          "publicationDate": "2026-11-30"
         },
-        "verifiedAt": "2026-11-20T05:11:38.707Z"
+        "verifiedAt": "2026-11-30T12:45:06.895Z"
       },
       "totalNonDebtReceipts": {
         "indicatorId": "totalNonDebtReceipts",
         "indicatorLabel": "Total non-debt receipts (revenue receipts plus non-debt capital receipts)",
         "fiscalYear": "2026-27",
-        "referencePeriod": "Apr–Sep FY2026-27",
+        "referencePeriod": "Apr–Oct FY2026-27",
         "startDate": "2026-04-01",
-        "endDate": "2026-09-30",
+        "endDate": "2026-10-31",
         "coverage": "year-to-date",
-        "monthsElapsed": 6,
+        "monthsElapsed": 7,
         "cumulative": true,
         "frequency": "monthly",
-        "value": 1835422,
+        "value": 1951045,
         "unit": "INR crore",
         "definition": "Total non-debt receipts (revenue receipts plus non-debt capital receipts)",
         "estimateClass": "unaudited-provisional-actual",
         "source": {
           "agency": "Controller General of Accounts",
           "documentTitle": "Union Government Accounts at a Glance",
-          "sourceUrl": "https://cga.nic.in/writereaddata/MonthAccount/92026/DATA2627.htm",
-          "publicationDate": "2026-10-30"
+          "sourceUrl": "https://cga.nic.in/writereaddata/MonthAccount/102026/DATA2627.htm",
+          "publicationDate": "2026-11-30"
         },
-        "verifiedAt": "2026-11-20T05:11:38.707Z"
+        "verifiedAt": "2026-11-30T12:45:06.895Z"
       },
       "revenueExpenditure": {
         "indicatorId": "revenueExpenditure",
         "indicatorLabel": "Revenue expenditure",
         "fiscalYear": "2026-27",
-        "referencePeriod": "Apr–Sep FY2026-27",
+        "referencePeriod": "Apr–Oct FY2026-27",
         "startDate": "2026-04-01",
-        "endDate": "2026-09-30",
+        "endDate": "2026-10-31",
         "coverage": "year-to-date",
-        "monthsElapsed": 6,
+        "monthsElapsed": 7,
         "cumulative": true,
         "frequency": "monthly",
-        "value": 1895288,
+        "value": 2200485,
         "unit": "INR crore",
         "definition": "Revenue expenditure",
         "estimateClass": "unaudited-provisional-actual",
         "source": {
           "agency": "Controller General of Accounts",
           "documentTitle": "Union Government Accounts at a Glance",
-          "sourceUrl": "https://cga.nic.in/writereaddata/MonthAccount/92026/DATA2627.htm",
-          "publicationDate": "2026-10-30"
+          "sourceUrl": "https://cga.nic.in/writereaddata/MonthAccount/102026/DATA2627.htm",
+          "publicationDate": "2026-11-30"
         },
-        "verifiedAt": "2026-11-20T05:11:38.707Z"
+        "verifiedAt": "2026-11-30T12:45:06.895Z"
       },
       "capitalExpenditure": {
         "indicatorId": "capitalExpenditure",
         "indicatorLabel": "Capital expenditure",
         "fiscalYear": "2026-27",
-        "referencePeriod": "Apr–Sep FY2026-27",
+        "referencePeriod": "Apr–Oct FY2026-27",
         "startDate": "2026-04-01",
-        "endDate": "2026-09-30",
+        "endDate": "2026-10-31",
         "coverage": "year-to-date",
-        "monthsElapsed": 6,
+        "monthsElapsed": 7,
         "cumulative": true,
         "frequency": "monthly",
-        "value": 654547,
+        "value": 704930,
         "unit": "INR crore",
         "definition": "Capital expenditure",
         "estimateClass": "unaudited-provisional-actual",
         "source": {
           "agency": "Controller General of Accounts",
           "documentTitle": "Union Government Accounts at a Glance",
-          "sourceUrl": "https://cga.nic.in/writereaddata/MonthAccount/92026/DATA2627.htm",
-          "publicationDate": "2026-10-30"
+          "sourceUrl": "https://cga.nic.in/writereaddata/MonthAccount/102026/DATA2627.htm",
+          "publicationDate": "2026-11-30"
         },
-        "verifiedAt": "2026-11-20T05:11:38.707Z"
+        "verifiedAt": "2026-11-30T12:45:06.895Z"
       },
       "totalExpenditure": {
         "indicatorId": "totalExpenditure",
         "indicatorLabel": "Total expenditure",
         "fiscalYear": "2026-27",
-        "referencePeriod": "Apr–Sep FY2026-27",
+        "referencePeriod": "Apr–Oct FY2026-27",
         "startDate": "2026-04-01",
-        "endDate": "2026-09-30",
+        "endDate": "2026-10-31",
         "coverage": "year-to-date",
-        "monthsElapsed": 6,
+        "monthsElapsed": 7,
         "cumulative": true,
         "frequency": "monthly",
-        "value": 2549835,
+        "value": 2905415,
         "unit": "INR crore",
         "definition": "Total expenditure",
         "estimateClass": "unaudited-provisional-actual",
         "source": {
           "agency": "Controller General of Accounts",
           "documentTitle": "Union Government Accounts at a Glance",
-          "sourceUrl": "https://cga.nic.in/writereaddata/MonthAccount/92026/DATA2627.htm",
-          "publicationDate": "2026-10-30"
+          "sourceUrl": "https://cga.nic.in/writereaddata/MonthAccount/102026/DATA2627.htm",
+          "publicationDate": "2026-11-30"
         },
-        "verifiedAt": "2026-11-20T05:11:38.707Z"
+        "verifiedAt": "2026-11-30T12:45:06.895Z"
       },
       "fiscalDeficit": {
         "indicatorId": "fiscalDeficit",
         "indicatorLabel": "Fiscal deficit (total expenditure less total non-debt receipts)",
         "fiscalYear": "2026-27",
-        "referencePeriod": "Apr–Sep FY2026-27",
+        "referencePeriod": "Apr–Oct FY2026-27",
         "startDate": "2026-04-01",
-        "endDate": "2026-09-30",
+        "endDate": "2026-10-31",
         "coverage": "year-to-date",
-        "monthsElapsed": 6,
+        "monthsElapsed": 7,
         "cumulative": true,
         "frequency": "monthly",
-        "value": 714413,
+        "value": 954370,
         "unit": "INR crore",
         "definition": "Fiscal deficit (total expenditure less total non-debt receipts)",
         "estimateClass": "unaudited-provisional-actual",
         "source": {
           "agency": "Controller General of Accounts",
           "documentTitle": "Union Government Accounts at a Glance",
-          "sourceUrl": "https://cga.nic.in/writereaddata/MonthAccount/92026/DATA2627.htm",
-          "publicationDate": "2026-10-30"
+          "sourceUrl": "https://cga.nic.in/writereaddata/MonthAccount/102026/DATA2627.htm",
+          "publicationDate": "2026-11-30"
         },
-        "verifiedAt": "2026-11-20T05:11:38.707Z"
+        "verifiedAt": "2026-11-30T12:45:06.895Z"
       },
       "revenueDeficit": {
         "indicatorId": "revenueDeficit",
         "indicatorLabel": "Revenue deficit (revenue expenditure less revenue receipts)",
         "fiscalYear": "2026-27",
-        "referencePeriod": "Apr–Sep FY2026-27",
+        "referencePeriod": "Apr–Oct FY2026-27",
         "startDate": "2026-04-01",
-        "endDate": "2026-09-30",
+        "endDate": "2026-10-31",
         "coverage": "year-to-date",
-        "monthsElapsed": 6,
+        "monthsElapsed": 7,
         "cumulative": true,
         "frequency": "monthly",
-        "value": 138468,
+        "value": 332637,
         "unit": "INR crore",
         "definition": "Revenue deficit (revenue expenditure less revenue receipts)",
         "estimateClass": "unaudited-provisional-actual",
         "source": {
           "agency": "Controller General of Accounts",
           "documentTitle": "Union Government Accounts at a Glance",
-          "sourceUrl": "https://cga.nic.in/writereaddata/MonthAccount/92026/DATA2627.htm",
-          "publicationDate": "2026-10-30"
+          "sourceUrl": "https://cga.nic.in/writereaddata/MonthAccount/102026/DATA2627.htm",
+          "publicationDate": "2026-11-30"
         },
-        "verifiedAt": "2026-11-20T05:11:38.707Z"
+        "verifiedAt": "2026-11-30T12:45:06.895Z"
       }
     }
   },
@@ -241,10 +241,10 @@
         "source": {
           "agency": "Controller General of Accounts",
           "documentTitle": "Union Government Accounts at a Glance",
-          "sourceUrl": "https://cga.nic.in/writereaddata/MonthAccount/92026/DATA2627.htm",
-          "publicationDate": "2026-10-30"
+          "sourceUrl": "https://cga.nic.in/writereaddata/MonthAccount/102026/DATA2627.htm",
+          "publicationDate": "2026-11-30"
         },
-        "verifiedAt": "2026-11-20T05:11:38.707Z"
+        "verifiedAt": "2026-11-30T12:45:06.895Z"
       },
       "netTaxRevenueToCentre": {
         "indicatorId": "netTaxRevenueToCentre",
@@ -264,10 +264,10 @@
         "source": {
           "agency": "Controller General of Accounts",
           "documentTitle": "Union Government Accounts at a Glance",
-          "sourceUrl": "https://cga.nic.in/writereaddata/MonthAccount/92026/DATA2627.htm",
-          "publicationDate": "2026-10-30"
+          "sourceUrl": "https://cga.nic.in/writereaddata/MonthAccount/102026/DATA2627.htm",
+          "publicationDate": "2026-11-30"
         },
-        "verifiedAt": "2026-11-20T05:11:38.707Z"
+        "verifiedAt": "2026-11-30T12:45:06.895Z"
       },
       "nonDebtCapitalReceipts": {
         "indicatorId": "nonDebtCapitalReceipts",
@@ -287,10 +287,10 @@
         "source": {
           "agency": "Controller General of Accounts",
           "documentTitle": "Union Government Accounts at a Glance",
-          "sourceUrl": "https://cga.nic.in/writereaddata/MonthAccount/92026/DATA2627.htm",
-          "publicationDate": "2026-10-30"
+          "sourceUrl": "https://cga.nic.in/writereaddata/MonthAccount/102026/DATA2627.htm",
+          "publicationDate": "2026-11-30"
         },
-        "verifiedAt": "2026-11-20T05:11:38.707Z"
+        "verifiedAt": "2026-11-30T12:45:06.895Z"
       },
       "totalNonDebtReceipts": {
         "indicatorId": "totalNonDebtReceipts",
@@ -310,10 +310,10 @@
         "source": {
           "agency": "Controller General of Accounts",
           "documentTitle": "Union Government Accounts at a Glance",
-          "sourceUrl": "https://cga.nic.in/writereaddata/MonthAccount/92026/DATA2627.htm",
-          "publicationDate": "2026-10-30"
+          "sourceUrl": "https://cga.nic.in/writereaddata/MonthAccount/102026/DATA2627.htm",
+          "publicationDate": "2026-11-30"
         },
-        "verifiedAt": "2026-11-20T05:11:38.707Z"
+        "verifiedAt": "2026-11-30T12:45:06.895Z"
       },
       "revenueExpenditure": {
         "indicatorId": "revenueExpenditure",
@@ -333,10 +333,10 @@
         "source": {
           "agency": "Controller General of Accounts",
           "documentTitle": "Union Government Accounts at a Glance",
-          "sourceUrl": "https://cga.nic.in/writereaddata/MonthAccount/92026/DATA2627.htm",
-          "publicationDate": "2026-10-30"
+          "sourceUrl": "https://cga.nic.in/writereaddata/MonthAccount/102026/DATA2627.htm",
+          "publicationDate": "2026-11-30"
         },
-        "verifiedAt": "2026-11-20T05:11:38.707Z"
+        "verifiedAt": "2026-11-30T12:45:06.895Z"
       },
       "capitalExpenditure": {
         "indicatorId": "capitalExpenditure",
@@ -356,10 +356,10 @@
         "source": {
           "agency": "Controller General of Accounts",
           "documentTitle": "Union Government Accounts at a Glance",
-          "sourceUrl": "https://cga.nic.in/writereaddata/MonthAccount/92026/DATA2627.htm",
-          "publicationDate": "2026-10-30"
+          "sourceUrl": "https://cga.nic.in/writereaddata/MonthAccount/102026/DATA2627.htm",
+          "publicationDate": "2026-11-30"
         },
-        "verifiedAt": "2026-11-20T05:11:38.707Z"
+        "verifiedAt": "2026-11-30T12:45:06.895Z"
       },
       "totalExpenditure": {
         "indicatorId": "totalExpenditure",
@@ -379,10 +379,10 @@
         "source": {
           "agency": "Controller General of Accounts",
           "documentTitle": "Union Government Accounts at a Glance",
-          "sourceUrl": "https://cga.nic.in/writereaddata/MonthAccount/92026/DATA2627.htm",
-          "publicationDate": "2026-10-30"
+          "sourceUrl": "https://cga.nic.in/writereaddata/MonthAccount/102026/DATA2627.htm",
+          "publicationDate": "2026-11-30"
         },
-        "verifiedAt": "2026-11-20T05:11:38.707Z"
+        "verifiedAt": "2026-11-30T12:45:06.895Z"
       },
       "fiscalDeficit": {
         "indicatorId": "fiscalDeficit",
@@ -402,10 +402,10 @@
         "source": {
           "agency": "Controller General of Accounts",
           "documentTitle": "Union Government Accounts at a Glance",
-          "sourceUrl": "https://cga.nic.in/writereaddata/MonthAccount/92026/DATA2627.htm",
-          "publicationDate": "2026-10-30"
+          "sourceUrl": "https://cga.nic.in/writereaddata/MonthAccount/102026/DATA2627.htm",
+          "publicationDate": "2026-11-30"
         },
-        "verifiedAt": "2026-11-20T05:11:38.707Z"
+        "verifiedAt": "2026-11-30T12:45:06.895Z"
       },
       "revenueDeficit": {
         "indicatorId": "revenueDeficit",
@@ -425,10 +425,10 @@
         "source": {
           "agency": "Controller General of Accounts",
           "documentTitle": "Union Government Accounts at a Glance",
-          "sourceUrl": "https://cga.nic.in/writereaddata/MonthAccount/92026/DATA2627.htm",
-          "publicationDate": "2026-10-30"
+          "sourceUrl": "https://cga.nic.in/writereaddata/MonthAccount/102026/DATA2627.htm",
+          "publicationDate": "2026-11-30"
         },
-        "verifiedAt": "2026-11-20T05:11:38.707Z"
+        "verifiedAt": "2026-11-30T12:45:06.895Z"
       }
     },
     "revisedEstimates": null,
@@ -440,24 +440,24 @@
         "indicatorId": "fiscalDeficit",
         "indicatorLabel": "Fiscal deficit (total expenditure less total non-debt receipts)",
         "fiscalYear": "2026-27",
-        "referencePeriod": "Apr–Sep FY2026-27",
+        "referencePeriod": "Apr–Oct FY2026-27",
         "startDate": "2026-04-01",
-        "endDate": "2026-09-30",
+        "endDate": "2026-10-31",
         "coverage": "year-to-date",
-        "monthsElapsed": 6,
+        "monthsElapsed": 7,
         "cumulative": true,
         "frequency": "monthly",
-        "value": 714413,
+        "value": 954370,
         "unit": "INR crore",
         "definition": "Fiscal deficit (total expenditure less total non-debt receipts)",
         "estimateClass": "unaudited-provisional-actual",
         "source": {
           "agency": "Controller General of Accounts",
           "documentTitle": "Union Government Accounts at a Glance",
-          "sourceUrl": "https://cga.nic.in/writereaddata/MonthAccount/92026/DATA2627.htm",
-          "publicationDate": "2026-10-30"
+          "sourceUrl": "https://cga.nic.in/writereaddata/MonthAccount/102026/DATA2627.htm",
+          "publicationDate": "2026-11-30"
         },
-        "verifiedAt": "2026-11-20T05:11:38.707Z"
+        "verifiedAt": "2026-11-30T12:45:06.895Z"
       },
       "denominator": {
         "indicatorId": "fiscalDeficit",
@@ -477,18 +477,18 @@
         "source": {
           "agency": "Controller General of Accounts",
           "documentTitle": "Union Government Accounts at a Glance",
-          "sourceUrl": "https://cga.nic.in/writereaddata/MonthAccount/92026/DATA2627.htm",
-          "publicationDate": "2026-10-30"
+          "sourceUrl": "https://cga.nic.in/writereaddata/MonthAccount/102026/DATA2627.htm",
+          "publicationDate": "2026-11-30"
         },
-        "verifiedAt": "2026-11-20T05:11:38.707Z"
+        "verifiedAt": "2026-11-30T12:45:06.895Z"
       },
       "formula": "(year-to-date fiscal deficit / full-year Budget Estimate fiscal deficit) × 100",
-      "unroundedResult": 42.12917097150082,
-      "displayedResult": 42.1,
+      "unroundedResult": 56.27951465058899,
+      "displayedResult": 56.3,
       "fiscalYear": "2026-27",
       "unit": "percent"
     }
   },
   "schedule": null,
-  "generatedAt": "2026-11-20T05:11:38.707Z"
+  "generatedAt": "2026-11-30T12:45:06.895Z"
 }

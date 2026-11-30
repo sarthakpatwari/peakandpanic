@@ -20,24 +20,24 @@
       "updatedAt": "2026-11-12"
     },
     "growth": {
-      "value": "7.82%",
+      "value": "7.92%",
       "lines": [
         "Real GDP growth, YoY",
-        "Q1 FY2026-27"
+        "Q2 FY2026-27"
       ],
       "source": "MoSPI National Accounts Statistics",
-      "updatedAt": "2026-09-02"
+      "updatedAt": "2026-11-30"
     },
     "fiscal": {
-      "value": "₹7.14 lakh crore",
+      "value": "₹9.54 lakh crore",
       "lines": [
         "Fiscal deficit",
-        "42.1% of Budget Estimate",
-        "Apr–Sep FY2026-27",
+        "56.3% of Budget Estimate",
+        "Apr–Oct FY2026-27",
         "Provisional actual"
       ],
       "source": "Controller General of Accounts",
-      "updatedAt": "2026-10-30",
+      "updatedAt": "2026-11-30",
       "status": "available"
     }
   }
