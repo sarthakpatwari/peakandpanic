@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-28T03:39:05.806Z",
+  "updatedAt": "2026-12-04T10:16:15.749Z",
   "releaseSchedules": {
     "inflation": {
       "indicator": "All India Consumer Price Index (CPI)",
@@ -13,15 +13,15 @@
     },
     "growth": {
       "indicator": "Gross Domestic Product (GDP)",
-      "releaseTitle": "Quarterly Estimates of GDP for Q2, FY 2026-27",
-      "nextReleaseDate": "2026-11-30",
+      "releaseTitle": "First Advance Estimates of GDP for FY 2026-27",
+      "nextReleaseDate": "2027-01-07",
       "sourceUrl": "https://www.mospi.gov.in/uploads/documents/releaseCalender/1793948871564-ARC%202026-27%20updated%20till%20October%202026.pdf",
-      "verifiedAt": "2026-11-19T13:32:17.943Z",
+      "verifiedAt": "2026-11-30T08:26:56.282Z",
       "provenanceStatus": "verified-official-schedule",
       "matchingBasis": "GDP title keyword and release classification",
       "sourcePublishedAt": "2026-11-06",
-      "releaseType": "quarterly GDP",
-      "reportingPeriod": "Q2 FY2026-27"
+      "releaseType": "annual GDP",
+      "reportingPeriod": "FY2026-27"
     }
   },
   "repo": {
@@ -37,8 +37,8 @@
         "provenance": {
           "sourceUrl": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=60176",
           "publishedAt": "2025-04-09",
-          "fetchedAt": "2026-11-23T07:41:25.602Z",
-          "verifiedAt": "2026-11-23T07:41:25.602Z",
+          "fetchedAt": "2026-12-04T10:16:15.749Z",
+          "verifiedAt": "2026-12-04T10:16:15.749Z",
           "sourceTitle": "Resolution of the Monetary Policy Committee (MPC) April 7 to 9, 2025",
           "releaseIdentifier": "Press Release: 2025-2026/61"
         },
@@ -60,8 +60,8 @@
           "provenance": {
             "sourceUrl": "https://rbi.org.in/scripts/FS_Notification.aspx?Id=12831&fn=2752&Mode=0",
             "publishedAt": "2025-04-09",
-            "fetchedAt": "2026-11-23T07:41:25.602Z",
-            "verifiedAt": "2026-11-23T07:41:25.602Z",
+            "fetchedAt": "2026-12-04T10:16:15.749Z",
+            "verifiedAt": "2026-12-04T10:16:15.749Z",
             "sourceTitle": "Liquidity Adjustment Facility - Change in rates"
           }
         }
@@ -77,8 +77,8 @@
         "provenance": {
           "sourceUrl": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=60604",
           "publishedAt": "2025-06-06",
-          "fetchedAt": "2026-11-23T07:41:25.602Z",
-          "verifiedAt": "2026-11-23T07:41:25.602Z",
+          "fetchedAt": "2026-12-04T10:16:15.749Z",
+          "verifiedAt": "2026-12-04T10:16:15.749Z",
           "sourceTitle": "Resolution of the Monetary Policy Committee (MPC) June 4 to 6, 2025",
           "releaseIdentifier": "Press Release: 2025-2026/489"
         },
@@ -100,8 +100,8 @@
           "provenance": {
             "sourceUrl": "https://rbi.org.in/scripts/FS_Notification.aspx?Id=12854&fn=2752&Mode=0",
             "publishedAt": "2025-06-06",
-            "fetchedAt": "2026-11-23T07:41:25.602Z",
-            "verifiedAt": "2026-11-23T07:41:25.602Z",
+            "fetchedAt": "2026-12-04T10:16:15.749Z",
+            "verifiedAt": "2026-12-04T10:16:15.749Z",
             "sourceTitle": "Liquidity Adjustment Facility - Change in rates"
           }
         }
@@ -117,8 +117,8 @@
         "provenance": {
           "sourceUrl": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=61749",
           "publishedAt": "2025-12-05",
-          "fetchedAt": "2026-11-23T07:41:25.602Z",
-          "verifiedAt": "2026-11-23T07:41:25.602Z",
+          "fetchedAt": "2026-12-04T10:16:15.749Z",
+          "verifiedAt": "2026-12-04T10:16:15.749Z",
           "sourceTitle": "Resolution of the Monetary Policy Committee (MPC) December 3 to 5, 2025",
           "releaseIdentifier": "Press Release: 2025-2026/1633"
         },
@@ -136,8 +136,8 @@
           "provenance": {
             "sourceUrl": "https://rbi.org.in/scripts/FS_Notification.aspx?Id=13206&fn=2752&Mode=0",
             "publishedAt": "2025-12-05",
-            "fetchedAt": "2026-11-23T07:41:25.602Z",
-            "verifiedAt": "2026-11-23T07:41:25.602Z",
+            "fetchedAt": "2026-12-04T10:16:15.749Z",
+            "verifiedAt": "2026-12-04T10:16:15.749Z",
             "sourceTitle": "Liquidity Adjustment Facility - Change in rates"
           }
         },
@@ -157,8 +157,8 @@
         "provenance": {
           "sourceUrl": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=63742",
           "publishedAt": "2026-10-07",
-          "fetchedAt": "2026-11-23T07:41:25.602Z",
-          "verifiedAt": "2026-11-23T07:41:25.602Z",
+          "fetchedAt": "2026-12-04T10:16:15.749Z",
+          "verifiedAt": "2026-12-04T10:16:15.749Z",
           "sourceTitle": "Resolution of the Monetary Policy Committee (MPC) October 5 to 7, 2026",
           "releaseIdentifier": "Press Release: 2026-2027/1264"
         },
@@ -176,8 +176,8 @@
           "provenance": {
             "sourceUrl": "https://rbi.org.in/scripts/FS_Notification.aspx?Id=13727&fn=2752&Mode=0",
             "publishedAt": "2026-10-07",
-            "fetchedAt": "2026-11-23T07:41:25.602Z",
-            "verifiedAt": "2026-11-23T07:41:25.602Z",
+            "fetchedAt": "2026-12-04T10:16:15.749Z",
+            "verifiedAt": "2026-12-04T10:16:15.749Z",
             "sourceTitle": "Liquidity Adjustment Facility - Change in rates"
           }
         },
@@ -185,14 +185,32 @@
         "effectiveDateBasis": "explicit-immediate-effect",
         "effectiveDateSourceUrl": "https://rbi.org.in/scripts/FS_Notification.aspx?Id=13727&fn=2752&Mode=0",
         "effectiveDateSourceType": "RBI LAF notification"
+      },
+      {
+        "date": "2026-12-04",
+        "decisionDate": "2026-12-04",
+        "rate": 6,
+        "publicationDate": "2026-12-04",
+        "resolutionUrl": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64116",
+        "verificationStatus": "verified",
+        "sourceTitle": "Resolution of the Monetary Policy Committee (MPC) December 2 to 4, 2026",
+        "provenance": {
+          "sourceUrl": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64116",
+          "publishedAt": "2026-12-04",
+          "fetchedAt": "2026-12-04T10:16:15.749Z",
+          "verifiedAt": "2026-12-04T10:16:15.749Z",
+          "sourceTitle": "Resolution of the Monetary Policy Committee (MPC) December 2 to 4, 2026",
+          "releaseIdentifier": "Press Release: 2026-2027/1638"
+        },
+        "releaseIdentifier": "Press Release: 2026-2027/1638"
       }
     ],
     "source": "RBI MPC resolution",
     "provenance": {
-      "sourceUrl": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=63742",
-      "publishedAt": "2026-10-07",
-      "fetchedAt": "2026-11-23T07:41:25.602Z",
-      "verifiedAt": "2026-11-23T07:41:25.602Z"
+      "sourceUrl": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64116",
+      "publishedAt": "2026-12-04",
+      "fetchedAt": "2026-12-04T10:16:15.749Z",
+      "verifiedAt": "2026-12-04T10:16:15.749Z"
     }
   },
   "mpc": {
@@ -226,13 +244,13 @@
   },
   "stance": {
     "current": "calibrated_tightening",
-    "since": "2026-10-07",
+    "since": "2026-12-04",
     "source": "RBI MPC resolution",
     "provenance": {
-      "sourceUrl": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=63742",
-      "publishedAt": "2026-10-07",
-      "fetchedAt": "2026-11-08T21:31:44.690Z",
-      "verifiedAt": "2026-11-08T21:31:44.690Z"
+      "sourceUrl": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64116",
+      "publishedAt": "2026-12-04",
+      "fetchedAt": "2026-12-04T10:16:15.749Z",
+      "verifiedAt": "2026-12-04T10:16:15.749Z"
     }
   },
   "gdp": {
@@ -251,19 +269,19 @@
       "provenance": {
         "sourceUrl": "https://api.mospi.gov.in/api/nas/getNASData?base_year=2022-23&series=Current&frequency_code=1&indicator_code=5&limit=100",
         "publishedAt": "2026-06-05",
-        "fetchedAt": "2026-11-28T03:39:05.806Z",
-        "verifiedAt": "2026-11-28T03:39:05.806Z",
+        "fetchedAt": "2026-12-04T10:16:15.749Z",
+        "verifiedAt": "2026-12-04T10:16:15.749Z",
         "publicationUrl": "https://www.mospi.gov.in/uploads/latestReleases/latest_release_1780655857536_5ac01869-ca4a-422d-b7a7-57b81da60932_Press_Note_on_GDP_Estimates_for_Q4_2025-26_and_PE_FY_2025-26_F.pdf",
         "releaseTitle": "Press Note on Provisional Estimates of Annual GDP FY 2025-26 and Quarterly Estimates of GDP for Q4 of FY 2025-26"
       }
     },
     "quarter": {
-      "label": "Q1 FY2026-27",
-      "value": 81.36,
-      "nominalValue": 88.27,
-      "previousYearValue": 75.46,
+      "label": "Q2 FY2026-27",
+      "value": 81.39,
+      "nominalValue": 89.84,
+      "previousYearValue": 75.41,
       "decimals": 2,
-      "growth": 7.82,
+      "growth": 7.92,
       "classification": "constant-price real GDP",
       "baseYear": "2022-23",
       "series": "Current",
@@ -271,309 +289,15 @@
       "revisionStatus": "Not stated by API",
       "provenance": {
         "sourceUrl": "https://api.mospi.gov.in/api/nas/getNASData?base_year=2022-23&series=Current&frequency_code=2&indicator_code=5&limit=100",
-        "publishedAt": "2026-09-02",
-        "fetchedAt": "2026-11-28T03:39:05.806Z",
-        "verifiedAt": "2026-11-28T03:39:05.806Z",
-        "publicationUrl": "https://www.mospi.gov.in/uploads/latestReleases/latest_release_1788359345406_054ae876-9661-4bf2-b16c-29736e5f72e9_Press_Release_Page___Press_Information_Bureau.pdf",
-        "releaseTitle": "Press Release on additional information related to GDP estimates received after release of Q1 Estimates of FY 2026-27"
+        "publishedAt": "2026-11-30",
+        "fetchedAt": "2026-12-04T10:16:15.749Z",
+        "verifiedAt": "2026-12-04T10:16:15.749Z",
+        "publicationUrl": "https://www.mospi.gov.in/uploads/latestReleases/latest_release_1796034726977_7aa38d5e-44ef-4eda-9a1c-43e6f4666502_Press_Note_on_GDP_Estimates_for_Q2_2026-27.pdf",
+        "releaseTitle": "Press Note On Quarterly estimates of Gross Domestic Product for the Second quarter (July–September) of 2026-27"
       }
     },
     "unit": "₹ lakh crore",
     "quarterlyHistory": [
-      {
-        "label": "Q2 FY25",
-        "referencePeriod": "Q2 FY2024-25",
-        "indicatorName": "Gross Domestic Product",
-        "indicatorCode": 5,
-        "kind": "actual",
-        "provenanceStatus": "verified",
-        "baseYear": "2022-23",
-        "series": "Current",
-        "frequency": "Quarterly",
-        "revisionStatus": "Not stated by API",
-        "realLevel": 69.75,
-        "nominalLevel": 73.68,
-        "previousYearRealLevel": 65.01,
-        "previousYearNominalLevel": 67.59,
-        "rawRealLevel": 6975107,
-        "rawNominalLevel": 7367750,
-        "rawUnit": "₹ Crore",
-        "displayedUnit": "₹ lakh crore",
-        "realPriceBasis": "Constant prices",
-        "nominalPriceBasis": "Current prices",
-        "realGrowth": {
-          "value": 7.3,
-          "unrounded": 7.297733798944517,
-          "formula": "(current period / comparable previous period - 1) × 100",
-          "currentValue": 6975107,
-          "previousValue": 6500703,
-          "rawUnit": "₹ Crore",
-          "displayedUnit": "%"
-        },
-        "nominalGrowth": {
-          "value": 9.01,
-          "unrounded": 9.01015480026408,
-          "formula": "(current period / comparable previous period - 1) × 100",
-          "currentValue": 7367750,
-          "previousValue": 6758774,
-          "rawUnit": "₹ Crore",
-          "displayedUnit": "%"
-        },
-        "publicationDate": "2026-02-27",
-        "provenance": {
-          "sourceUrl": "https://api.mospi.gov.in/api/nas/getNASData?base_year=2022-23&series=Current&frequency_code=2&indicator_code=5&limit=100",
-          "publishedAt": "2026-02-27",
-          "fetchedAt": "2026-11-28T03:39:05.806Z",
-          "verifiedAt": "2026-11-28T03:39:05.806Z",
-          "publicationUrl": "https://www.mospi.gov.in/uploads/latestReleases/latest_release_1781177791292_64ed3233-1794-4aef-9410-a371ce44a028_latest_release_1772189865181_f040336d-bc57-4aed-b80f-586d9ccb279e_Press_Note_on_New_Series_of_GDP_Estimates_with_Base_Year_2022-23_27022026-F.pdf",
-          "releaseTitle": "Press Note on new series of GDP estimates with base year 2022-23"
-        }
-      },
-      {
-        "label": "Q3 FY25",
-        "referencePeriod": "Q3 FY2024-25",
-        "indicatorName": "Gross Domestic Product",
-        "indicatorCode": 5,
-        "kind": "actual",
-        "provenanceStatus": "verified",
-        "baseYear": "2022-23",
-        "series": "Current",
-        "frequency": "Quarterly",
-        "revisionStatus": "Not stated by API",
-        "realLevel": 78.98,
-        "nominalLevel": 83.55,
-        "previousYearRealLevel": 73.53,
-        "previousYearNominalLevel": 76.14,
-        "rawRealLevel": 7898065,
-        "rawNominalLevel": 8354822,
-        "rawUnit": "₹ Crore",
-        "displayedUnit": "₹ lakh crore",
-        "realPriceBasis": "Constant prices",
-        "nominalPriceBasis": "Current prices",
-        "realGrowth": {
-          "value": 7.42,
-          "unrounded": 7.417163456758691,
-          "formula": "(current period / comparable previous period - 1) × 100",
-          "currentValue": 7898065,
-          "previousValue": 7352703,
-          "rawUnit": "₹ Crore",
-          "displayedUnit": "%"
-        },
-        "nominalGrowth": {
-          "value": 9.73,
-          "unrounded": 9.728898834235311,
-          "formula": "(current period / comparable previous period - 1) × 100",
-          "currentValue": 8354822,
-          "previousValue": 7614058,
-          "rawUnit": "₹ Crore",
-          "displayedUnit": "%"
-        },
-        "publicationDate": "2026-02-27",
-        "provenance": {
-          "sourceUrl": "https://api.mospi.gov.in/api/nas/getNASData?base_year=2022-23&series=Current&frequency_code=2&indicator_code=5&limit=100",
-          "publishedAt": "2026-02-27",
-          "fetchedAt": "2026-11-28T03:39:05.806Z",
-          "verifiedAt": "2026-11-28T03:39:05.806Z",
-          "publicationUrl": "https://www.mospi.gov.in/uploads/latestReleases/latest_release_1781177791292_64ed3233-1794-4aef-9410-a371ce44a028_latest_release_1772189865181_f040336d-bc57-4aed-b80f-586d9ccb279e_Press_Note_on_New_Series_of_GDP_Estimates_with_Base_Year_2022-23_27022026-F.pdf",
-          "releaseTitle": "Press Note on new series of GDP estimates with base year 2022-23"
-        }
-      },
-      {
-        "label": "Q4 FY25",
-        "referencePeriod": "Q4 FY2024-25",
-        "indicatorName": "Gross Domestic Product",
-        "indicatorCode": 5,
-        "kind": "actual",
-        "provenanceStatus": "verified",
-        "baseYear": "2022-23",
-        "series": "Current",
-        "frequency": "Quarterly",
-        "revisionStatus": "Not stated by API",
-        "realLevel": 81.8,
-        "nominalLevel": 86.73,
-        "previousYearRealLevel": 76.72,
-        "previousYearNominalLevel": 79.92,
-        "rawRealLevel": 8180413,
-        "rawNominalLevel": 8672815,
-        "rawUnit": "₹ Crore",
-        "displayedUnit": "₹ lakh crore",
-        "realPriceBasis": "Constant prices",
-        "nominalPriceBasis": "Current prices",
-        "realGrowth": {
-          "value": 6.62,
-          "unrounded": 6.620971416595323,
-          "formula": "(current period / comparable previous period - 1) × 100",
-          "currentValue": 8180413,
-          "previousValue": 7672424,
-          "rawUnit": "₹ Crore",
-          "displayedUnit": "%"
-        },
-        "nominalGrowth": {
-          "value": 8.51,
-          "unrounded": 8.514605679314924,
-          "formula": "(current period / comparable previous period - 1) × 100",
-          "currentValue": 8672815,
-          "previousValue": 7992302,
-          "rawUnit": "₹ Crore",
-          "displayedUnit": "%"
-        },
-        "publicationDate": "2026-02-27",
-        "provenance": {
-          "sourceUrl": "https://api.mospi.gov.in/api/nas/getNASData?base_year=2022-23&series=Current&frequency_code=2&indicator_code=5&limit=100",
-          "publishedAt": "2026-02-27",
-          "fetchedAt": "2026-11-28T03:39:05.806Z",
-          "verifiedAt": "2026-11-28T03:39:05.806Z",
-          "publicationUrl": "https://www.mospi.gov.in/uploads/latestReleases/latest_release_1781177791292_64ed3233-1794-4aef-9410-a371ce44a028_latest_release_1772189865181_f040336d-bc57-4aed-b80f-586d9ccb279e_Press_Note_on_New_Series_of_GDP_Estimates_with_Base_Year_2022-23_27022026-F.pdf",
-          "releaseTitle": "Press Note on new series of GDP estimates with base year 2022-23"
-        }
-      },
-      {
-        "label": "Q1 FY26",
-        "referencePeriod": "Q1 FY2025-26",
-        "indicatorName": "Gross Domestic Product",
-        "indicatorCode": 5,
-        "kind": "actual",
-        "provenanceStatus": "verified",
-        "baseYear": "2022-23",
-        "series": "Current",
-        "frequency": "Quarterly",
-        "revisionStatus": "Not stated by API",
-        "realLevel": 75.46,
-        "nominalLevel": 80,
-        "previousYearRealLevel": 70.62,
-        "previousYearNominalLevel": 74.03,
-        "rawRealLevel": 7546230,
-        "rawNominalLevel": 8000192,
-        "rawUnit": "₹ Crore",
-        "displayedUnit": "₹ lakh crore",
-        "realPriceBasis": "Constant prices",
-        "nominalPriceBasis": "Current prices",
-        "realGrowth": {
-          "value": 6.86,
-          "unrounded": 6.859215080255954,
-          "formula": "(current period / comparable previous period - 1) × 100",
-          "currentValue": 7546230,
-          "previousValue": 7061843,
-          "rawUnit": "₹ Crore",
-          "displayedUnit": "%"
-        },
-        "nominalGrowth": {
-          "value": 8.06,
-          "unrounded": 8.064891950533948,
-          "formula": "(current period / comparable previous period - 1) × 100",
-          "currentValue": 8000192,
-          "previousValue": 7403137,
-          "rawUnit": "₹ Crore",
-          "displayedUnit": "%"
-        },
-        "publicationDate": "2026-02-27",
-        "provenance": {
-          "sourceUrl": "https://api.mospi.gov.in/api/nas/getNASData?base_year=2022-23&series=Current&frequency_code=2&indicator_code=5&limit=100",
-          "publishedAt": "2026-02-27",
-          "fetchedAt": "2026-11-28T03:39:05.806Z",
-          "verifiedAt": "2026-11-28T03:39:05.806Z",
-          "publicationUrl": "https://www.mospi.gov.in/uploads/latestReleases/latest_release_1781177791292_64ed3233-1794-4aef-9410-a371ce44a028_latest_release_1772189865181_f040336d-bc57-4aed-b80f-586d9ccb279e_Press_Note_on_New_Series_of_GDP_Estimates_with_Base_Year_2022-23_27022026-F.pdf",
-          "releaseTitle": "Press Note on new series of GDP estimates with base year 2022-23"
-        }
-      },
-      {
-        "label": "Q2 FY26",
-        "referencePeriod": "Q2 FY2025-26",
-        "indicatorName": "Gross Domestic Product",
-        "indicatorCode": 5,
-        "kind": "actual",
-        "provenanceStatus": "verified",
-        "baseYear": "2022-23",
-        "series": "Current",
-        "frequency": "Quarterly",
-        "revisionStatus": "Not stated by API",
-        "realLevel": 75.41,
-        "nominalLevel": 79.86,
-        "previousYearRealLevel": 69.75,
-        "previousYearNominalLevel": 73.68,
-        "rawRealLevel": 7541258,
-        "rawNominalLevel": 7986163,
-        "rawUnit": "₹ Crore",
-        "displayedUnit": "₹ lakh crore",
-        "realPriceBasis": "Constant prices",
-        "nominalPriceBasis": "Current prices",
-        "realGrowth": {
-          "value": 8.12,
-          "unrounded": 8.116735700255218,
-          "formula": "(current period / comparable previous period - 1) × 100",
-          "currentValue": 7541258,
-          "previousValue": 6975107,
-          "rawUnit": "₹ Crore",
-          "displayedUnit": "%"
-        },
-        "nominalGrowth": {
-          "value": 8.39,
-          "unrounded": 8.393512266295676,
-          "formula": "(current period / comparable previous period - 1) × 100",
-          "currentValue": 7986163,
-          "previousValue": 7367750,
-          "rawUnit": "₹ Crore",
-          "displayedUnit": "%"
-        },
-        "publicationDate": "2026-02-27",
-        "provenance": {
-          "sourceUrl": "https://api.mospi.gov.in/api/nas/getNASData?base_year=2022-23&series=Current&frequency_code=2&indicator_code=5&limit=100",
-          "publishedAt": "2026-02-27",
-          "fetchedAt": "2026-11-28T03:39:05.806Z",
-          "verifiedAt": "2026-11-28T03:39:05.806Z",
-          "publicationUrl": "https://www.mospi.gov.in/uploads/latestReleases/latest_release_1781177791292_64ed3233-1794-4aef-9410-a371ce44a028_latest_release_1772189865181_f040336d-bc57-4aed-b80f-586d9ccb279e_Press_Note_on_New_Series_of_GDP_Estimates_with_Base_Year_2022-23_27022026-F.pdf",
-          "releaseTitle": "Press Note on new series of GDP estimates with base year 2022-23"
-        }
-      },
-      {
-        "label": "Q3 FY26",
-        "referencePeriod": "Q3 FY2025-26",
-        "indicatorName": "Gross Domestic Product",
-        "indicatorCode": 5,
-        "kind": "actual",
-        "provenanceStatus": "verified",
-        "baseYear": "2022-23",
-        "series": "Current",
-        "frequency": "Quarterly",
-        "revisionStatus": "Not stated by API",
-        "realLevel": 85.02,
-        "nominalLevel": 90.83,
-        "previousYearRealLevel": 78.98,
-        "previousYearNominalLevel": 83.55,
-        "rawRealLevel": 8502278,
-        "rawNominalLevel": 9083393,
-        "rawUnit": "₹ Crore",
-        "displayedUnit": "₹ lakh crore",
-        "realPriceBasis": "Constant prices",
-        "nominalPriceBasis": "Current prices",
-        "realGrowth": {
-          "value": 7.65,
-          "unrounded": 7.65013962280634,
-          "formula": "(current period / comparable previous period - 1) × 100",
-          "currentValue": 8502278,
-          "previousValue": 7898065,
-          "rawUnit": "₹ Crore",
-          "displayedUnit": "%"
-        },
-        "nominalGrowth": {
-          "value": 8.72,
-          "unrounded": 8.720365317178501,
-          "formula": "(current period / comparable previous period - 1) × 100",
-          "currentValue": 9083393,
-          "previousValue": 8354822,
-          "rawUnit": "₹ Crore",
-          "displayedUnit": "%"
-        },
-        "publicationDate": "2026-02-27",
-        "provenance": {
-          "sourceUrl": "https://api.mospi.gov.in/api/nas/getNASData?base_year=2022-23&series=Current&frequency_code=2&indicator_code=5&limit=100",
-          "publishedAt": "2026-02-27",
-          "fetchedAt": "2026-11-28T03:39:05.806Z",
-          "verifiedAt": "2026-11-28T03:39:05.806Z",
-          "publicationUrl": "https://www.mospi.gov.in/uploads/latestReleases/latest_release_1781177791292_64ed3233-1794-4aef-9410-a371ce44a028_latest_release_1772189865181_f040336d-bc57-4aed-b80f-586d9ccb279e_Press_Note_on_New_Series_of_GDP_Estimates_with_Base_Year_2022-23_27022026-F.pdf",
-          "releaseTitle": "Press Note on new series of GDP estimates with base year 2022-23"
-        }
-      },
       {
         "label": "Q4 FY26",
         "referencePeriod": "Q4 FY2025-26",
@@ -617,8 +341,8 @@
         "provenance": {
           "sourceUrl": "https://api.mospi.gov.in/api/nas/getNASData?base_year=2022-23&series=Current&frequency_code=2&indicator_code=5&limit=100",
           "publishedAt": "2026-06-05",
-          "fetchedAt": "2026-11-28T03:39:05.806Z",
-          "verifiedAt": "2026-11-28T03:39:05.806Z",
+          "fetchedAt": "2026-12-04T10:16:15.749Z",
+          "verifiedAt": "2026-12-04T10:16:15.749Z",
           "publicationUrl": "https://www.mospi.gov.in/uploads/latestReleases/latest_release_1780655857536_5ac01869-ca4a-422d-b7a7-57b81da60932_Press_Note_on_GDP_Estimates_for_Q4_2025-26_and_PE_FY_2025-26_F.pdf",
           "releaseTitle": "Press Note on Provisional Estimates of Annual GDP FY 2025-26 and Quarterly Estimates of GDP for Q4 of FY 2025-26"
         }
@@ -666,10 +390,59 @@
         "provenance": {
           "sourceUrl": "https://api.mospi.gov.in/api/nas/getNASData?base_year=2022-23&series=Current&frequency_code=2&indicator_code=5&limit=100",
           "publishedAt": "2026-09-02",
-          "fetchedAt": "2026-11-28T03:39:05.806Z",
-          "verifiedAt": "2026-11-28T03:39:05.806Z",
+          "fetchedAt": "2026-12-04T10:16:15.749Z",
+          "verifiedAt": "2026-12-04T10:16:15.749Z",
           "publicationUrl": "https://www.mospi.gov.in/uploads/latestReleases/latest_release_1788359345406_054ae876-9661-4bf2-b16c-29736e5f72e9_Press_Release_Page___Press_Information_Bureau.pdf",
           "releaseTitle": "Press Release on additional information related to GDP estimates received after release of Q1 Estimates of FY 2026-27"
+        }
+      },
+      {
+        "label": "Q2 FY27",
+        "referencePeriod": "Q2 FY2026-27",
+        "indicatorName": "Gross Domestic Product",
+        "indicatorCode": 5,
+        "kind": "actual",
+        "provenanceStatus": "verified",
+        "baseYear": "2022-23",
+        "series": "Current",
+        "frequency": "Quarterly",
+        "revisionStatus": "Not stated by API",
+        "realLevel": 81.39,
+        "nominalLevel": 89.84,
+        "previousYearRealLevel": 75.41,
+        "previousYearNominalLevel": 79.86,
+        "rawRealLevel": 8138585,
+        "rawNominalLevel": 8983745,
+        "rawUnit": "₹ Crore",
+        "displayedUnit": "₹ lakh crore",
+        "realPriceBasis": "Constant prices",
+        "nominalPriceBasis": "Current prices",
+        "realGrowth": {
+          "value": 7.92,
+          "unrounded": 7.92078722144236,
+          "formula": "(current period / comparable previous period - 1) × 100",
+          "currentValue": 8138585,
+          "previousValue": 7541258,
+          "rawUnit": "₹ Crore",
+          "displayedUnit": "%"
+        },
+        "nominalGrowth": {
+          "value": 12.49,
+          "unrounded": 12.491380403830977,
+          "formula": "(current period / comparable previous period - 1) × 100",
+          "currentValue": 8983745,
+          "previousValue": 7986163,
+          "rawUnit": "₹ Crore",
+          "displayedUnit": "%"
+        },
+        "publicationDate": "2026-11-30",
+        "provenance": {
+          "sourceUrl": "https://api.mospi.gov.in/api/nas/getNASData?base_year=2022-23&series=Current&frequency_code=2&indicator_code=5&limit=100",
+          "publishedAt": "2026-11-30",
+          "fetchedAt": "2026-12-04T10:16:15.749Z",
+          "verifiedAt": "2026-12-04T10:16:15.749Z",
+          "publicationUrl": "https://www.mospi.gov.in/uploads/latestReleases/latest_release_1796034726977_7aa38d5e-44ef-4eda-9a1c-43e6f4666502_Press_Note_on_GDP_Estimates_for_Q2_2026-27.pdf",
+          "releaseTitle": "Press Note On Quarterly estimates of Gross Domestic Product for the Second quarter (July–September) of 2026-27"
         }
       }
     ],
@@ -717,8 +490,8 @@
         "provenance": {
           "sourceUrl": "https://api.mospi.gov.in/api/nas/getNASData?base_year=2022-23&series=Current&frequency_code=1&indicator_code=5&limit=100",
           "publishedAt": "2026-06-05",
-          "fetchedAt": "2026-11-28T03:39:05.806Z",
-          "verifiedAt": "2026-11-28T03:39:05.806Z",
+          "fetchedAt": "2026-12-04T10:16:15.749Z",
+          "verifiedAt": "2026-12-04T10:16:15.749Z",
           "publicationUrl": "https://www.mospi.gov.in/uploads/latestReleases/latest_release_1780655857536_5ac01869-ca4a-422d-b7a7-57b81da60932_Press_Note_on_GDP_Estimates_for_Q4_2025-26_and_PE_FY_2025-26_F.pdf",
           "releaseTitle": "Press Note on Provisional Estimates of Annual GDP FY 2025-26 and Quarterly Estimates of GDP for Q4 of FY 2025-26"
         }
@@ -766,8 +539,8 @@
         "provenance": {
           "sourceUrl": "https://api.mospi.gov.in/api/nas/getNASData?base_year=2022-23&series=Current&frequency_code=1&indicator_code=5&limit=100",
           "publishedAt": "2026-06-05",
-          "fetchedAt": "2026-11-28T03:39:05.806Z",
-          "verifiedAt": "2026-11-28T03:39:05.806Z",
+          "fetchedAt": "2026-12-04T10:16:15.749Z",
+          "verifiedAt": "2026-12-04T10:16:15.749Z",
           "publicationUrl": "https://www.mospi.gov.in/uploads/latestReleases/latest_release_1780655857536_5ac01869-ca4a-422d-b7a7-57b81da60932_Press_Note_on_GDP_Estimates_for_Q4_2025-26_and_PE_FY_2025-26_F.pdf",
           "releaseTitle": "Press Note on Provisional Estimates of Annual GDP FY 2025-26 and Quarterly Estimates of GDP for Q4 of FY 2025-26"
         }
@@ -815,8 +588,8 @@
         "provenance": {
           "sourceUrl": "https://api.mospi.gov.in/api/nas/getNASData?base_year=2022-23&series=Current&frequency_code=1&indicator_code=5&limit=100",
           "publishedAt": "2026-06-05",
-          "fetchedAt": "2026-11-28T03:39:05.806Z",
-          "verifiedAt": "2026-11-28T03:39:05.806Z",
+          "fetchedAt": "2026-12-04T10:16:15.749Z",
+          "verifiedAt": "2026-12-04T10:16:15.749Z",
           "publicationUrl": "https://www.mospi.gov.in/uploads/latestReleases/latest_release_1780655857536_5ac01869-ca4a-422d-b7a7-57b81da60932_Press_Note_on_GDP_Estimates_for_Q4_2025-26_and_PE_FY_2025-26_F.pdf",
           "releaseTitle": "Press Note on Provisional Estimates of Annual GDP FY 2025-26 and Quarterly Estimates of GDP for Q4 of FY 2025-26"
         }
@@ -824,132 +597,6 @@
     ],
     "projection": {
       "actuals": [
-        {
-          "label": "Q2 FY25",
-          "value": 7.3,
-          "kind": "actual",
-          "provenanceStatus": "verified",
-          "classification": "constant-price real GDP",
-          "baseYear": "2022-23",
-          "series": "Current",
-          "frequency": "Quarterly",
-          "revisionStatus": "Not stated by API",
-          "unit": "₹ Crore",
-          "publicationDate": "2026-02-27",
-          "provenance": {
-            "sourceUrl": "https://api.mospi.gov.in/api/nas/getNASData?base_year=2022-23&series=Current&frequency_code=2&indicator_code=5&limit=100",
-            "publishedAt": "2026-02-27",
-            "fetchedAt": "2026-11-28T03:39:05.806Z",
-            "verifiedAt": "2026-11-28T03:39:05.806Z",
-            "publicationUrl": "https://www.mospi.gov.in/uploads/latestReleases/latest_release_1781177791292_64ed3233-1794-4aef-9410-a371ce44a028_latest_release_1772189865181_f040336d-bc57-4aed-b80f-586d9ccb279e_Press_Note_on_New_Series_of_GDP_Estimates_with_Base_Year_2022-23_27022026-F.pdf",
-            "releaseTitle": "Press Note on new series of GDP estimates with base year 2022-23"
-          }
-        },
-        {
-          "label": "Q3 FY25",
-          "value": 7.42,
-          "kind": "actual",
-          "provenanceStatus": "verified",
-          "classification": "constant-price real GDP",
-          "baseYear": "2022-23",
-          "series": "Current",
-          "frequency": "Quarterly",
-          "revisionStatus": "Not stated by API",
-          "unit": "₹ Crore",
-          "publicationDate": "2026-02-27",
-          "provenance": {
-            "sourceUrl": "https://api.mospi.gov.in/api/nas/getNASData?base_year=2022-23&series=Current&frequency_code=2&indicator_code=5&limit=100",
-            "publishedAt": "2026-02-27",
-            "fetchedAt": "2026-11-28T03:39:05.806Z",
-            "verifiedAt": "2026-11-28T03:39:05.806Z",
-            "publicationUrl": "https://www.mospi.gov.in/uploads/latestReleases/latest_release_1781177791292_64ed3233-1794-4aef-9410-a371ce44a028_latest_release_1772189865181_f040336d-bc57-4aed-b80f-586d9ccb279e_Press_Note_on_New_Series_of_GDP_Estimates_with_Base_Year_2022-23_27022026-F.pdf",
-            "releaseTitle": "Press Note on new series of GDP estimates with base year 2022-23"
-          }
-        },
-        {
-          "label": "Q4 FY25",
-          "value": 6.62,
-          "kind": "actual",
-          "provenanceStatus": "verified",
-          "classification": "constant-price real GDP",
-          "baseYear": "2022-23",
-          "series": "Current",
-          "frequency": "Quarterly",
-          "revisionStatus": "Not stated by API",
-          "unit": "₹ Crore",
-          "publicationDate": "2026-02-27",
-          "provenance": {
-            "sourceUrl": "https://api.mospi.gov.in/api/nas/getNASData?base_year=2022-23&series=Current&frequency_code=2&indicator_code=5&limit=100",
-            "publishedAt": "2026-02-27",
-            "fetchedAt": "2026-11-28T03:39:05.806Z",
-            "verifiedAt": "2026-11-28T03:39:05.806Z",
-            "publicationUrl": "https://www.mospi.gov.in/uploads/latestReleases/latest_release_1781177791292_64ed3233-1794-4aef-9410-a371ce44a028_latest_release_1772189865181_f040336d-bc57-4aed-b80f-586d9ccb279e_Press_Note_on_New_Series_of_GDP_Estimates_with_Base_Year_2022-23_27022026-F.pdf",
-            "releaseTitle": "Press Note on new series of GDP estimates with base year 2022-23"
-          }
-        },
-        {
-          "label": "Q1 FY26",
-          "value": 6.86,
-          "kind": "actual",
-          "provenanceStatus": "verified",
-          "classification": "constant-price real GDP",
-          "baseYear": "2022-23",
-          "series": "Current",
-          "frequency": "Quarterly",
-          "revisionStatus": "Not stated by API",
-          "unit": "₹ Crore",
-          "publicationDate": "2026-02-27",
-          "provenance": {
-            "sourceUrl": "https://api.mospi.gov.in/api/nas/getNASData?base_year=2022-23&series=Current&frequency_code=2&indicator_code=5&limit=100",
-            "publishedAt": "2026-02-27",
-            "fetchedAt": "2026-11-28T03:39:05.806Z",
-            "verifiedAt": "2026-11-28T03:39:05.806Z",
-            "publicationUrl": "https://www.mospi.gov.in/uploads/latestReleases/latest_release_1781177791292_64ed3233-1794-4aef-9410-a371ce44a028_latest_release_1772189865181_f040336d-bc57-4aed-b80f-586d9ccb279e_Press_Note_on_New_Series_of_GDP_Estimates_with_Base_Year_2022-23_27022026-F.pdf",
-            "releaseTitle": "Press Note on new series of GDP estimates with base year 2022-23"
-          }
-        },
-        {
-          "label": "Q2 FY26",
-          "value": 8.12,
-          "kind": "actual",
-          "provenanceStatus": "verified",
-          "classification": "constant-price real GDP",
-          "baseYear": "2022-23",
-          "series": "Current",
-          "frequency": "Quarterly",
-          "revisionStatus": "Not stated by API",
-          "unit": "₹ Crore",
-          "publicationDate": "2026-02-27",
-          "provenance": {
-            "sourceUrl": "https://api.mospi.gov.in/api/nas/getNASData?base_year=2022-23&series=Current&frequency_code=2&indicator_code=5&limit=100",
-            "publishedAt": "2026-02-27",
-            "fetchedAt": "2026-11-28T03:39:05.806Z",
-            "verifiedAt": "2026-11-28T03:39:05.806Z",
-            "publicationUrl": "https://www.mospi.gov.in/uploads/latestReleases/latest_release_1781177791292_64ed3233-1794-4aef-9410-a371ce44a028_latest_release_1772189865181_f040336d-bc57-4aed-b80f-586d9ccb279e_Press_Note_on_New_Series_of_GDP_Estimates_with_Base_Year_2022-23_27022026-F.pdf",
-            "releaseTitle": "Press Note on new series of GDP estimates with base year 2022-23"
-          }
-        },
-        {
-          "label": "Q3 FY26",
-          "value": 7.65,
-          "kind": "actual",
-          "provenanceStatus": "verified",
-          "classification": "constant-price real GDP",
-          "baseYear": "2022-23",
-          "series": "Current",
-          "frequency": "Quarterly",
-          "revisionStatus": "Not stated by API",
-          "unit": "₹ Crore",
-          "publicationDate": "2026-02-27",
-          "provenance": {
-            "sourceUrl": "https://api.mospi.gov.in/api/nas/getNASData?base_year=2022-23&series=Current&frequency_code=2&indicator_code=5&limit=100",
-            "publishedAt": "2026-02-27",
-            "fetchedAt": "2026-11-28T03:39:05.806Z",
-            "verifiedAt": "2026-11-28T03:39:05.806Z",
-            "publicationUrl": "https://www.mospi.gov.in/uploads/latestReleases/latest_release_1781177791292_64ed3233-1794-4aef-9410-a371ce44a028_latest_release_1772189865181_f040336d-bc57-4aed-b80f-586d9ccb279e_Press_Note_on_New_Series_of_GDP_Estimates_with_Base_Year_2022-23_27022026-F.pdf",
-            "releaseTitle": "Press Note on new series of GDP estimates with base year 2022-23"
-          }
-        },
         {
           "label": "Q4 FY26",
           "value": 8.56,
@@ -965,8 +612,8 @@
           "provenance": {
             "sourceUrl": "https://api.mospi.gov.in/api/nas/getNASData?base_year=2022-23&series=Current&frequency_code=2&indicator_code=5&limit=100",
             "publishedAt": "2026-06-05",
-            "fetchedAt": "2026-11-28T03:39:05.806Z",
-            "verifiedAt": "2026-11-28T03:39:05.806Z",
+            "fetchedAt": "2026-12-04T10:16:15.749Z",
+            "verifiedAt": "2026-12-04T10:16:15.749Z",
             "publicationUrl": "https://www.mospi.gov.in/uploads/latestReleases/latest_release_1780655857536_5ac01869-ca4a-422d-b7a7-57b81da60932_Press_Note_on_GDP_Estimates_for_Q4_2025-26_and_PE_FY_2025-26_F.pdf",
             "releaseTitle": "Press Note on Provisional Estimates of Annual GDP FY 2025-26 and Quarterly Estimates of GDP for Q4 of FY 2025-26"
           }
@@ -986,67 +633,77 @@
           "provenance": {
             "sourceUrl": "https://api.mospi.gov.in/api/nas/getNASData?base_year=2022-23&series=Current&frequency_code=2&indicator_code=5&limit=100",
             "publishedAt": "2026-09-02",
-            "fetchedAt": "2026-11-28T03:39:05.806Z",
-            "verifiedAt": "2026-11-28T03:39:05.806Z",
+            "fetchedAt": "2026-12-04T10:16:15.749Z",
+            "verifiedAt": "2026-12-04T10:16:15.749Z",
             "publicationUrl": "https://www.mospi.gov.in/uploads/latestReleases/latest_release_1788359345406_054ae876-9661-4bf2-b16c-29736e5f72e9_Press_Release_Page___Press_Information_Bureau.pdf",
             "releaseTitle": "Press Release on additional information related to GDP estimates received after release of Q1 Estimates of FY 2026-27"
+          }
+        },
+        {
+          "label": "Q2 FY27",
+          "value": 7.92,
+          "kind": "actual",
+          "provenanceStatus": "verified",
+          "classification": "constant-price real GDP",
+          "baseYear": "2022-23",
+          "series": "Current",
+          "frequency": "Quarterly",
+          "revisionStatus": "Not stated by API",
+          "unit": "₹ Crore",
+          "publicationDate": "2026-11-30",
+          "provenance": {
+            "sourceUrl": "https://api.mospi.gov.in/api/nas/getNASData?base_year=2022-23&series=Current&frequency_code=2&indicator_code=5&limit=100",
+            "publishedAt": "2026-11-30",
+            "fetchedAt": "2026-12-04T10:16:15.749Z",
+            "verifiedAt": "2026-12-04T10:16:15.749Z",
+            "publicationUrl": "https://www.mospi.gov.in/uploads/latestReleases/latest_release_1796034726977_7aa38d5e-44ef-4eda-9a1c-43e6f4666502_Press_Note_on_GDP_Estimates_for_Q2_2026-27.pdf",
+            "releaseTitle": "Press Note On Quarterly estimates of Gross Domestic Product for the Second quarter (July–September) of 2026-27"
           }
         }
       ],
       "estimates": [
         {
-          "label": "Q2 FY27",
-          "value": 7.2,
-          "kind": "projection",
-          "provenance": {
-            "sourceUrl": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=63742",
-            "publishedAt": "2026-10-07",
-            "fetchedAt": "2026-11-28T03:39:05.806Z",
-            "verifiedAt": "2026-11-28T03:39:05.806Z"
-          }
-        },
-        {
           "label": "Q3 FY27",
-          "value": 6.9,
+          "value": 7.5,
           "kind": "projection",
           "provenance": {
-            "sourceUrl": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=63742",
-            "publishedAt": "2026-10-07",
-            "fetchedAt": "2026-11-28T03:39:05.806Z",
-            "verifiedAt": "2026-11-28T03:39:05.806Z"
+            "sourceUrl": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64116",
+            "publishedAt": "2026-12-04",
+            "fetchedAt": "2026-12-04T10:16:15.749Z",
+            "verifiedAt": "2026-12-04T10:16:15.749Z"
           }
         },
         {
           "label": "Q4 FY27",
-          "value": 6.8,
+          "value": 7.1,
           "kind": "projection",
           "provenance": {
-            "sourceUrl": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=63742",
-            "publishedAt": "2026-10-07",
-            "fetchedAt": "2026-11-28T03:39:05.806Z",
-            "verifiedAt": "2026-11-28T03:39:05.806Z"
+            "sourceUrl": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64116",
+            "publishedAt": "2026-12-04",
+            "fetchedAt": "2026-12-04T10:16:15.749Z",
+            "verifiedAt": "2026-12-04T10:16:15.749Z"
           }
         },
         {
           "label": "Q1 FY28",
-          "value": 7.1,
+          "value": 7.2,
           "kind": "projection",
           "provenance": {
-            "sourceUrl": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=63742",
-            "publishedAt": "2026-10-07",
-            "fetchedAt": "2026-11-28T03:39:05.806Z",
-            "verifiedAt": "2026-11-28T03:39:05.806Z"
+            "sourceUrl": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64116",
+            "publishedAt": "2026-12-04",
+            "fetchedAt": "2026-12-04T10:16:15.749Z",
+            "verifiedAt": "2026-12-04T10:16:15.749Z"
           }
         }
       ]
     },
     "provenance": {
       "sourceUrl": "https://api.mospi.gov.in/api/nas/getNASData?base_year=2022-23&series=Current&frequency_code=2&indicator_code=5&limit=100",
-      "publishedAt": "2026-09-02",
-      "fetchedAt": "2026-11-28T03:39:05.806Z",
-      "verifiedAt": "2026-11-28T03:39:05.806Z",
-      "publicationUrl": "https://www.mospi.gov.in/uploads/latestReleases/latest_release_1788359345406_054ae876-9661-4bf2-b16c-29736e5f72e9_Press_Release_Page___Press_Information_Bureau.pdf",
-      "releaseTitle": "Press Release on additional information related to GDP estimates received after release of Q1 Estimates of FY 2026-27"
+      "publishedAt": "2026-11-30",
+      "fetchedAt": "2026-12-04T10:16:15.749Z",
+      "verifiedAt": "2026-12-04T10:16:15.749Z",
+      "publicationUrl": "https://www.mospi.gov.in/uploads/latestReleases/latest_release_1796034726977_7aa38d5e-44ef-4eda-9a1c-43e6f4666502_Press_Note_on_GDP_Estimates_for_Q2_2026-27.pdf",
+      "releaseTitle": "Press Note On Quarterly estimates of Gross Domestic Product for the Second quarter (July–September) of 2026-27"
     },
     "source": "MoSPI National Accounts Statistics"
   },
@@ -1070,8 +727,8 @@
         "provenance": {
           "sourceUrl": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&state_code=1&sector_code=3&division_code=0&limit=100",
           "publishedAt": "2026-02-12",
-          "fetchedAt": "2026-11-19T22:18:14.506Z",
-          "verifiedAt": "2026-11-19T22:18:14.506Z",
+          "fetchedAt": "2026-12-04T10:16:15.749Z",
+          "verifiedAt": "2026-12-04T10:16:15.749Z",
           "publicationUrl": "https://www.mospi.gov.in/uploads/latestReleases/latest_release_1770891893893_6b458c0a-c327-4fef-a554-41131ea67273_Press_Relase_of_CPI_for_Jan26.pdf"
         }
       },
@@ -1088,8 +745,8 @@
         "provenance": {
           "sourceUrl": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&state_code=1&sector_code=3&division_code=0&limit=100",
           "publishedAt": "2026-03-12",
-          "fetchedAt": "2026-11-19T22:18:14.506Z",
-          "verifiedAt": "2026-11-19T22:18:14.506Z",
+          "fetchedAt": "2026-12-04T10:16:15.749Z",
+          "verifiedAt": "2026-12-04T10:16:15.749Z",
           "publicationUrl": "https://www.mospi.gov.in/uploads/latestReleases/latest_release_1773310539387_714ce3b5-4644-4aef-b2e3-64433640a9c3_Press_Release_of_CPI_February_2026.pdf"
         }
       },
@@ -1106,8 +763,8 @@
         "provenance": {
           "sourceUrl": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&state_code=1&sector_code=3&division_code=0&limit=100",
           "publishedAt": "2026-04-13",
-          "fetchedAt": "2026-11-19T22:18:14.506Z",
-          "verifiedAt": "2026-11-19T22:18:14.506Z",
+          "fetchedAt": "2026-12-04T10:16:15.749Z",
+          "verifiedAt": "2026-12-04T10:16:15.749Z",
           "publicationUrl": "https://www.mospi.gov.in/uploads/latestReleases/latest_release_1776075408775_60ad93d0-aedc-405b-864a-d1e965e7ba40_Press_Release_of_CPI_March_2026.pdf"
         }
       },
@@ -1124,8 +781,8 @@
         "provenance": {
           "sourceUrl": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&state_code=1&sector_code=3&division_code=0&limit=100",
           "publishedAt": "2026-05-12",
-          "fetchedAt": "2026-11-19T22:18:14.506Z",
-          "verifiedAt": "2026-11-19T22:18:14.506Z",
+          "fetchedAt": "2026-12-04T10:16:15.749Z",
+          "verifiedAt": "2026-12-04T10:16:15.749Z",
           "publicationUrl": "https://www.mospi.gov.in/uploads/PressRelease/CPI%20Press%20Release%20of%20April%202026.pdf"
         }
       },
@@ -1142,8 +799,8 @@
         "provenance": {
           "sourceUrl": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&state_code=1&sector_code=3&division_code=0&limit=100",
           "publishedAt": "2026-06-12",
-          "fetchedAt": "2026-11-19T22:18:14.506Z",
-          "verifiedAt": "2026-11-19T22:18:14.506Z",
+          "fetchedAt": "2026-12-04T10:16:15.749Z",
+          "verifiedAt": "2026-12-04T10:16:15.749Z",
           "publicationUrl": "https://www.mospi.gov.in/uploads/latestReleases/latest_release_1781259853555_04875571-19f2-4830-9cad-3a1bfd5992e1_Press_Release_of_CPI_for_May_2026.pdf"
         }
       },
@@ -1160,8 +817,8 @@
         "provenance": {
           "sourceUrl": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&state_code=1&sector_code=3&division_code=0&limit=100",
           "publishedAt": "2026-07-13",
-          "fetchedAt": "2026-11-19T22:18:14.506Z",
-          "verifiedAt": "2026-11-19T22:18:14.506Z",
+          "fetchedAt": "2026-12-04T10:16:15.749Z",
+          "verifiedAt": "2026-12-04T10:16:15.749Z",
           "publicationUrl": "https://www.mospi.gov.in/uploads/latestReleases/latest_release_1783937698596_1013f1a1-3400-41aa-b4f4-5bbff10db7b7_Press_Release_of_CPI_for_June_2026.pdf"
         }
       },
@@ -1178,8 +835,8 @@
         "provenance": {
           "sourceUrl": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&state_code=1&sector_code=3&division_code=0&limit=100",
           "publishedAt": "2026-08-12",
-          "fetchedAt": "2026-11-19T22:18:14.506Z",
-          "verifiedAt": "2026-11-19T22:18:14.506Z",
+          "fetchedAt": "2026-12-04T10:16:15.749Z",
+          "verifiedAt": "2026-12-04T10:16:15.749Z",
           "publicationUrl": "https://www.mospi.gov.in/uploads/latestReleases/latest_release_1786529680747_3113661d-1a2b-4b9a-af06-b340193ef9a0_Press_Release_CPI_July_2026.pdf"
         }
       },
@@ -1196,8 +853,8 @@
         "provenance": {
           "sourceUrl": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&state_code=1&sector_code=3&division_code=0&limit=100",
           "publishedAt": "2026-09-14",
-          "fetchedAt": "2026-11-19T22:18:14.506Z",
-          "verifiedAt": "2026-11-19T22:18:14.506Z",
+          "fetchedAt": "2026-12-04T10:16:15.749Z",
+          "verifiedAt": "2026-12-04T10:16:15.749Z",
           "publicationUrl": "https://www.mospi.gov.in/uploads/latestReleases/latest_release_1789381904344_6c792dcf-8a9f-4fca-93d3-99d833bdb358_Press_Release_of_CPI_for_August_2026.pdf"
         }
       },
@@ -1214,8 +871,8 @@
         "provenance": {
           "sourceUrl": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&state_code=1&sector_code=3&division_code=0&limit=100",
           "publishedAt": "2026-10-12",
-          "fetchedAt": "2026-11-19T22:18:14.506Z",
-          "verifiedAt": "2026-11-19T22:18:14.506Z",
+          "fetchedAt": "2026-12-04T10:16:15.749Z",
+          "verifiedAt": "2026-12-04T10:16:15.749Z",
           "publicationUrl": "https://www.mospi.gov.in/uploads/latestReleases/latest_release_1791800601071_643518af-5320-4e52-b78c-75c92b83885b_Press_Release_for_the_month_of_September,_2026.pdf"
         }
       },
@@ -1232,8 +889,8 @@
         "provenance": {
           "sourceUrl": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&state_code=1&sector_code=3&division_code=0&limit=100",
           "publishedAt": "2026-11-12",
-          "fetchedAt": "2026-11-19T22:18:14.506Z",
-          "verifiedAt": "2026-11-19T22:18:14.506Z",
+          "fetchedAt": "2026-12-04T10:16:15.749Z",
+          "verifiedAt": "2026-12-04T10:16:15.749Z",
           "publicationUrl": "https://www.mospi.gov.in/uploads/latestReleases/latest_release_1794478693814_7c90e80f-9e64-4aa4-b44a-1dc727b0fed9_Press_Release_of_CPI_for_October_2026_.pdf"
         }
       }
@@ -1252,8 +909,8 @@
         "provenance": {
           "sourceUrl": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&state_code=1&sector_code=1&division_code=0&limit=100",
           "publishedAt": "2026-11-12",
-          "fetchedAt": "2026-11-19T22:18:14.506Z",
-          "verifiedAt": "2026-11-19T22:18:14.506Z",
+          "fetchedAt": "2026-12-04T10:16:15.749Z",
+          "verifiedAt": "2026-12-04T10:16:15.749Z",
           "publicationUrl": "https://www.mospi.gov.in/uploads/latestReleases/latest_release_1794478693814_7c90e80f-9e64-4aa4-b44a-1dc727b0fed9_Press_Release_of_CPI_for_October_2026_.pdf"
         }
       },
@@ -1270,8 +927,8 @@
         "provenance": {
           "sourceUrl": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&state_code=1&sector_code=2&division_code=0&limit=100",
           "publishedAt": "2026-11-12",
-          "fetchedAt": "2026-11-19T22:18:14.506Z",
-          "verifiedAt": "2026-11-19T22:18:14.506Z",
+          "fetchedAt": "2026-12-04T10:16:15.749Z",
+          "verifiedAt": "2026-12-04T10:16:15.749Z",
           "publicationUrl": "https://www.mospi.gov.in/uploads/latestReleases/latest_release_1794478693814_7c90e80f-9e64-4aa4-b44a-1dc727b0fed9_Press_Release_of_CPI_for_October_2026_.pdf"
         }
       }
@@ -1452,35 +1109,35 @@
       "estimates": [
         {
           "label": "Q3 FY27",
-          "value": 6,
+          "value": 6.3,
           "kind": "projection",
           "provenance": {
-            "sourceUrl": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=63742",
-            "publishedAt": "2026-10-07",
-            "fetchedAt": "2026-11-19T22:18:14.506Z",
-            "verifiedAt": "2026-11-19T22:18:14.506Z"
+            "sourceUrl": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64116",
+            "publishedAt": "2026-12-04",
+            "fetchedAt": "2026-12-04T10:16:15.749Z",
+            "verifiedAt": "2026-12-04T10:16:15.749Z"
           }
         },
         {
           "label": "Q4 FY27",
-          "value": 5.7,
+          "value": 6.1,
           "kind": "projection",
           "provenance": {
-            "sourceUrl": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=63742",
-            "publishedAt": "2026-10-07",
-            "fetchedAt": "2026-11-19T22:18:14.506Z",
-            "verifiedAt": "2026-11-19T22:18:14.506Z"
+            "sourceUrl": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64116",
+            "publishedAt": "2026-12-04",
+            "fetchedAt": "2026-12-04T10:16:15.749Z",
+            "verifiedAt": "2026-12-04T10:16:15.749Z"
           }
         },
         {
           "label": "Q1 FY28",
-          "value": 5.6,
+          "value": 5.8,
           "kind": "projection",
           "provenance": {
-            "sourceUrl": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=63742",
-            "publishedAt": "2026-10-07",
-            "fetchedAt": "2026-11-19T22:18:14.506Z",
-            "verifiedAt": "2026-11-19T22:18:14.506Z"
+            "sourceUrl": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64116",
+            "publishedAt": "2026-12-04",
+            "fetchedAt": "2026-12-04T10:16:15.749Z",
+            "verifiedAt": "2026-12-04T10:16:15.749Z"
           }
         }
       ]
@@ -1495,24 +1152,24 @@
     "provenance": {
       "sourceUrl": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&state_code=1&sector_code=3&division_code=0&limit=100",
       "publishedAt": "2026-11-12",
-      "fetchedAt": "2026-11-19T22:18:14.506Z",
-      "verifiedAt": "2026-11-19T22:18:14.506Z",
+      "fetchedAt": "2026-12-04T10:16:15.749Z",
+      "verifiedAt": "2026-12-04T10:16:15.749Z",
       "publicationUrl": "https://www.mospi.gov.in/uploads/latestReleases/latest_release_1794478693814_7c90e80f-9e64-4aa4-b44a-1dc727b0fed9_Press_Release_of_CPI_for_October_2026_.pdf"
     },
     "source": "MoSPI CPI API (All India Combined)"
   },
   "commentary": {
-    "asOf": "2026-10-07",
+    "asOf": "2026-12-04",
     "source": "RBI MPC resolution",
     "paragraphs": [
-      "After a detailed assessment of the evolving macroeconomic and financial developments and the outlook, the MPC voted unanimously to increase the policy repo rate under the liquidity adjustment facility (LAF) by 25 bps to 5.50 per cent. Consequently, the standing deposit facility (SDF) rate stands adjusted at 5.25 per cent and the marginal standing facility (MSF) rate and the Bank Rate at 5.75 per cent. The MPC also decided to change the stance to calibrated tightening.",
-      "Looking ahead, global economic uncertainty will continue to have some bearing on domestic economic activity."
+      "After a detailed assessment of the evolving macroeconomic and financial developments and the outlook, the MPC voted to increase the policy repo rate under the liquidity adjustment facility (LAF) by 50 bps to 6.00 per cent. Consequently, the standing deposit facility (SDF) rate stands adjusted at 5.75 per cent and the marginal standing facility (MSF) rate and the Bank Rate at 6.25 per cent. The MPC also decided to retain the stance of calibrated tightening.",
+      "Looking ahead, lingering global economic uncertainty continues to pose challenges to the domestic economy."
     ],
     "provenance": {
-      "sourceUrl": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=63742",
-      "publishedAt": "2026-10-07",
-      "fetchedAt": "2026-11-09T06:53:52.713Z",
-      "verifiedAt": "2026-11-09T06:53:52.713Z"
+      "sourceUrl": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64116",
+      "publishedAt": "2026-12-04",
+      "fetchedAt": "2026-12-04T10:16:15.749Z",
+      "verifiedAt": "2026-12-04T10:16:15.749Z"
     }
   },
   "schemaVersion": 3
