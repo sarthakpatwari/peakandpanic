@@ -1,13 +1,13 @@
 {
   "items": {
     "repo": {
-      "value": "5.50%",
+      "value": "6.00%",
       "lines": [
         "Policy repo rate",
-        "Effective 2026-10-07"
+        "Decision 2026-12-04"
       ],
       "source": "RBI MPC resolution",
-      "updatedAt": "2026-10-07"
+      "updatedAt": "2026-12-04"
     },
     "inflation": {
       "value": "6.09%",
