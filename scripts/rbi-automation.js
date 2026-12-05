@@ -327,8 +327,20 @@ function parseReleaseList(payload) {
   if (!payload || !Array.isArray(payload.data)) throw new Error('MoSPI release-list response is malformed');
   return payload.data.map(row => {
     const file = row.file_one && row.file_one.path;
-    return { title: tidy(row.title), publishedAt: row.published_year, sourceUrl: file ? new URL(file, 'https://www.mospi.gov.in/').toString() : null };
-  }).filter(x => validIsoDate(x.publishedAt) && x.sourceUrl);
+    const sourceUrl=file?new URL(file,'https://www.mospi.gov.in/').toString():null;
+    return {title:tidy(row.title),publishedAt:row.published_year,sourceUrl,fileMime:row.file_one&&row.file_one.filemime||null,sourceRecordId:row.id==null?null:String(row.id),fileName:row.file_one&&row.file_one.filename||null};
+  }).filter(x=>x.title&&validIsoDate(x.publishedAt)&&/^https:\/\/(?:www\.)?mospi\.gov\.in\//i.test(x.sourceUrl||'')&&x.fileMime==='application/pdf');
+}
+function mergeReleaseLists(...lists){
+  const merged=new Map();
+  lists.flat().forEach(item=>{
+    if(!item||!item.title||!validIsoDate(item.publishedAt)||!/^https:\/\/(?:www\.)?mospi\.gov\.in\//i.test(item.sourceUrl||''))return;
+    const key=item.sourceUrl;
+    const existing=merged.get(key);
+    if(existing&&(existing.title!==item.title||existing.publishedAt!==item.publishedAt))throw new Error('Conflicting MoSPI release metadata for '+key);
+    merged.set(key,item);
+  });
+  return [...merged.values()];
 }
 function findRelease(releases, kind, period) {
   const pattern = kind === 'cpi' ? /\bCPI\b|Consumer Price Index/i : /\bGDP\b|Gross Domestic Product/i;
@@ -339,10 +351,21 @@ function findRelease(releases, kind, period) {
 }
 function findGdpRelease(releases, quarter, year) {
   const ordinal = {Q1:'first quarter',Q2:'second quarter',Q3:'third quarter',Q4:'fourth quarter'}[quarter];
-  const quarterPattern = new RegExp('\\b'+quarter+'\\b|'+ordinal, 'i');
-  const found = releases.filter(item => /\bGDP\b|Gross Domestic Product/i.test(item.title) && item.title.includes(year) && quarterPattern.test(item.title))
-    .sort((a,b) => a.publishedAt.localeCompare(b.publishedAt)).pop();
-  if (found) return found;
+  const normalizedYear=String(year).replace(/[–—−/]/g,'-').replace(/\s+/g,'');
+  const quarterPattern = new RegExp('\\b'+quarter+'\\b|\\b'+ordinal+'\\b', 'i');
+  const candidates=releases.map(item=>{
+    const title=tidy(item&&item.title).replace(/[–—−]/g,'-');
+    const titleYear=title.replace(/\//g,'-').replace(/\s+/g,'');
+    const quarterlyRelease=/quarterly estimates? of (?:gross domestic product|GDP)/i.test(title);
+    const priorSupplement=/additional information related to GDP estimates received after release of Q[1-4] estimates/i.test(title);
+    return {item,quarterlyRelease,priorSupplement,matches:titleYear.includes(normalizedYear)&&quarterPattern.test(title)};
+  }).filter(candidate=>candidate.matches&&(candidate.quarterlyRelease||candidate.priorSupplement));
+  const primary=candidates.filter(candidate=>candidate.quarterlyRelease).map(candidate=>candidate.item);
+  const fallback=candidates.filter(candidate=>candidate.priorSupplement).map(candidate=>candidate.item);
+  const matches=primary.length?primary:fallback;
+  const unique=[...new Map(matches.map(item=>[item.sourceUrl,item])).values()];
+  if(unique.length>1)throw new Error('Conflicting official MoSPI GDP release metadata for '+quarter+' '+year);
+  if(unique.length===1)return unique[0];
   const seriesRelease=releases.filter(item=>/^Press Note on new series of GDP estimates with base year 2022-23$/i.test(item.title))
     .sort((a,b)=>a.publishedAt.localeCompare(b.publishedAt)).pop();
   if(seriesRelease&&quarterEndDate(year,quarter)<=seriesRelease.publishedAt)return seriesRelease;
@@ -793,7 +816,8 @@ async function fetchSources(nowIso) {
   ]);
   const policyData=await fetchPolicyData(home,policyPages,fetchedAt,notifications);
   const releases=parseReleaseList(JSON.parse(releasesText));
-  return {fetchedAt,currentRate:policyData.currentRate,resolution:policyData.resolution,repoHistory:policyData.repoHistory,schedule:parseSchedule(policyPages[policyPages.length-1].html,URLS.rbiPolicy,fetchedAt),cpi:parseCpi(JSON.parse(cpiText),releases,fetchedAt,{rural:JSON.parse(cpiRuralText),urban:JSON.parse(cpiUrbanText)}),gdp:parseGdp(JSON.parse(gdpQText),JSON.parse(gdpAText),parseReleaseList(JSON.parse(gdpReleasesText)),fetchedAt),releaseSchedules};
+  const gdpReleases=mergeReleaseLists(releases,parseReleaseList(JSON.parse(gdpReleasesText)));
+  return {fetchedAt,currentRate:policyData.currentRate,resolution:policyData.resolution,repoHistory:policyData.repoHistory,schedule:parseSchedule(policyPages[policyPages.length-1].html,URLS.rbiPolicy,fetchedAt),cpi:parseCpi(JSON.parse(cpiText),releases,fetchedAt,{rural:JSON.parse(cpiRuralText),urban:JSON.parse(cpiUrbanText)}),gdp:parseGdp(JSON.parse(gdpQText),JSON.parse(gdpAText),gdpReleases,fetchedAt),releaseSchedules};
 }
 
 async function fetchSourceOutcomes(nowIso) {
@@ -801,7 +825,8 @@ async function fetchSourceOutcomes(nowIso) {
   const homePromise=request(URLS.rbiHome,{accept:'text/html'}),policyPagesPromise=fetchPolicyArchivePages(fetchedAt);
   const notificationsPromise=fetchRepoNotifications(fetchedAt);
   const releasesPromise=request(URLS.mospiReleases,{accept:'application/json',body:JSON.stringify({page_no:1,page_size:100,search_term:'',sort_field:'published_year',sort_order:'DESC',from_date:'',to_date:'',lang:'en'})}).then(text=>parseReleaseList(JSON.parse(text)));
-  const gdpReleasesPromise=request(URLS.mospiReleases,{accept:'application/json',body:JSON.stringify({page_no:1,page_size:100,search_term:'GDP',sort_field:'published_year',sort_order:'DESC',from_date:'',to_date:'',lang:'en'})}).then(text=>parseReleaseList(JSON.parse(text)));
+  const gdpSearchPromise=request(URLS.mospiReleases,{accept:'application/json',body:JSON.stringify({page_no:1,page_size:100,search_term:'GDP',sort_field:'published_year',sort_order:'DESC',from_date:'',to_date:'',lang:'en'})}).then(text=>parseReleaseList(JSON.parse(text)));
+  const gdpReleasesPromise=Promise.all([releasesPromise,gdpSearchPromise]).then(([archive,search])=>mergeReleaseLists(archive,search));
   const releaseSchedulesPromise=fetchReleaseSchedules(fetchedAt);
   const tasks={
     policy:(async()=>{const [home,pages,notificationResult]=await Promise.all([homePromise,policyPagesPromise,notificationsPromise.then(value=>({ok:true,value}),error=>({ok:false,error}))]);return fetchPolicyData(home,pages,fetchedAt,notificationResult.ok?notificationResult.value:[]);})(),
@@ -818,4 +843,4 @@ async function fetchSourceOutcomes(nowIso) {
 }
 function conciseError(error){return tidy(error&&error.message||error||'unknown error').slice(0,300);}
 
-module.exports={URLS,textOf,strictNumber,parseCurrentRates,parsePolicyLinks,parsePolicyIndex,parseRepoDecision,parseLafNotificationLinks,parseLafNotification,reconcileRepoNotifications,reconstructRepoHistory,parseResolution,parseSchedule,parseReleaseList,findRelease,findGdpRelease,parseCpiRows,parseCpi,parseGdp,parseCalendarDocumentMeta,parseReleaseSchedules,extractPdfText,validReleaseSchedule,mergeReleaseSchedule,mergeProjection,buildCandidate,buildMergedCandidate,validateDataset,macroFromCandidate,atomicWriteMany,fetchSources,fetchSourceOutcomes,fetchReleaseSchedules,request,archiveForm,fetchPolicyArchivePages,fetchRepoNotifications,fetchPolicyData};
+module.exports={URLS,textOf,strictNumber,parseCurrentRates,parsePolicyLinks,parsePolicyIndex,parseRepoDecision,parseLafNotificationLinks,parseLafNotification,reconcileRepoNotifications,reconstructRepoHistory,parseResolution,parseSchedule,parseReleaseList,mergeReleaseLists,findRelease,findGdpRelease,parseCpiRows,parseCpi,parseGdp,parseCalendarDocumentMeta,parseReleaseSchedules,extractPdfText,validReleaseSchedule,mergeReleaseSchedule,mergeProjection,buildCandidate,buildMergedCandidate,validateDataset,macroFromCandidate,atomicWriteMany,fetchSources,fetchSourceOutcomes,fetchReleaseSchedules,request,archiveForm,fetchPolicyArchivePages,fetchRepoNotifications,fetchPolicyData};
