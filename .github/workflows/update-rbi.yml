@@ -4,11 +4,11 @@ on:
   schedule:
     # Weekdays every 30 minutes, 03:00-13:59 UTC (08:30-19:29 IST).
     # Scheduled GitHub Actions runs may start later than the nominal time.
-    - cron: '*/30 3-13 * * 1-5'
+    - cron: '30 5,11,14 * * 1-5'
     # Weekday fallback outside the frequent window: 00:17, 16:17 and 20:17 UTC.
-    - cron: '17 0,16,20 * * 1-5'
+    - cron: '30 11 * * 0,6'
     # Weekend fallback every six hours, offset from the top of the hour.
-    - cron: '17 */6 * * 0,6'
+
   workflow_dispatch: {}
 
 permissions:
