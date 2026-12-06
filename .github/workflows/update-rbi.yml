@@ -2,12 +2,12 @@ name: Update RBI data
 
 on:
   schedule:
-    # Weekdays every 30 minutes, 03:00-13:59 UTC (08:30-19:29 IST).
+    # Weekdays at 05:30, 11:30 and 14:30 UTC (11:00, 17:00 and 20:00 IST).
     # Scheduled GitHub Actions runs may start later than the nominal time.
     - cron: '30 5,11,14 * * 1-5'
-    # Weekday fallback outside the frequent window: 00:17, 16:17 and 20:17 UTC.
+    # Weekend daily at 11:30 UTC (17:00 IST).
     - cron: '30 11 * * 0,6'
-    # Weekend fallback every six hours, offset from the top of the hour.
+
 
   workflow_dispatch: {}
 
