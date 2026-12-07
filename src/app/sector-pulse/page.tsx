@@ -7,6 +7,7 @@ import { displayDate, displayTimestamp } from "@/lib/display-date";
 import sectorData from "../../../sector-data.json";
 import autoData from "../../../auto-sector-data.json";
 import infrastructureData from "../../../infrastructure-sector-data.json";
+import travelData from "../../../travel-sector-data.json";
 
 export const metadata: Metadata = {
   title: "Sector Pulse | Peak and Panic",
@@ -47,6 +48,13 @@ type InfrastructureIndicator = {
   id: string; label: string; value: number | null; unit: string | null; reportingPeriod: string | null; observationStatus: string;
   publicationDate: string | null; verifiedAt: string | null; dataStatus: "current" | "last-known-good" | "unavailable"; statusDisclosure: string | null; sourceName: string; sourceUrl: string; methodology: string;
   calculation: null | { unroundedValue: number; displayRoundedValue: number; unit?: string }; history: InfrastructurePoint[];
+};
+
+type TravelPoint = { reportingPeriod: string; value: number | null; unit: string; status: string; publicationDate: string | null; sourceUrl: string | null };
+type TravelIndicator = {
+  id: string; title: string; value: number | null; unit: string | null; reportingPeriod: string | null; frequency: string; scope: string | null;
+  momChange: number | null; yoyChange: number | null; publicationDate: string | null; verifiedAt: string | null; revisionStatus: string | null;
+  sourceName: string; sourceUrl: string; history: TravelPoint[]; availabilityStatus: "current" | "last-known-good" | "unavailable"; statusDisclosure: string | null;
 };
 
 const autoCategoryOrder = ["passengerVehicles", "twoWheelers", "threeWheelers", "commercialVehicles", "tractors"] as const;
@@ -182,6 +190,21 @@ function InfrastructureCard({ indicator }: { indicator: InfrastructureIndicator 
   </article>;
 }
 
+function TravelTrend({ indicator }: { indicator: TravelIndicator }) {
+  const values=indicator.history.filter((point): point is TravelPoint & {value:number}=>typeof point.value==="number"&&Number.isFinite(point.value));
+  if(values.length<2)return <p className="sector-trend-unavailable">Trend unavailable — fewer than two compatible observations.</p>;
+  const min=Math.min(...values.map(point=>point.value)),span=Math.max(...values.map(point=>point.value))-min||1;
+  const coordinates=indicator.history.map((point,index)=>typeof point.value==="number"?{x:index/(indicator.history.length-1)*100,y:38-((point.value-min)/span)*32}:null),segments:Array<Array<{x:number;y:number}>>=[];let segment:Array<{x:number;y:number}>=[];
+  coordinates.forEach(point=>{if(point)segment.push(point);else if(segment.length){segments.push(segment);segment=[];}});if(segment.length)segments.push(segment);
+  const descriptionId=`travel-${indicator.id}-description`,complete=indicator.history.length===12&&indicator.history.every(point=>typeof point.value==="number");
+  return <div className="sector-mini-trend travel-mini-trend"><p className="auto-trend-label">{complete?"12-month trend":"Available monthly history"}</p><svg viewBox="0 0 100 44" role="img" aria-label={`${indicator.title} official monthly history`} aria-describedby={descriptionId} preserveAspectRatio="none"><desc id={descriptionId}>{values.length} compatible monthly observations from {formatMonth(indicator.history[0].reportingPeriod)} to {formatMonth(indicator.history.at(-1)?.reportingPeriod??"")}. Missing months are not connected.</desc>{segments.map((line,index)=>line.length>1?<polyline key={index} points={line.map(point=>`${point.x},${point.y}`).join(" ")} vectorEffect="non-scaling-stroke"/>:<circle key={index} cx={line[0].x} cy={line[0].y} r="1.4"/>)}</svg><span>{formatMonth(indicator.history[0].reportingPeriod)}</span><span>{formatMonth(indicator.history.at(-1)?.reportingPeriod??"")}</span></div>;
+}
+
+function TravelCard({indicator}:{indicator:TravelIndicator}) {
+  const available=indicator.availabilityStatus!=="unavailable"&&typeof indicator.value==="number";
+  return <article className={`sector-metric-card travel-metric-card${available?"":" travel-metric-card--unavailable"}`}><div className="sector-metric-heading"><h3>{indicator.title}</h3><span>{available?(indicator.availabilityStatus==="last-known-good"?"Last validated":"Provisional"):"Unavailable"}</span></div><p className={`sector-metric-value${available?"":" auto-unavailable-value"}`}>{available?`${formatIndianNumber(indicator.value as number,0)} TMT`:"Unavailable"}</p><p className="sector-metric-period">{available?`${formatMonth(indicator.reportingPeriod??"")} · Monthly domestic demand`:"No authenticated compatible observation"}</p>{available?<div className="auto-change-grid"><p className={`auto-change auto-change--${changeDirection(indicator.momChange??0)}`}><span>MoM</span><strong>{formatChange(indicator.momChange as number)}</strong></p><p className={`auto-change auto-change--${changeDirection(indicator.yoyChange??0)}`}><span>YoY</span><strong>{formatChange(indicator.yoyChange as number)}</strong></p></div>:null}{available?<TravelTrend indicator={indicator}/>:<p className="sector-trend-unavailable">{indicator.statusDisclosure}</p>}{indicator.availabilityStatus==="last-known-good"?<p className="infra-status-note">{indicator.statusDisclosure}</p>:null}<div className="sector-metric-source"><a className="source-link" href={indicator.sourceUrl} target="_blank" rel="noopener noreferrer">{indicator.sourceName} <ExternalLinkIcon/></a>{indicator.publicationDate?<span>Published {displayDate(indicator.publicationDate)}</span>:<span>Publication unavailable</span>}{indicator.verifiedAt?<span>Verified {displayTimestamp(indicator.verifiedAt)}</span>:null}</div></article>;
+}
+
 export default function SectorPulsePage() {
   const sectors = sectorData.sectors;
   const indicatorCount = sectors.reduce((total, sector) => total + sector.indicators.length, 0);
@@ -197,6 +220,9 @@ export default function SectorPulsePage() {
   const infrastructureOrder=["unionCapitalExpenditure","iipCapitalGoods","iipInfrastructureConstructionGoods","eightCoreIndustries","steelProduction","cementProduction","electricityActivity"];
   const orderedInfrastructure=infrastructureOrder.map(id=>infrastructureIndicators.find(item=>item.id===id)).filter(Boolean) as InfrastructureIndicator[];
   const infrastructureHistoryCount=orderedInfrastructure.reduce((total,item)=>total+item.history.length,0);
+  const travelOrder=["petrolDemand","dieselDemand","aviationTurbineFuelDemand","domesticAirPassengers","railwayFreightLoading","majorPortCargo","railwayPassengerTraffic"];
+  const orderedTravel=travelOrder.map(id=>(travelData.indicators as Record<string, unknown>)[id] as TravelIndicator).filter(Boolean);
+  const travelHistoryCount=orderedTravel.reduce((total,item)=>total+item.history.length,0);
 
   return (
     <div className="page sector-pulse-page">
@@ -214,9 +240,9 @@ export default function SectorPulsePage() {
               <dl className="sector-stat-list">
                 <div><dt>Sectors mapped</dt><dd>{sectors.length}</dd></div>
                 <div><dt>Indicators mapped</dt><dd>{indicatorCount}</dd></div>
-                <div><dt>Sectors live</dt><dd className="sector-state">3</dd></div>
+                <div><dt>Sectors live</dt><dd className="sector-state">4</dd></div>
               </dl>
-              <p className="sector-summary-note">Banking, Automobiles and Infrastructure &amp; Capex are connected to validated official releases. Unauthenticated series remain explicitly unavailable.</p>
+              <p className="sector-summary-note">Banking, Automobiles, Infrastructure &amp; Capex and Travel &amp; Transport are connected to validated official releases. Unauthenticated series remain explicitly unavailable.</p>
             </aside>
           </div>
         </section>
@@ -350,9 +376,11 @@ export default function SectorPulsePage() {
           </div>
         </section>
 
+        <section className="sector-section sector-travel" aria-labelledby="travel-title"><div className="wrap"><div className="sector-section-heading"><p className="eyebrow">Live official data</p><h2 id="travel-title">Travel &amp; Transport</h2><p>Monthly transport activity and fuel-demand signals from authenticated official releases. Fuel consumption is supporting demand context—not a passenger or freight measure.</p></div><div className="travel-metric-grid">{orderedTravel.map(indicator=><TravelCard key={indicator.id} indicator={indicator}/>)}</div><details className="sector-history-disclosure" id="travel-history"><summary aria-controls="travel-history-table"><span>View full travel history</span><span>{travelHistoryCount} slots</span></summary><div className="table-wrap sector-history-table" id="travel-history-table"><table><caption>Validated Travel &amp; Transport monthly history; unavailable periods remain explicit</caption><thead><tr><th>Indicator</th><th>Period</th><th>Value</th><th>Scope</th><th>Status</th><th>Source</th></tr></thead><tbody>{orderedTravel.flatMap(indicator=>indicator.history.length?indicator.history.map(point=><tr key={`${indicator.id}-${point.reportingPeriod}`}><td>{indicator.title}</td><td>{formatMonth(point.reportingPeriod)}</td><td>{point.value===null?"Unavailable":`${formatIndianNumber(point.value,0)} TMT`}</td><td>{indicator.scope}</td><td>{point.status}</td><td>{point.sourceUrl?<a className="source-link" href={point.sourceUrl} target="_blank" rel="noopener noreferrer">Official <ExternalLinkIcon/></a>:"Unavailable"}</td></tr>):[<tr key={`${indicator.id}-unavailable`}><td>{indicator.title}</td><td>Unavailable</td><td>Unavailable</td><td>{indicator.statusDisclosure}</td><td>Unavailable</td><td><a className="source-link" href={indicator.sourceUrl} target="_blank" rel="noopener noreferrer">Official source <ExternalLinkIcon/></a></td></tr>])}</tbody></table></div></details><div className="travel-methodology"><p><strong>Fuel demand:</strong> PPAC provisional domestic market demand in thousand metric tonnes. Petrol, diesel and ATF remain separate.</p><p><strong>Comparisons:</strong> MoM uses the immediately preceding calendar month; YoY uses the exact same month one year earlier.</p><p><strong>Source limits:</strong> air, rail and major-port values remain unavailable until a recurring structured official series passes the same validation.</p></div></div></section>
+
         <section className="sector-section" aria-labelledby="drivers-title"><div className="wrap"><div className="sector-section-heading"><p className="eyebrow">Cross-sector lens</p><h2 id="drivers-title">Five forces connect the signals.</h2><p>No sector moves alone. These lenses connect releases without collapsing them into an unverified score.</p></div><div className="driver-grid">{drivers.map((driver) => <article className="driver-card" key={driver.name}><h3>{driver.name}</h3><p>{driver.description}</p><span>{driver.sectors}</span></article>)}</div></div></section>
 
-        <section className="sector-section sector-register" aria-labelledby="register-title"><div className="wrap"><div className="sector-section-heading"><p className="eyebrow">Coverage register</p><h2 id="register-title">The indicators behind each sector.</h2><p>Open a sector to see its planned series, update frequency and primary source owner.</p></div><div className="sector-register-grid">{sectors.map((sector) => <details className="sector-register-card" key={sector.id}><summary><span className="sector-card-title"><strong>{sector.name}</strong><span>{sector.description}</span></span><span className="sector-card-count">{sector.id === banking?.id || sector.id === "automobiles" || sector.id === "infrastructure-capex" ? "Live" : `${sector.indicators.length} indicators`}</span></summary><div className="sector-card-body"><div className="sector-source-row" aria-label="Primary sources">{sector.sources.map((source) => <span key={source}>{source}</span>)}</div><div className="sector-indicator-list" role="list">{sector.indicators.map((indicator) => <div className="sector-indicator" role="listitem" key={`${sector.id}-${indicator.name}`}><strong>{indicator.name}</strong><span>{indicator.frequency}</span><small>{sector.id === banking?.id ? "Live · official RBI" : sector.id === "automobiles" ? "Live · official FADA" : sector.id === "infrastructure-capex" ? "Live · CGA / MoSPI; source-limited series disclosed" : "Integration pending"}</small></div>)}</div>{"relatedRoute" in sector && sector.relatedRoute ? <Link className="sector-related-link" href={sector.relatedRoute}>Open the validated Fiscal Tracker</Link> : null}</div></details>)}</div></div></section>
+        <section className="sector-section sector-register" aria-labelledby="register-title"><div className="wrap"><div className="sector-section-heading"><p className="eyebrow">Coverage register</p><h2 id="register-title">The indicators behind each sector.</h2><p>Open a sector to see its planned series, update frequency and primary source owner.</p></div><div className="sector-register-grid">{sectors.map((sector) => <details className="sector-register-card" key={sector.id}><summary><span className="sector-card-title"><strong>{sector.name}</strong><span>{sector.description}</span></span><span className="sector-card-count">{sector.id === banking?.id || sector.id === "automobiles" || sector.id === "infrastructure-capex" || sector.id === "travel-transport" ? "Live" : `${sector.indicators.length} indicators`}</span></summary><div className="sector-card-body"><div className="sector-source-row" aria-label="Primary sources">{sector.sources.map((source) => <span key={source}>{source}</span>)}</div><div className="sector-indicator-list" role="list">{sector.indicators.map((indicator) => <div className="sector-indicator" role="listitem" key={`${sector.id}-${indicator.name}`}><strong>{indicator.name}</strong><span>{indicator.frequency}</span><small>{sector.id === banking?.id ? "Live · official RBI" : sector.id === "automobiles" ? "Live · official FADA" : sector.id === "infrastructure-capex" ? "Live · CGA / MoSPI; source-limited series disclosed" : sector.id === "travel-transport" ? "Live · official PPAC; source-limited series disclosed" : "Integration pending"}</small></div>)}</div>{"relatedRoute" in sector && sector.relatedRoute ? <Link className="sector-related-link" href={sector.relatedRoute}>Open the validated Fiscal Tracker</Link> : null}</div></details>)}</div></div></section>
 
         <section className="sector-section sector-method" aria-labelledby="method-title"><div className="wrap sector-method__layout"><div className="sector-section-heading"><p className="eyebrow">Data standard</p><h2 id="method-title">Designed to fail honestly.</h2><p>A delayed release never becomes a made-up reading. Last validated observations remain attached to their actual reporting periods.</p></div><div className="sector-method-list"><article><span>01</span><div><h3>Actual</h3><p>Published by the named official source.</p></div></article><article><span>02</span><div><h3>Derived</h3><p>Calculated only from compatible validated observations, with the method disclosed.</p></div></article><article><span>03</span><div><h3>Unavailable</h3><p>Shown when identity, period, units or reconciliation cannot be verified.</p></div></article></div></div></section>
       </main>

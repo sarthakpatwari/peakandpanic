@@ -1,0 +1,504 @@
+{
+  "schemaVersion": 1,
+  "sectorId": "travel-transport",
+  "status": "partially-live",
+  "generatedAt": "2026-12-07T06:57:18.803Z",
+  "indicators": {
+    "domesticAirPassengers": {
+      "id": "domesticAirPassengers",
+      "title": "Domestic air passenger traffic",
+      "value": null,
+      "unit": null,
+      "reportingPeriod": null,
+      "frequency": "monthly",
+      "scope": null,
+      "previousMonthComparable": null,
+      "previousYearComparable": null,
+      "momChange": null,
+      "yoyChange": null,
+      "displayMom": null,
+      "displayYoy": null,
+      "publicationDate": null,
+      "fetchedAt": null,
+      "verifiedAt": null,
+      "revisionStatus": null,
+      "sourceName": "Directorate General of Civil Aviation",
+      "sourceUrl": "https://www.dgca.gov.in/digigov-portal/?page=yearly/monthlyStatistics",
+      "history": [],
+      "availabilityStatus": "unavailable",
+      "statusDisclosure": "No authenticated structured monthly DGCA payload is currently available to this updater.",
+      "lastKnownGood": null
+    },
+    "railwayFreightLoading": {
+      "id": "railwayFreightLoading",
+      "title": "Railway freight loading",
+      "value": null,
+      "unit": null,
+      "reportingPeriod": null,
+      "frequency": "monthly",
+      "scope": null,
+      "previousMonthComparable": null,
+      "previousYearComparable": null,
+      "momChange": null,
+      "yoyChange": null,
+      "displayMom": null,
+      "displayYoy": null,
+      "publicationDate": null,
+      "fetchedAt": null,
+      "verifiedAt": null,
+      "revisionStatus": null,
+      "sourceName": "Ministry of Railways",
+      "sourceUrl": "https://indianrailways.gov.in/documents/press-release?page=1&size=30",
+      "history": [],
+      "availabilityStatus": "unavailable",
+      "statusDisclosure": "The official archive publishes releases as documents, but a stable structured 12-month series has not been authenticated.",
+      "lastKnownGood": null
+    },
+    "majorPortCargo": {
+      "id": "majorPortCargo",
+      "title": "Major-port cargo traffic",
+      "value": null,
+      "unit": null,
+      "reportingPeriod": null,
+      "frequency": "monthly",
+      "scope": null,
+      "previousMonthComparable": null,
+      "previousYearComparable": null,
+      "momChange": null,
+      "yoyChange": null,
+      "displayMom": null,
+      "displayYoy": null,
+      "publicationDate": null,
+      "fetchedAt": null,
+      "verifiedAt": null,
+      "revisionStatus": null,
+      "sourceName": "Indian Ports Association",
+      "sourceUrl": "https://ipa.nic.in/index.cshtml?langid=1",
+      "history": [],
+      "availabilityStatus": "unavailable",
+      "statusDisclosure": "The official monthly traffic endpoint was unreachable during source authentication; no value is substituted.",
+      "lastKnownGood": null
+    },
+    "railwayPassengerTraffic": {
+      "id": "railwayPassengerTraffic",
+      "title": "Railway passenger traffic",
+      "value": null,
+      "unit": null,
+      "reportingPeriod": null,
+      "frequency": "monthly",
+      "scope": null,
+      "previousMonthComparable": null,
+      "previousYearComparable": null,
+      "momChange": null,
+      "yoyChange": null,
+      "displayMom": null,
+      "displayYoy": null,
+      "publicationDate": null,
+      "fetchedAt": null,
+      "verifiedAt": null,
+      "revisionStatus": null,
+      "sourceName": "Ministry of Railways",
+      "sourceUrl": "https://indianrailways.gov.in/documents/press-release?page=1&size=30",
+      "history": [],
+      "availabilityStatus": "unavailable",
+      "statusDisclosure": "No current structured and consistently comparable official monthly passenger series has been authenticated.",
+      "lastKnownGood": null
+    },
+    "petrolDemand": {
+      "id": "petrolDemand",
+      "title": "Petrol demand",
+      "value": 3869,
+      "unit": "thousand metric tonnes",
+      "reportingPeriod": "2026-11",
+      "frequency": "monthly",
+      "scope": "India domestic petroleum-product consumption / market demand",
+      "previousMonthComparable": {
+        "reportingPeriod": "2026-10",
+        "value": 3795
+      },
+      "previousYearComparable": {
+        "reportingPeriod": "2025-11",
+        "value": 3517
+      },
+      "momChange": 1.9499341238471635,
+      "yoyChange": 10.008529997156668,
+      "displayMom": 1.9,
+      "displayYoy": 10,
+      "publicationDate": "2026-12-07",
+      "fetchedAt": "2026-12-07T06:57:18.803Z",
+      "verifiedAt": "2026-12-07T06:57:18.803Z",
+      "revisionStatus": "provisional",
+      "sourceName": "Petroleum Planning & Analysis Cell",
+      "sourceUrl": "https://ppac.gov.in/download.php?file=reports/1796624712_PT_Consumption.xlsx",
+      "history": [
+        {
+          "reportingPeriod": "2025-12",
+          "value": 3555,
+          "unit": "thousand metric tonnes",
+          "status": "provisional",
+          "publicationDate": "2026-07-13",
+          "sourceUrl": "https://ppac.gov.in/download.php?file=reports/1783938756_PT Consumption.xlsx"
+        },
+        {
+          "reportingPeriod": "2026-01",
+          "value": 3511,
+          "unit": "thousand metric tonnes",
+          "status": "provisional",
+          "publicationDate": "2026-07-13",
+          "sourceUrl": "https://ppac.gov.in/download.php?file=reports/1783938756_PT Consumption.xlsx"
+        },
+        {
+          "reportingPeriod": "2026-02",
+          "value": 3369,
+          "unit": "thousand metric tonnes",
+          "status": "provisional",
+          "publicationDate": "2026-07-13",
+          "sourceUrl": "https://ppac.gov.in/download.php?file=reports/1783938756_PT Consumption.xlsx"
+        },
+        {
+          "reportingPeriod": "2026-03",
+          "value": 3780,
+          "unit": "thousand metric tonnes",
+          "status": "provisional",
+          "publicationDate": "2026-07-13",
+          "sourceUrl": "https://ppac.gov.in/download.php?file=reports/1783938756_PT Consumption.xlsx"
+        },
+        {
+          "reportingPeriod": "2026-04",
+          "value": 3684,
+          "unit": "thousand metric tonnes",
+          "status": "provisional",
+          "publicationDate": "2026-12-07",
+          "sourceUrl": "https://ppac.gov.in/download.php?file=reports/1796624712_PT_Consumption.xlsx"
+        },
+        {
+          "reportingPeriod": "2026-05",
+          "value": 3910,
+          "unit": "thousand metric tonnes",
+          "status": "provisional",
+          "publicationDate": "2026-12-07",
+          "sourceUrl": "https://ppac.gov.in/download.php?file=reports/1796624712_PT_Consumption.xlsx"
+        },
+        {
+          "reportingPeriod": "2026-06",
+          "value": 3784,
+          "unit": "thousand metric tonnes",
+          "status": "provisional",
+          "publicationDate": "2026-12-07",
+          "sourceUrl": "https://ppac.gov.in/download.php?file=reports/1796624712_PT_Consumption.xlsx"
+        },
+        {
+          "reportingPeriod": "2026-07",
+          "value": 3815,
+          "unit": "thousand metric tonnes",
+          "status": "provisional",
+          "publicationDate": "2026-12-07",
+          "sourceUrl": "https://ppac.gov.in/download.php?file=reports/1796624712_PT_Consumption.xlsx"
+        },
+        {
+          "reportingPeriod": "2026-08",
+          "value": 3836,
+          "unit": "thousand metric tonnes",
+          "status": "provisional",
+          "publicationDate": "2026-12-07",
+          "sourceUrl": "https://ppac.gov.in/download.php?file=reports/1796624712_PT_Consumption.xlsx"
+        },
+        {
+          "reportingPeriod": "2026-09",
+          "value": 3669,
+          "unit": "thousand metric tonnes",
+          "status": "provisional",
+          "publicationDate": "2026-12-07",
+          "sourceUrl": "https://ppac.gov.in/download.php?file=reports/1796624712_PT_Consumption.xlsx"
+        },
+        {
+          "reportingPeriod": "2026-10",
+          "value": 3795,
+          "unit": "thousand metric tonnes",
+          "status": "provisional",
+          "publicationDate": "2026-12-07",
+          "sourceUrl": "https://ppac.gov.in/download.php?file=reports/1796624712_PT_Consumption.xlsx"
+        },
+        {
+          "reportingPeriod": "2026-11",
+          "value": 3869,
+          "unit": "thousand metric tonnes",
+          "status": "provisional",
+          "publicationDate": "2026-12-07",
+          "sourceUrl": "https://ppac.gov.in/download.php?file=reports/1796624712_PT_Consumption.xlsx"
+        }
+      ],
+      "availabilityStatus": "current",
+      "statusDisclosure": null,
+      "lastKnownGood": {
+        "reportingPeriod": "2026-11",
+        "verifiedAt": "2026-12-07T06:57:18.803Z",
+        "sourceUrl": "https://ppac.gov.in/download.php?file=reports/1796624712_PT_Consumption.xlsx"
+      }
+    },
+    "dieselDemand": {
+      "id": "dieselDemand",
+      "title": "Diesel demand",
+      "value": 8294,
+      "unit": "thousand metric tonnes",
+      "reportingPeriod": "2026-11",
+      "frequency": "monthly",
+      "scope": "India domestic petroleum-product consumption / market demand",
+      "previousMonthComparable": {
+        "reportingPeriod": "2026-10",
+        "value": 8534
+      },
+      "previousYearComparable": {
+        "reportingPeriod": "2025-11",
+        "value": 8557
+      },
+      "momChange": -2.812280290602298,
+      "yoyChange": -3.0735070702348932,
+      "displayMom": -2.8,
+      "displayYoy": -3.1,
+      "publicationDate": "2026-12-07",
+      "fetchedAt": "2026-12-07T06:57:18.803Z",
+      "verifiedAt": "2026-12-07T06:57:18.803Z",
+      "revisionStatus": "provisional",
+      "sourceName": "Petroleum Planning & Analysis Cell",
+      "sourceUrl": "https://ppac.gov.in/download.php?file=reports/1796624712_PT_Consumption.xlsx",
+      "history": [
+        {
+          "reportingPeriod": "2025-12",
+          "value": 8470,
+          "unit": "thousand metric tonnes",
+          "status": "provisional",
+          "publicationDate": "2026-07-13",
+          "sourceUrl": "https://ppac.gov.in/download.php?file=reports/1783938756_PT Consumption.xlsx"
+        },
+        {
+          "reportingPeriod": "2026-01",
+          "value": 7993,
+          "unit": "thousand metric tonnes",
+          "status": "provisional",
+          "publicationDate": "2026-07-13",
+          "sourceUrl": "https://ppac.gov.in/download.php?file=reports/1783938756_PT Consumption.xlsx"
+        },
+        {
+          "reportingPeriod": "2026-02",
+          "value": 7665,
+          "unit": "thousand metric tonnes",
+          "status": "provisional",
+          "publicationDate": "2026-07-13",
+          "sourceUrl": "https://ppac.gov.in/download.php?file=reports/1783938756_PT Consumption.xlsx"
+        },
+        {
+          "reportingPeriod": "2026-03",
+          "value": 8726,
+          "unit": "thousand metric tonnes",
+          "status": "provisional",
+          "publicationDate": "2026-07-13",
+          "sourceUrl": "https://ppac.gov.in/download.php?file=reports/1783938756_PT Consumption.xlsx"
+        },
+        {
+          "reportingPeriod": "2026-04",
+          "value": 8330,
+          "unit": "thousand metric tonnes",
+          "status": "provisional",
+          "publicationDate": "2026-12-07",
+          "sourceUrl": "https://ppac.gov.in/download.php?file=reports/1796624712_PT_Consumption.xlsx"
+        },
+        {
+          "reportingPeriod": "2026-05",
+          "value": 8725,
+          "unit": "thousand metric tonnes",
+          "status": "provisional",
+          "publicationDate": "2026-12-07",
+          "sourceUrl": "https://ppac.gov.in/download.php?file=reports/1796624712_PT_Consumption.xlsx"
+        },
+        {
+          "reportingPeriod": "2026-06",
+          "value": 8603,
+          "unit": "thousand metric tonnes",
+          "status": "provisional",
+          "publicationDate": "2026-12-07",
+          "sourceUrl": "https://ppac.gov.in/download.php?file=reports/1796624712_PT_Consumption.xlsx"
+        },
+        {
+          "reportingPeriod": "2026-07",
+          "value": 8093,
+          "unit": "thousand metric tonnes",
+          "status": "provisional",
+          "publicationDate": "2026-12-07",
+          "sourceUrl": "https://ppac.gov.in/download.php?file=reports/1796624712_PT_Consumption.xlsx"
+        },
+        {
+          "reportingPeriod": "2026-08",
+          "value": 7023,
+          "unit": "thousand metric tonnes",
+          "status": "provisional",
+          "publicationDate": "2026-12-07",
+          "sourceUrl": "https://ppac.gov.in/download.php?file=reports/1796624712_PT_Consumption.xlsx"
+        },
+        {
+          "reportingPeriod": "2026-09",
+          "value": 7163,
+          "unit": "thousand metric tonnes",
+          "status": "provisional",
+          "publicationDate": "2026-12-07",
+          "sourceUrl": "https://ppac.gov.in/download.php?file=reports/1796624712_PT_Consumption.xlsx"
+        },
+        {
+          "reportingPeriod": "2026-10",
+          "value": 8534,
+          "unit": "thousand metric tonnes",
+          "status": "provisional",
+          "publicationDate": "2026-12-07",
+          "sourceUrl": "https://ppac.gov.in/download.php?file=reports/1796624712_PT_Consumption.xlsx"
+        },
+        {
+          "reportingPeriod": "2026-11",
+          "value": 8294,
+          "unit": "thousand metric tonnes",
+          "status": "provisional",
+          "publicationDate": "2026-12-07",
+          "sourceUrl": "https://ppac.gov.in/download.php?file=reports/1796624712_PT_Consumption.xlsx"
+        }
+      ],
+      "availabilityStatus": "current",
+      "statusDisclosure": null,
+      "lastKnownGood": {
+        "reportingPeriod": "2026-11",
+        "verifiedAt": "2026-12-07T06:57:18.803Z",
+        "sourceUrl": "https://ppac.gov.in/download.php?file=reports/1796624712_PT_Consumption.xlsx"
+      }
+    },
+    "aviationTurbineFuelDemand": {
+      "id": "aviationTurbineFuelDemand",
+      "title": "Aviation turbine fuel demand",
+      "value": 782,
+      "unit": "thousand metric tonnes",
+      "reportingPeriod": "2026-11",
+      "frequency": "monthly",
+      "scope": "India domestic petroleum-product consumption / market demand",
+      "previousMonthComparable": {
+        "reportingPeriod": "2026-10",
+        "value": 776
+      },
+      "previousYearComparable": {
+        "reportingPeriod": "2025-11",
+        "value": 788
+      },
+      "momChange": 0.773195876288657,
+      "yoyChange": -0.761421319796951,
+      "displayMom": 0.8,
+      "displayYoy": -0.8,
+      "publicationDate": "2026-12-07",
+      "fetchedAt": "2026-12-07T06:57:18.803Z",
+      "verifiedAt": "2026-12-07T06:57:18.803Z",
+      "revisionStatus": "provisional",
+      "sourceName": "Petroleum Planning & Analysis Cell",
+      "sourceUrl": "https://ppac.gov.in/download.php?file=reports/1796624712_PT_Consumption.xlsx",
+      "history": [
+        {
+          "reportingPeriod": "2025-12",
+          "value": 784,
+          "unit": "thousand metric tonnes",
+          "status": "provisional",
+          "publicationDate": "2026-07-13",
+          "sourceUrl": "https://ppac.gov.in/download.php?file=reports/1783938756_PT Consumption.xlsx"
+        },
+        {
+          "reportingPeriod": "2026-01",
+          "value": 827,
+          "unit": "thousand metric tonnes",
+          "status": "provisional",
+          "publicationDate": "2026-07-13",
+          "sourceUrl": "https://ppac.gov.in/download.php?file=reports/1783938756_PT Consumption.xlsx"
+        },
+        {
+          "reportingPeriod": "2026-02",
+          "value": 764,
+          "unit": "thousand metric tonnes",
+          "status": "provisional",
+          "publicationDate": "2026-07-13",
+          "sourceUrl": "https://ppac.gov.in/download.php?file=reports/1783938756_PT Consumption.xlsx"
+        },
+        {
+          "reportingPeriod": "2026-03",
+          "value": 807,
+          "unit": "thousand metric tonnes",
+          "status": "provisional",
+          "publicationDate": "2026-07-13",
+          "sourceUrl": "https://ppac.gov.in/download.php?file=reports/1783938756_PT Consumption.xlsx"
+        },
+        {
+          "reportingPeriod": "2026-04",
+          "value": 771,
+          "unit": "thousand metric tonnes",
+          "status": "provisional",
+          "publicationDate": "2026-12-07",
+          "sourceUrl": "https://ppac.gov.in/download.php?file=reports/1796624712_PT_Consumption.xlsx"
+        },
+        {
+          "reportingPeriod": "2026-05",
+          "value": 783,
+          "unit": "thousand metric tonnes",
+          "status": "provisional",
+          "publicationDate": "2026-12-07",
+          "sourceUrl": "https://ppac.gov.in/download.php?file=reports/1796624712_PT_Consumption.xlsx"
+        },
+        {
+          "reportingPeriod": "2026-06",
+          "value": 730,
+          "unit": "thousand metric tonnes",
+          "status": "provisional",
+          "publicationDate": "2026-12-07",
+          "sourceUrl": "https://ppac.gov.in/download.php?file=reports/1796624712_PT_Consumption.xlsx"
+        },
+        {
+          "reportingPeriod": "2026-07",
+          "value": 705,
+          "unit": "thousand metric tonnes",
+          "status": "provisional",
+          "publicationDate": "2026-12-07",
+          "sourceUrl": "https://ppac.gov.in/download.php?file=reports/1796624712_PT_Consumption.xlsx"
+        },
+        {
+          "reportingPeriod": "2026-08",
+          "value": 726,
+          "unit": "thousand metric tonnes",
+          "status": "provisional",
+          "publicationDate": "2026-12-07",
+          "sourceUrl": "https://ppac.gov.in/download.php?file=reports/1796624712_PT_Consumption.xlsx"
+        },
+        {
+          "reportingPeriod": "2026-09",
+          "value": 727,
+          "unit": "thousand metric tonnes",
+          "status": "provisional",
+          "publicationDate": "2026-12-07",
+          "sourceUrl": "https://ppac.gov.in/download.php?file=reports/1796624712_PT_Consumption.xlsx"
+        },
+        {
+          "reportingPeriod": "2026-10",
+          "value": 776,
+          "unit": "thousand metric tonnes",
+          "status": "provisional",
+          "publicationDate": "2026-12-07",
+          "sourceUrl": "https://ppac.gov.in/download.php?file=reports/1796624712_PT_Consumption.xlsx"
+        },
+        {
+          "reportingPeriod": "2026-11",
+          "value": 782,
+          "unit": "thousand metric tonnes",
+          "status": "provisional",
+          "publicationDate": "2026-12-07",
+          "sourceUrl": "https://ppac.gov.in/download.php?file=reports/1796624712_PT_Consumption.xlsx"
+        }
+      ],
+      "availabilityStatus": "current",
+      "statusDisclosure": null,
+      "lastKnownGood": {
+        "reportingPeriod": "2026-11",
+        "verifiedAt": "2026-12-07T06:57:18.803Z",
+        "sourceUrl": "https://ppac.gov.in/download.php?file=reports/1796624712_PT_Consumption.xlsx"
+      }
+    }
+  }
+}
