@@ -6,6 +6,7 @@ import ExternalLinkIcon from "@/components/common/ExternalLinkIcon";
 import { displayDate, displayTimestamp } from "@/lib/display-date";
 import sectorData from "../../../sector-data.json";
 import autoData from "../../../auto-sector-data.json";
+import infrastructureData from "../../../infrastructure-sector-data.json";
 
 export const metadata: Metadata = {
   title: "Sector Pulse | Peak and Panic",
@@ -39,6 +40,13 @@ type AutoCategory = {
   momChange: number;
   yoyChange: number;
   history: AutoPoint[];
+};
+
+type InfrastructurePoint = { reportingPeriod: string; value: number | null; indexValue?: number | null; unit: string; status: string; publicationDate: string | null; sourceUrl: string | null };
+type InfrastructureIndicator = {
+  id: string; label: string; value: number | null; unit: string | null; reportingPeriod: string | null; observationStatus: string;
+  publicationDate: string | null; verifiedAt: string | null; dataStatus: "current" | "last-known-good" | "unavailable"; statusDisclosure: string | null; sourceName: string; sourceUrl: string; methodology: string;
+  calculation: null | { unroundedValue: number; displayRoundedValue: number; unit?: string }; history: InfrastructurePoint[];
 };
 
 const autoCategoryOrder = ["passengerVehicles", "twoWheelers", "threeWheelers", "commercialVehicles", "tractors"] as const;
@@ -145,6 +153,35 @@ function AutoTrend({ category }: { category: AutoCategory }) {
   );
 }
 
+function InfrastructureTrend({ indicator }: { indicator: InfrastructureIndicator }) {
+  const points = indicator.history.filter((point): point is InfrastructurePoint & { value: number } => typeof point.value === "number" && Number.isFinite(point.value));
+  if (points.length < 2) return <p className="sector-trend-unavailable">Trend unavailable — fewer than two compatible observations.</p>;
+  const values=points.map(point=>point.value),min=Math.min(...values),span=Math.max(...values)-min||1;
+  const coordinates=indicator.history.map((point,index)=>typeof point.value === "number"&&Number.isFinite(point.value)?{x:index/(indicator.history.length-1)*100,y:38-((point.value-min)/span)*32}:null);
+  const segments:Array<Array<{x:number;y:number}>>=[];let segment:Array<{x:number;y:number}>=[];
+  coordinates.forEach(point=>{if(point)segment.push(point);else if(segment.length){segments.push(segment);segment=[];}});if(segment.length)segments.push(segment);
+  const descriptionId=`infra-${indicator.id}-description`,complete=indicator.history.length===12&&indicator.history.every(point=>Number.isFinite(point.value));
+  return <div className="sector-mini-trend infra-mini-trend">
+    <p className="auto-trend-label">{complete?"12-month trend":"Available monthly history"}</p>
+    <svg viewBox="0 0 100 44" role="img" aria-label={`${indicator.label} official history`} aria-describedby={descriptionId} preserveAspectRatio="none">
+      <desc id={descriptionId}>{points.length} compatible monthly observations from {formatMonth(points[0].reportingPeriod)} to {formatMonth(points.at(-1)?.reportingPeriod??"")}. Gaps are not connected.</desc>
+      {segments.map((line,index)=>line.length>1?<polyline key={index} points={line.map(point=>`${point.x},${point.y}`).join(" ")} vectorEffect="non-scaling-stroke"/>:<circle key={index} cx={line[0].x} cy={line[0].y} r="1.4"/>)}
+    </svg><span>{formatMonth(points[0].reportingPeriod)}</span><span>{formatMonth(points.at(-1)?.reportingPeriod??"")}</span>
+  </div>;
+}
+
+function InfrastructureCard({ indicator }: { indicator: InfrastructureIndicator }) {
+  const available=indicator.observationStatus!=="unavailable"&&indicator.value!==null,isCapex=indicator.id==="unionCapitalExpenditure",budgetUtilization=indicator.calculation?.displayRoundedValue;
+  return <article className={`sector-metric-card infra-metric-card${available?"":" infra-metric-card--unavailable"}${isCapex?" infra-metric-card--capex":""}`}>
+    <div className="sector-metric-heading"><h3>{indicator.label}</h3><span>{available?(indicator.dataStatus==="last-known-good"?"Last validated":isCapex?"Provisional actual":"Official"):"Unavailable"}</span></div>
+    <p className={`sector-metric-value${available?"":" auto-unavailable-value"}`}>{available?(isCapex?`₹${formatIndianNumber(indicator.value as number,0)} crore`:`${formatIndianNumber(indicator.value as number,1)}%`):"Unavailable"}</p>
+    <p className="sector-metric-period">{available?(isCapex?`${indicator.reportingPeriod} · Cumulative`:`${formatMonth(indicator.reportingPeriod??"")} · YoY index growth`):"No authenticated compatible observation"}</p>
+    {available&&isCapex&&typeof budgetUtilization==="number"?<div className="infra-budget"><span>Full-year Budget Estimate used</span><strong>{formatIndianNumber(budgetUtilization,1)}%</strong></div>:available&&isCapex?<p className="sector-trend-unavailable">Budget utilisation unavailable.</p>:available?<InfrastructureTrend indicator={indicator}/>:<p className="sector-trend-unavailable">{indicator.methodology}</p>}
+    {indicator.dataStatus==="last-known-good"?<p className="infra-status-note">{indicator.statusDisclosure}</p>:null}
+    <div className="sector-metric-source"><a className="source-link" href={indicator.sourceUrl} target="_blank" rel="noopener noreferrer">Official source <ExternalLinkIcon/></a>{indicator.publicationDate?<span>Published {displayDate(indicator.publicationDate)}</span>:<span>Publication unavailable</span>}{indicator.verifiedAt?<span>Verified {displayTimestamp(indicator.verifiedAt)}</span>:null}</div>
+  </article>;
+}
+
 export default function SectorPulsePage() {
   const sectors = sectorData.sectors;
   const indicatorCount = sectors.reduce((total, sector) => total + sector.indicators.length, 0);
@@ -156,6 +193,10 @@ export default function SectorPulsePage() {
     ? autoCategoryOrder.map((key) => autoData.categories[key] as unknown as AutoCategory)
     : [];
   const automobileHistoryCount = automobileCategories.reduce((total, category) => total + category.history.length, 0);
+  const infrastructureIndicators=Object.values(infrastructureData.indicators) as unknown as InfrastructureIndicator[];
+  const infrastructureOrder=["unionCapitalExpenditure","iipCapitalGoods","iipInfrastructureConstructionGoods","eightCoreIndustries","steelProduction","cementProduction","electricityActivity"];
+  const orderedInfrastructure=infrastructureOrder.map(id=>infrastructureIndicators.find(item=>item.id===id)).filter(Boolean) as InfrastructureIndicator[];
+  const infrastructureHistoryCount=orderedInfrastructure.reduce((total,item)=>total+item.history.length,0);
 
   return (
     <div className="page sector-pulse-page">
@@ -173,9 +214,9 @@ export default function SectorPulsePage() {
               <dl className="sector-stat-list">
                 <div><dt>Sectors mapped</dt><dd>{sectors.length}</dd></div>
                 <div><dt>Indicators mapped</dt><dd>{indicatorCount}</dd></div>
-                <div><dt>Sectors live</dt><dd className="sector-state">2</dd></div>
+                <div><dt>Sectors live</dt><dd className="sector-state">3</dd></div>
               </dl>
-              <p className="sector-summary-note">Banking and Automobiles are connected to official RBI and FADA releases. Other sectors remain integration pending.</p>
+              <p className="sector-summary-note">Banking, Automobiles and Infrastructure &amp; Capex are connected to validated official releases. Unauthenticated series remain explicitly unavailable.</p>
             </aside>
           </div>
         </section>
@@ -300,9 +341,18 @@ export default function SectorPulsePage() {
           </div>
         </section>
 
+        <section className="sector-section sector-infrastructure" aria-labelledby="infrastructure-title">
+          <div className="wrap">
+            <div className="sector-section-heading"><p className="eyebrow">Live official data</p><h2 id="infrastructure-title">Infrastructure &amp; Capex</h2><p>Public investment and industrial-input signals from validated CGA and MoSPI releases. Monthly index growth is kept separate from cumulative fiscal-year expenditure.</p></div>
+            <div className="infra-metric-grid">{orderedInfrastructure.map(indicator=><InfrastructureCard key={indicator.id} indicator={indicator}/>)}</div>
+            <details className="sector-history-disclosure" id="infrastructure-history"><summary aria-controls="infrastructure-history-table"><span>View full infrastructure history</span><span>{infrastructureHistoryCount} slots</span></summary><div className="table-wrap sector-history-table" id="infrastructure-history-table"><table><caption>Validated observations represented in Infrastructure &amp; Capex cards; missing monthly slots are explicit</caption><thead><tr><th>Indicator</th><th>Period</th><th>Value</th><th>Basis</th><th>Status</th><th>Source</th></tr></thead><tbody>{orderedInfrastructure.flatMap(indicator=>indicator.history.length?indicator.history.map(point=><tr key={`${indicator.id}-${point.reportingPeriod}`}><td>{indicator.label}</td><td>{/^\d{4}-\d{2}$/.test(point.reportingPeriod)?formatMonth(point.reportingPeriod):point.reportingPeriod}</td><td>{point.value===null?"Unavailable":indicator.id==="unionCapitalExpenditure"?`₹${formatIndianNumber(point.value,0)} crore`:`${formatIndianNumber(point.value,1)}%`}</td><td>{indicator.id==="unionCapitalExpenditure"?"Cumulative FY actual":"Monthly YoY index growth"}</td><td>{point.status}</td><td>{point.sourceUrl?<a className="source-link" href={point.sourceUrl} target="_blank" rel="noopener noreferrer">Official <ExternalLinkIcon/></a>:"Unavailable"}</td></tr>):[<tr key={`${indicator.id}-unavailable`}><td>{indicator.label}</td><td>Unavailable</td><td>Unavailable</td><td>{indicator.methodology}</td><td>Unavailable</td><td><a className="source-link" href={indicator.sourceUrl} target="_blank" rel="noopener noreferrer">Official source <ExternalLinkIcon/></a></td></tr>])}</tbody></table></div></details>
+            <div className="infra-methodology"><p><strong>Capex:</strong> cumulative Union Government capital expenditure; Budget utilisation uses the compatible full-year Budget Estimate. A YoY rate is withheld without a compatible previous-year cumulative value.</p><p><strong>IIP:</strong> official monthly use-based indices, base 2022-23. Published YoY growth is shown; it is not a sequential monthly change.</p><p><strong>Unavailable series:</strong> no estimate or alternate electricity measure is substituted when the intended official source cannot be authenticated.</p></div>
+          </div>
+        </section>
+
         <section className="sector-section" aria-labelledby="drivers-title"><div className="wrap"><div className="sector-section-heading"><p className="eyebrow">Cross-sector lens</p><h2 id="drivers-title">Five forces connect the signals.</h2><p>No sector moves alone. These lenses connect releases without collapsing them into an unverified score.</p></div><div className="driver-grid">{drivers.map((driver) => <article className="driver-card" key={driver.name}><h3>{driver.name}</h3><p>{driver.description}</p><span>{driver.sectors}</span></article>)}</div></div></section>
 
-        <section className="sector-section sector-register" aria-labelledby="register-title"><div className="wrap"><div className="sector-section-heading"><p className="eyebrow">Coverage register</p><h2 id="register-title">The indicators behind each sector.</h2><p>Open a sector to see its planned series, update frequency and primary source owner.</p></div><div className="sector-register-grid">{sectors.map((sector) => <details className="sector-register-card" key={sector.id}><summary><span className="sector-card-title"><strong>{sector.name}</strong><span>{sector.description}</span></span><span className="sector-card-count">{sector.id === banking?.id || sector.id === "automobiles" ? "Live" : `${sector.indicators.length} indicators`}</span></summary><div className="sector-card-body"><div className="sector-source-row" aria-label="Primary sources">{sector.sources.map((source) => <span key={source}>{source}</span>)}</div><div className="sector-indicator-list" role="list">{sector.indicators.map((indicator) => <div className="sector-indicator" role="listitem" key={`${sector.id}-${indicator.name}`}><strong>{indicator.name}</strong><span>{indicator.frequency}</span><small>{sector.id === banking?.id ? "Live · official RBI" : sector.id === "automobiles" ? "Live · official FADA" : "Integration pending"}</small></div>)}</div>{"relatedRoute" in sector && sector.relatedRoute ? <Link className="sector-related-link" href={sector.relatedRoute}>Open the validated Fiscal Tracker</Link> : null}</div></details>)}</div></div></section>
+        <section className="sector-section sector-register" aria-labelledby="register-title"><div className="wrap"><div className="sector-section-heading"><p className="eyebrow">Coverage register</p><h2 id="register-title">The indicators behind each sector.</h2><p>Open a sector to see its planned series, update frequency and primary source owner.</p></div><div className="sector-register-grid">{sectors.map((sector) => <details className="sector-register-card" key={sector.id}><summary><span className="sector-card-title"><strong>{sector.name}</strong><span>{sector.description}</span></span><span className="sector-card-count">{sector.id === banking?.id || sector.id === "automobiles" || sector.id === "infrastructure-capex" ? "Live" : `${sector.indicators.length} indicators`}</span></summary><div className="sector-card-body"><div className="sector-source-row" aria-label="Primary sources">{sector.sources.map((source) => <span key={source}>{source}</span>)}</div><div className="sector-indicator-list" role="list">{sector.indicators.map((indicator) => <div className="sector-indicator" role="listitem" key={`${sector.id}-${indicator.name}`}><strong>{indicator.name}</strong><span>{indicator.frequency}</span><small>{sector.id === banking?.id ? "Live · official RBI" : sector.id === "automobiles" ? "Live · official FADA" : sector.id === "infrastructure-capex" ? "Live · CGA / MoSPI; source-limited series disclosed" : "Integration pending"}</small></div>)}</div>{"relatedRoute" in sector && sector.relatedRoute ? <Link className="sector-related-link" href={sector.relatedRoute}>Open the validated Fiscal Tracker</Link> : null}</div></details>)}</div></div></section>
 
         <section className="sector-section sector-method" aria-labelledby="method-title"><div className="wrap sector-method__layout"><div className="sector-section-heading"><p className="eyebrow">Data standard</p><h2 id="method-title">Designed to fail honestly.</h2><p>A delayed release never becomes a made-up reading. Last validated observations remain attached to their actual reporting periods.</p></div><div className="sector-method-list"><article><span>01</span><div><h3>Actual</h3><p>Published by the named official source.</p></div></article><article><span>02</span><div><h3>Derived</h3><p>Calculated only from compatible validated observations, with the method disclosed.</p></div></article><article><span>03</span><div><h3>Unavailable</h3><p>Shown when identity, period, units or reconciliation cannot be verified.</p></div></article></div></div></section>
       </main>
