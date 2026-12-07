@@ -542,14 +542,30 @@
 }
 .travel-methodology strong { color: var(--white); }
 
+.sector-it { background: rgba(2, 12, 10, 0.7); }
+.it-metric-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; align-items:stretch; }
+.it-metric-grid > * { min-width:0; }
+.it-metric-card { min-height:410px; height:100%; }
+.it-metric-card--unavailable { min-height:0; border-color:rgba(167,187,179,.14); background:rgba(4,14,12,.56); }
+.it-mini-trend { margin-top:14px; }
+.it-mini-trend svg { height:72px; }
+.it-change { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-top:16px; padding:11px 13px; border:1px solid rgba(110,231,183,.12); border-radius:10px; color:var(--muted); font-size:13px; }
+.it-change strong { color:var(--white); font-variant-numeric:tabular-nums; }
+.it-change.auto-change--positive strong { color:var(--highlight); }
+.it-methodology { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; margin-top:24px; }
+.it-methodology p { padding:16px 18px; border-left:1px solid rgba(110,231,183,.28); color:var(--muted); font-size:14px; line-height:1.6; }
+.it-methodology strong { color:var(--white); }
+
 @media (max-width: 1000px) {
   .sector-metric-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .auto-metric-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .infra-metric-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .travel-metric-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .it-metric-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .infra-metric-card--capex { grid-column: auto; }
   .infra-methodology { grid-template-columns: minmax(0, 1fr); }
   .travel-methodology { grid-template-columns: minmax(0, 1fr); }
+  .it-methodology { grid-template-columns: minmax(0, 1fr); }
 }
 
 @media (max-width: 600px) {
@@ -562,12 +578,15 @@
   .auto-methodology,
   .infra-metric-grid,
   .travel-metric-grid { grid-template-columns: minmax(0, 1fr); }
+  .it-metric-grid { grid-template-columns: minmax(0, 1fr); }
   .sector-metric-card { padding: 20px; }
   .auto-metric-card { min-height: 0; }
   .infra-metric-card,
   .infra-metric-card--unavailable { min-height: 0; }
   .travel-metric-card,
   .travel-metric-card--unavailable { min-height: 0; height: auto; }
+  .it-metric-card,
+  .it-metric-card--unavailable { min-height:0; height:auto; }
   .sector-metric-value { font-size: clamp(30px, 10vw, 40px); }
   .sector-history-table table { min-width: 680px; }
   .auto-sector-context { align-items: flex-start; flex-direction: column; }

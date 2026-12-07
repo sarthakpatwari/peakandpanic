@@ -1,0 +1,271 @@
+{
+  "schemaVersion": 1,
+  "sectorId": "it-digital-economy",
+  "status": "partially-live",
+  "generatedAt": "2026-12-07T09:10:11.201Z",
+  "indicators": {
+    "upiVolume": {
+      "id": "upiVolume",
+      "title": "UPI transaction volume",
+      "value": null,
+      "displayValue": null,
+      "unit": null,
+      "displayUnit": null,
+      "reportingPeriod": null,
+      "frequency": "monthly",
+      "scope": null,
+      "previousComparable": null,
+      "calculatedChange": null,
+      "displayChange": null,
+      "changeType": null,
+      "publicationDate": null,
+      "fetchedAt": null,
+      "verifiedAt": null,
+      "revisionStatus": null,
+      "sourceName": "National Payments Corporation of India",
+      "sourceUrl": "https://www.npci.org.in/product/upi/product-statistics?financialYear=2026-27",
+      "history": [],
+      "availabilityStatus": "unavailable",
+      "statusDisclosure": "NPCI blocks the automated official-source client and exposes no record-level publication date; no value is copied from secondary sources.",
+      "lastKnownGood": null
+    },
+    "upiValue": {
+      "id": "upiValue",
+      "title": "UPI transaction value",
+      "value": null,
+      "displayValue": null,
+      "unit": null,
+      "displayUnit": null,
+      "reportingPeriod": null,
+      "frequency": "monthly",
+      "scope": null,
+      "previousComparable": null,
+      "calculatedChange": null,
+      "displayChange": null,
+      "changeType": null,
+      "publicationDate": null,
+      "fetchedAt": null,
+      "verifiedAt": null,
+      "revisionStatus": null,
+      "sourceName": "National Payments Corporation of India",
+      "sourceUrl": "https://www.npci.org.in/product/upi/product-statistics?financialYear=2026-27",
+      "history": [],
+      "availabilityStatus": "unavailable",
+      "statusDisclosure": "NPCI blocks the automated official-source client and exposes no record-level publication date; no value is copied from secondary sources.",
+      "lastKnownGood": null
+    },
+    "companyOperatingMetrics": {
+      "id": "companyOperatingMetrics",
+      "title": "IT-company operating indicators",
+      "value": null,
+      "displayValue": null,
+      "unit": null,
+      "displayUnit": null,
+      "reportingPeriod": null,
+      "frequency": "quarterly",
+      "scope": null,
+      "previousComparable": null,
+      "calculatedChange": null,
+      "displayChange": null,
+      "changeType": null,
+      "publicationDate": null,
+      "fetchedAt": null,
+      "verifiedAt": null,
+      "revisionStatus": null,
+      "sourceName": "NSE / BSE company filings",
+      "sourceUrl": "https://www.nseindia.com/companies-listing/corporate-filings-announcements",
+      "history": [],
+      "availabilityStatus": "unavailable",
+      "statusDisclosure": "Revenue, deal wins, TCV, margins, attrition and hiring use incompatible company definitions; no sector aggregate is presented.",
+      "lastKnownGood": null
+    },
+    "computerServicesExports": {
+      "id": "computerServicesExports",
+      "title": "Computer services exports",
+      "value": 1355634,
+      "displayValue": 1355634,
+      "unit": "INR crore",
+      "displayUnit": "₹ crore",
+      "reportingPeriod": "FY2025-26",
+      "frequency": "annual",
+      "scope": "India computer-services exports excluding overseas commercial presence; RBI annual software-services survey",
+      "previousComparable": {
+        "reportingPeriod": "FY2024-25",
+        "value": 1168299
+      },
+      "calculatedChange": 16.034850667508916,
+      "displayChange": 16.03,
+      "changeType": "year-on-year",
+      "publicationDate": "2026-09-18",
+      "fetchedAt": "2026-12-07T09:10:11.201Z",
+      "verifiedAt": "2026-12-07T09:10:11.201Z",
+      "revisionStatus": "annual-survey-estimate",
+      "sourceName": "Reserve Bank of India — Software Services Exports Survey",
+      "sourceUrl": "https://rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=63625",
+      "history": [
+        {
+          "reportingPeriod": "FY2024-25",
+          "value": 1168299,
+          "status": "official-estimate",
+          "publicationDate": "2026-09-18",
+          "sourceUrl": "https://rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=63625"
+        },
+        {
+          "reportingPeriod": "FY2025-26",
+          "value": 1355634,
+          "status": "official-estimate",
+          "publicationDate": "2026-09-18",
+          "sourceUrl": "https://rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=63625"
+        }
+      ],
+      "availabilityStatus": "current",
+      "statusDisclosure": null,
+      "lastKnownGood": {
+        "reportingPeriod": "FY2025-26",
+        "verifiedAt": "2026-12-07T09:10:11.201Z",
+        "sourceUrl": "https://rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=63625"
+      }
+    },
+    "broadbandSubscribers": {
+      "id": "broadbandSubscribers",
+      "title": "Broadband subscribers",
+      "value": 1114.01,
+      "displayValue": 1114.01,
+      "unit": "million subscribers",
+      "displayUnit": "million",
+      "reportingPeriod": "2026-10",
+      "frequency": "monthly",
+      "scope": "Total broadband subscriptions: fixed wired, fixed wireless and mobile wireless access",
+      "previousComparable": {
+        "reportingPeriod": "2026-09",
+        "value": 1107.68
+      },
+      "calculatedChange": 0.5714646829409142,
+      "displayChange": 0.57,
+      "changeType": "month-on-month",
+      "publicationDate": "2026-12-02",
+      "fetchedAt": "2026-12-07T09:10:11.201Z",
+      "verifiedAt": "2026-12-07T09:10:11.201Z",
+      "revisionStatus": "official-release",
+      "sourceName": "Telecom Regulatory Authority of India",
+      "sourceUrl": "https://www.trai.gov.in/sites/default/files/2026-12/PR_No166of2026.pdf",
+      "history": [
+        {
+          "reportingPeriod": "2026-09",
+          "value": 1107.68,
+          "status": "official",
+          "publicationDate": "2026-12-02",
+          "sourceUrl": "https://www.trai.gov.in/sites/default/files/2026-12/PR_No166of2026.pdf"
+        },
+        {
+          "reportingPeriod": "2026-10",
+          "value": 1114.01,
+          "status": "official",
+          "publicationDate": "2026-12-02",
+          "sourceUrl": "https://www.trai.gov.in/sites/default/files/2026-12/PR_No166of2026.pdf"
+        }
+      ],
+      "availabilityStatus": "current",
+      "statusDisclosure": null,
+      "lastKnownGood": {
+        "reportingPeriod": "2026-10",
+        "verifiedAt": "2026-12-07T09:10:11.201Z",
+        "sourceUrl": "https://www.trai.gov.in/sites/default/files/2026-12/PR_No166of2026.pdf"
+      }
+    },
+    "wirelessDataUsage": {
+      "id": "wirelessDataUsage",
+      "title": "Wireless data usage",
+      "value": 88785,
+      "displayValue": 88785,
+      "unit": "petabytes per quarter",
+      "displayUnit": "PB",
+      "reportingPeriod": "2026-Q3",
+      "frequency": "quarterly",
+      "scope": "Total Indian wireless mobile data usage during the quarter; not monthly",
+      "previousComparable": {
+        "reportingPeriod": "2026-Q2",
+        "value": 84424
+      },
+      "calculatedChange": 5.1655927224485865,
+      "displayChange": 5.17,
+      "changeType": "quarter-on-quarter",
+      "publicationDate": "2026-12-01",
+      "fetchedAt": "2026-12-07T09:10:11.201Z",
+      "verifiedAt": "2026-12-07T09:10:11.201Z",
+      "revisionStatus": "official-performance-indicator",
+      "sourceName": "Telecom Regulatory Authority of India — Performance Indicators",
+      "sourceUrl": "https://www.trai.gov.in/sites/default/files/2026-12/QPIR_01122026.pdf",
+      "history": [
+        {
+          "reportingPeriod": "2026-Q2",
+          "value": 84424,
+          "status": "official",
+          "publicationDate": "2026-12-01",
+          "sourceUrl": "https://www.trai.gov.in/sites/default/files/2026-12/QPIR_01122026.pdf"
+        },
+        {
+          "reportingPeriod": "2026-Q3",
+          "value": 88785,
+          "status": "official",
+          "publicationDate": "2026-12-01",
+          "sourceUrl": "https://www.trai.gov.in/sites/default/files/2026-12/QPIR_01122026.pdf"
+        }
+      ],
+      "availabilityStatus": "current",
+      "statusDisclosure": null,
+      "lastKnownGood": {
+        "reportingPeriod": "2026-Q3",
+        "verifiedAt": "2026-12-07T09:10:11.201Z",
+        "sourceUrl": "https://www.trai.gov.in/sites/default/files/2026-12/QPIR_01122026.pdf"
+      }
+    },
+    "wirelessDataPerSubscriber": {
+      "id": "wirelessDataPerSubscriber",
+      "title": "Data usage per subscriber",
+      "value": 29.38,
+      "displayValue": 29.38,
+      "unit": "GB per subscriber per month",
+      "displayUnit": "GB / month",
+      "reportingPeriod": "2026-Q3",
+      "frequency": "quarterly",
+      "scope": "Quarterly average monthly wireless data usage per wireless-data subscriber",
+      "previousComparable": {
+        "reportingPeriod": "2026-Q2",
+        "value": 28.39
+      },
+      "calculatedChange": 3.487143360338152,
+      "displayChange": 3.49,
+      "changeType": "quarter-on-quarter",
+      "publicationDate": "2026-12-01",
+      "fetchedAt": "2026-12-07T09:10:11.201Z",
+      "verifiedAt": "2026-12-07T09:10:11.201Z",
+      "revisionStatus": "official-performance-indicator",
+      "sourceName": "Telecom Regulatory Authority of India — Performance Indicators",
+      "sourceUrl": "https://www.trai.gov.in/sites/default/files/2026-12/QPIR_01122026.pdf",
+      "history": [
+        {
+          "reportingPeriod": "2026-Q2",
+          "value": 28.39,
+          "status": "official",
+          "publicationDate": "2026-12-01",
+          "sourceUrl": "https://www.trai.gov.in/sites/default/files/2026-12/QPIR_01122026.pdf"
+        },
+        {
+          "reportingPeriod": "2026-Q3",
+          "value": 29.38,
+          "status": "official",
+          "publicationDate": "2026-12-01",
+          "sourceUrl": "https://www.trai.gov.in/sites/default/files/2026-12/QPIR_01122026.pdf"
+        }
+      ],
+      "availabilityStatus": "current",
+      "statusDisclosure": null,
+      "lastKnownGood": {
+        "reportingPeriod": "2026-Q3",
+        "verifiedAt": "2026-12-07T09:10:11.201Z",
+        "sourceUrl": "https://www.trai.gov.in/sites/default/files/2026-12/QPIR_01122026.pdf"
+      }
+    }
+  }
+}
