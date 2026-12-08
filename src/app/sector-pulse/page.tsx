@@ -9,6 +9,7 @@ import autoData from "../../../auto-sector-data.json";
 import infrastructureData from "../../../infrastructure-sector-data.json";
 import travelData from "../../../travel-sector-data.json";
 import itData from "../../../it-sector-data.json";
+import fiscalData from "../../../fiscal-data.json";
 
 export const metadata: Metadata = {
   title: "Sector Pulse | Peak and Panic",
@@ -59,6 +60,10 @@ type TravelIndicator = {
 };
 type ItPoint = { reportingPeriod: string; value: number | null; status: string; publicationDate: string | null; sourceUrl: string | null };
 type ItIndicator = { id:string; title:string; value:number|null; displayUnit:string|null; reportingPeriod:string|null; frequency:string; scope:string|null; calculatedChange:number|null; changeType:string|null; publicationDate:string|null; verifiedAt:string|null; revisionStatus:string|null; sourceName:string; sourceUrl:string; history:ItPoint[]; availabilityStatus:"current"|"last-known-good"|"unavailable"; statusDisclosure:string|null };
+type FiscalContextItem = {
+  indicatorId: string; indicatorLabel: string; referencePeriod: string; value: number; unit: string;
+  estimateClass: string; verifiedAt: string; source: { agency: string; sourceUrl: string; publicationDate: string };
+};
 
 const autoCategoryOrder = ["passengerVehicles", "twoWheelers", "threeWheelers", "commercialVehicles", "tractors"] as const;
 
@@ -212,6 +217,19 @@ function formatItPeriod(period:string){if(/^\d{4}-\d{2}$/.test(period))return fo
 function ItTrend({indicator}:{indicator:ItIndicator}){const available=indicator.history.filter((point):point is ItPoint&{value:number}=>typeof point.value==="number"&&Number.isFinite(point.value));if(available.length<2)return <p className="sector-trend-unavailable">Trend unavailable — fewer than two compatible observations.</p>;const values=available.map(point=>point.value),min=Math.min(...values),span=Math.max(...values)-min||1,coordinates=indicator.history.map((point,index)=>typeof point.value==="number"?{x:index/(indicator.history.length-1)*100,y:38-((point.value-min)/span)*32}:null),segments:Array<Array<{x:number;y:number}>>=[];let segment:Array<{x:number;y:number}>=[];coordinates.forEach(point=>{if(point)segment.push(point);else if(segment.length){segments.push(segment);segment=[]}});if(segment.length)segments.push(segment);const descriptionId=`it-${indicator.id}-description`;return <div className="sector-mini-trend it-mini-trend"><p className="auto-trend-label">{indicator.frequency} history</p><svg viewBox="0 0 100 44" role="img" aria-label={`${indicator.title} official ${indicator.frequency} history`} aria-describedby={descriptionId} preserveAspectRatio="none"><desc id={descriptionId}>{available.length} compatible {indicator.frequency} observations from {formatItPeriod(indicator.history[0].reportingPeriod)} to {formatItPeriod(indicator.history.at(-1)?.reportingPeriod??"")}. Missing observations are not connected.</desc>{segments.map((line,index)=>line.length>1?<polyline key={index} points={line.map(point=>`${point.x},${point.y}`).join(" ")} vectorEffect="non-scaling-stroke"/>:<circle key={index} cx={line[0].x} cy={line[0].y} r="1.4"/>)}</svg><span>{formatItPeriod(indicator.history[0].reportingPeriod)}</span><span>{formatItPeriod(indicator.history.at(-1)?.reportingPeriod??"")}</span></div>}
 function ItCard({indicator}:{indicator:ItIndicator}){const available=indicator.availabilityStatus!=="unavailable"&&typeof indicator.value==="number";const value=available?(indicator.id==="computerServicesExports"?`₹${formatIndianNumber(indicator.value as number,0)} crore`:indicator.id==="broadbandSubscribers"?`${formatIndianNumber(indicator.value as number,2)} million`:indicator.id==="wirelessDataUsage"?`${formatIndianNumber(indicator.value as number,0)} PB`:`${formatIndianNumber(indicator.value as number,2)} GB`):"Unavailable";return <article className={`sector-metric-card it-metric-card${available?"":" it-metric-card--unavailable"}`}><div className="sector-metric-heading"><h3>{indicator.title}</h3><span>{indicator.frequency}</span></div><p className={`sector-metric-value${available?"":" auto-unavailable-value"}`}>{value}</p><p className="sector-metric-period">{available?`${formatItPeriod(indicator.reportingPeriod??"")} · ${indicator.changeType}`:"No authenticated compatible observation"}</p>{available?<p className={`it-change auto-change--${changeDirection(indicator.calculatedChange??0)}`}><span>{indicator.changeType}</span><strong>{formatChange(indicator.calculatedChange as number)}</strong></p>:null}{available?<ItTrend indicator={indicator}/>:<p className="sector-trend-unavailable">{indicator.statusDisclosure}</p>}{indicator.availabilityStatus==="last-known-good"?<p className="infra-status-note">{indicator.statusDisclosure}</p>:null}<div className="sector-metric-source"><a className="source-link" href={indicator.sourceUrl} target="_blank" rel="noopener noreferrer">{indicator.sourceName} <ExternalLinkIcon/></a>{indicator.publicationDate?<span>Published {displayDate(indicator.publicationDate)}</span>:<span>Publication unavailable</span>}{indicator.verifiedAt?<span>Verified {displayTimestamp(indicator.verifiedAt)}</span>:null}</div></article>}
 
+function FiscalContextCard({ item }: { item: FiscalContextItem }) {
+  return <article className="sector-metric-card fiscal-context-card">
+    <div className="sector-metric-heading"><h3>{item.indicatorLabel}</h3><span>Provisional actual</span></div>
+    <p className="sector-metric-value">₹{formatIndianNumber(item.value, 0)} crore</p>
+    <p className="sector-metric-period">{item.referencePeriod} · Cumulative year to date</p>
+    <div className="sector-metric-source">
+      <a className="source-link" href={item.source.sourceUrl} target="_blank" rel="noopener noreferrer">CGA source <ExternalLinkIcon /></a>
+      <span>Published {displayDate(item.source.publicationDate)}</span>
+      <span>Verified {displayTimestamp(item.verifiedAt)}</span>
+    </div>
+  </article>;
+}
+
 export default function SectorPulsePage() {
   const sectors = sectorData.sectors;
   const indicatorCount = sectors.reduce((total, sector) => total + sector.indicators.length, 0);
@@ -233,6 +251,19 @@ export default function SectorPulsePage() {
   const itOrder=["computerServicesExports","broadbandSubscribers","wirelessDataUsage","wirelessDataPerSubscriber","upiVolume","upiValue","companyOperatingMetrics"];
   const orderedIt=itOrder.map(id=>(itData.indicators as Record<string,unknown>)[id] as ItIndicator).filter(Boolean);
   const itHistoryCount=orderedIt.reduce((total,item)=>total+item.history.length,0);
+  const fiscalActuals = fiscalData.monthly.actuals as unknown as Record<string, FiscalContextItem>;
+  const fiscalOrder = ["fiscalDeficit", "capitalExpenditure", "revenueReceipts", "netTaxRevenueToCentre", "revenueExpenditure", "totalExpenditure"];
+  const fiscalContextItems = fiscalOrder.map((id) => fiscalActuals[id]).filter(Boolean);
+  const fiscalBudgetUse = fiscalData.calculations.fiscalDeficitPercentOfBudgetEstimate.displayedResult;
+  const sectorCoverage: Record<string, string> = {
+    "banking-credit-liquidity": liveIndicators.length ? "Live" : "Unavailable",
+    automobiles: automobileCategories.length ? "Live" : "Unavailable",
+    "infrastructure-capex": orderedInfrastructure.some((item) => item.dataStatus !== "unavailable") ? "Partial" : "Unavailable",
+    "travel-transportation": orderedTravel.some((item) => item.availabilityStatus !== "unavailable") ? "Partial" : "Unavailable",
+    "it-technology": orderedIt.some((item) => item.availabilityStatus !== "unavailable") ? "Partial" : "Unavailable",
+    "government-fiscal-context": fiscalContextItems.length ? "Partial" : "Unavailable",
+  };
+  const connectedSectorCount = Object.values(sectorCoverage).filter((status) => status === "Live" || status === "Partial").length;
 
   return (
     <div className="page sector-pulse-page">
@@ -250,9 +281,9 @@ export default function SectorPulsePage() {
               <dl className="sector-stat-list">
                 <div><dt>Sectors mapped</dt><dd>{sectors.length}</dd></div>
                 <div><dt>Indicators mapped</dt><dd>{indicatorCount}</dd></div>
-                <div><dt>Sectors live</dt><dd className="sector-state">5</dd></div>
+                <div><dt>Sectors connected</dt><dd className="sector-state">{connectedSectorCount}</dd></div>
               </dl>
-              <p className="sector-summary-note">Five sectors are connected to validated official releases. Unauthenticated or methodologically incompatible series remain explicitly unavailable.</p>
+              <p className="sector-summary-note">Coverage is derived from the validated indicators visible below. Unauthenticated or methodologically incompatible series remain explicitly unavailable.</p>
             </aside>
           </div>
         </section>
@@ -400,9 +431,25 @@ export default function SectorPulsePage() {
           </div>
         </section>
 
+        <section className="sector-section sector-fiscal-context" aria-labelledby="fiscal-context-title">
+          <div className="wrap">
+            <div className="sector-section-heading"><p className="eyebrow">Connected official data</p><h2 id="fiscal-context-title">Government &amp; Fiscal Context</h2><p>Union Government cumulative accounts reused directly from the validated Fiscal Tracker. Monthly provisional actuals remain separate from full-year Budget Estimates.</p></div>
+            <div className="fiscal-context-grid">
+              {fiscalContextItems.map((item) => <FiscalContextCard key={item.indicatorId} item={item} />)}
+              <article className="sector-metric-card fiscal-context-card fiscal-context-card--ratio">
+                <div className="sector-metric-heading"><h3>Fiscal deficit against Budget Estimate</h3><span>Derived</span></div>
+                <p className="sector-metric-value">{formatIndianNumber(fiscalBudgetUse, 1)}%</p>
+                <p className="sector-metric-period">Year-to-date actual ÷ compatible full-year Budget Estimate</p>
+                <div className="sector-metric-source"><span>Numerator and denominator retain CGA provenance</span><span>{fiscalData.referencePeriod}</span></div>
+              </article>
+            </div>
+            <div className="fiscal-context-method"><p><strong>Coverage:</strong> Union Government only; figures are cumulative unaudited provisional actuals, not monthly flows or general-government totals.</p><p><strong>Unavailable here:</strong> GST collections, borrowing and UPI remain outside this section until compatible validated integrations exist.</p><Link className="sector-related-link" href="/fiscal-tracker">Open the validated Fiscal Tracker</Link></div>
+          </div>
+        </section>
+
         <section className="sector-section" aria-labelledby="drivers-title"><div className="wrap"><div className="sector-section-heading"><p className="eyebrow">Cross-sector lens</p><h2 id="drivers-title">Five forces connect the signals.</h2><p>No sector moves alone. These lenses connect releases without collapsing them into an unverified score.</p></div><div className="driver-grid">{drivers.map((driver) => <article className="driver-card" key={driver.name}><h3>{driver.name}</h3><p>{driver.description}</p><span>{driver.sectors}</span></article>)}</div></div></section>
 
-        <section className="sector-section sector-register" aria-labelledby="register-title"><div className="wrap"><div className="sector-section-heading"><p className="eyebrow">Coverage register</p><h2 id="register-title">The indicators behind each sector.</h2><p>Open a sector to see its planned series, update frequency and primary source owner.</p></div><div className="sector-register-grid">{sectors.map((sector) => <details className="sector-register-card" key={sector.id}><summary><span className="sector-card-title"><strong>{sector.name}</strong><span>{sector.description}</span></span><span className="sector-card-count">{sector.id === banking?.id || sector.id === "automobiles" || sector.id === "infrastructure-capex" || sector.id === "travel-transportation" || sector.id === "it-technology" ? "Live" : `${sector.indicators.length} indicators`}</span></summary><div className="sector-card-body"><div className="sector-source-row" aria-label="Primary sources">{sector.sources.map((source) => <span key={source}>{source}</span>)}</div><div className="sector-indicator-list" role="list">{sector.indicators.map((indicator) => <div className="sector-indicator" role="listitem" key={`${sector.id}-${indicator.name}`}><strong>{indicator.name}</strong><span>{indicator.frequency}</span><small>{sector.id === banking?.id ? "Live · official RBI" : sector.id === "automobiles" ? "Live · official FADA" : sector.id === "infrastructure-capex" ? "Live · CGA / MoSPI; source-limited series disclosed" : sector.id === "travel-transportation" ? "Live · official PPAC; source-limited series disclosed" : sector.id === "it-technology" ? "Live · official RBI / TRAI; source-limited series disclosed" : "Integration pending"}</small></div>)}</div>{"relatedRoute" in sector && sector.relatedRoute ? <Link className="sector-related-link" href={sector.relatedRoute}>Open the validated Fiscal Tracker</Link> : null}</div></details>)}</div></div></section>
+        <section className="sector-section sector-register" aria-labelledby="register-title"><div className="wrap"><div className="sector-section-heading"><p className="eyebrow">Coverage register</p><h2 id="register-title">The indicators behind each sector.</h2><p>Open a sector to see its planned series, update frequency and primary source owner.</p></div><div className="sector-register-grid">{sectors.map((sector) => <details className="sector-register-card" key={sector.id}><summary><span className="sector-card-title"><strong>{sector.name}</strong><span>{sector.description}</span></span><span className="sector-card-count">{sectorCoverage[sector.id] ?? `${sector.indicators.length} indicators`}</span></summary><div className="sector-card-body"><div className="sector-source-row" aria-label="Primary sources">{sector.sources.map((source) => <span key={source}>{source}</span>)}</div><div className="sector-indicator-list" role="list">{sector.indicators.map((indicator) => <div className="sector-indicator" role="listitem" key={`${sector.id}-${indicator.name}`}><strong>{indicator.name}</strong><span>{indicator.frequency}</span><small>{sector.id === banking?.id ? "Live · official RBI" : sector.id === "automobiles" ? "Live · official FADA" : sector.id === "infrastructure-capex" ? "Partial · CGA / MoSPI; source-limited series disclosed" : sector.id === "travel-transportation" ? "Partial · official PPAC; source-limited series disclosed" : sector.id === "it-technology" ? "Partial · official RBI / TRAI; source-limited series disclosed" : sector.id === "government-fiscal-context" ? ["Fiscal deficit", "Government capex", "Tax collections", "Revenue expenditure"].includes(indicator.name) ? "Live · validated CGA contract" : "Unavailable · not yet integrated" : "Integration pending"}</small></div>)}</div>{"relatedRoute" in sector && sector.relatedRoute ? <Link className="sector-related-link" href={sector.relatedRoute}>Open the validated Fiscal Tracker</Link> : null}</div></details>)}</div></div></section>
 
         <section className="sector-section sector-method" aria-labelledby="method-title"><div className="wrap sector-method__layout"><div className="sector-section-heading"><p className="eyebrow">Data standard</p><h2 id="method-title">Designed to fail honestly.</h2><p>A delayed release never becomes a made-up reading. Last validated observations remain attached to their actual reporting periods.</p></div><div className="sector-method-list"><article><span>01</span><div><h3>Actual</h3><p>Published by the named official source.</p></div></article><article><span>02</span><div><h3>Derived</h3><p>Calculated only from compatible validated observations, with the method disclosed.</p></div></article><article><span>03</span><div><h3>Unavailable</h3><p>Shown when identity, period, units or reconciliation cannot be verified.</p></div></article></div></div></section>
       </main>

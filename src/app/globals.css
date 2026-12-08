@@ -556,16 +556,29 @@
 .it-methodology p { padding:16px 18px; border-left:1px solid rgba(110,231,183,.28); color:var(--muted); font-size:14px; line-height:1.6; }
 .it-methodology strong { color:var(--white); }
 
+.sector-fiscal-context { background: rgba(3, 15, 12, 0.78); }
+.fiscal-context-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; align-items:start; }
+.fiscal-context-grid > * { min-width:0; }
+.fiscal-context-card { min-height:300px; }
+.fiscal-context-card--ratio { border-color:rgba(216,190,120,.24); background:rgba(216,190,120,.045); }
+.fiscal-context-card--ratio .sector-metric-value { color:#d8be78; }
+.fiscal-context-method { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px 24px; align-items:start; margin-top:24px; }
+.fiscal-context-method p { padding-left:14px; border-left:1px solid rgba(110,231,183,.28); color:var(--muted); font-size:14px; line-height:1.6; }
+.fiscal-context-method strong { color:var(--white); }
+.fiscal-context-method .sector-related-link { justify-self:start; }
+
 @media (max-width: 1000px) {
   .sector-metric-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .auto-metric-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .infra-metric-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .travel-metric-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .it-metric-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .fiscal-context-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .infra-metric-card--capex { grid-column: auto; }
   .infra-methodology { grid-template-columns: minmax(0, 1fr); }
   .travel-methodology { grid-template-columns: minmax(0, 1fr); }
   .it-methodology { grid-template-columns: minmax(0, 1fr); }
+  .fiscal-context-method { grid-template-columns: minmax(0, 1fr); }
 }
 
 @media (max-width: 600px) {
@@ -579,6 +592,7 @@
   .infra-metric-grid,
   .travel-metric-grid { grid-template-columns: minmax(0, 1fr); }
   .it-metric-grid { grid-template-columns: minmax(0, 1fr); }
+  .fiscal-context-grid { grid-template-columns: minmax(0, 1fr); }
   .sector-metric-card { padding: 20px; }
   .auto-metric-card { min-height: 0; }
   .infra-metric-card,
@@ -587,6 +601,7 @@
   .travel-metric-card--unavailable { min-height: 0; height: auto; }
   .it-metric-card,
   .it-metric-card--unavailable { min-height:0; height:auto; }
+  .fiscal-context-card { min-height:0; }
   .sector-metric-value { font-size: clamp(30px, 10vw, 40px); }
   .sector-history-table table { min-width: 680px; }
   .auto-sector-context { align-items: flex-start; flex-direction: column; }
