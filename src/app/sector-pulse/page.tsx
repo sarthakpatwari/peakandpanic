@@ -169,6 +169,24 @@ function AutoTrend({ category }: { category: AutoCategory }) {
   );
 }
 
+function ConsumerTractorCard({ category }: { category: AutoCategory }) {
+  return <article className="sector-metric-card auto-metric-card consumer-tractor-card">
+    <div className="sector-metric-heading"><h3>Tractor retail registrations</h3><span>Official</span></div>
+    <p className="sector-metric-value">{formatIndianNumber(category.current.registrations as number, 0)}</p>
+    <div className="auto-change-grid">
+      <p className={`auto-change auto-change--${changeDirection(category.momChange)}`}><span>MoM</span><strong>{formatChange(category.momChange)}</strong></p>
+      <p className={`auto-change auto-change--${changeDirection(category.yoyChange)}`}><span>YoY</span><strong>{formatChange(category.yoyChange)}</strong></p>
+    </div>
+    <p className="sector-metric-period">{formatMonth(category.current.reportingPeriod)} · VAHAN retail registrations</p>
+    <AutoTrend category={category} />
+    <div className="sector-metric-source">
+      <a className="source-link" href={autoData.sourceUrl} target="_blank" rel="noopener noreferrer">FADA source <ExternalLinkIcon /></a>
+      <span>Published {displayDate(autoData.publicationDate)}</span>
+      <span>Verified {displayTimestamp(autoData.verifiedAt)}</span>
+    </div>
+  </article>;
+}
+
 function InfrastructureTrend({ indicator }: { indicator: InfrastructureIndicator }) {
   const points = indicator.history.filter((point): point is InfrastructurePoint & { value: number } => typeof point.value === "number" && Number.isFinite(point.value));
   if (points.length < 2) return <p className="sector-trend-unavailable">Trend unavailable — fewer than two compatible observations.</p>;
@@ -241,6 +259,7 @@ export default function SectorPulsePage() {
     ? autoCategoryOrder.map((key) => autoData.categories[key] as unknown as AutoCategory)
     : [];
   const automobileHistoryCount = automobileCategories.reduce((total, category) => total + category.history.length, 0);
+  const tractorCategory = autoData.status === "live" ? autoData.categories.tractors as unknown as AutoCategory : null;
   const infrastructureIndicators=Object.values(infrastructureData.indicators) as unknown as InfrastructureIndicator[];
   const infrastructureOrder=["unionCapitalExpenditure","iipCapitalGoods","iipInfrastructureConstructionGoods","eightCoreIndustries","steelProduction","cementProduction","electricityActivity"];
   const orderedInfrastructure=infrastructureOrder.map(id=>infrastructureIndicators.find(item=>item.id===id)).filter(Boolean) as InfrastructureIndicator[];
@@ -264,6 +283,7 @@ export default function SectorPulsePage() {
     "it-technology": orderedIt.some((item) => item.availabilityStatus !== "unavailable") ? "Partial" : "Unavailable",
     "government-fiscal-context": fiscalContextItems.length ? "Partial" : "Unavailable",
     energy: energyDemandIndicators.some((item) => item.availabilityStatus !== "unavailable") ? "Partial" : "Unavailable",
+    "consumer-fmcg": tractorCategory ? "Partial" : "Unavailable",
   };
   const connectedSectorCount = Object.values(sectorCoverage).filter((status) => status === "Live" || status === "Partial").length;
 
@@ -459,9 +479,17 @@ export default function SectorPulsePage() {
           </div>
         </section>
 
+        <section className="sector-section sector-consumer" aria-labelledby="consumer-title">
+          <div className="wrap">
+            <div className="sector-section-heading"><p className="eyebrow">Connected official data</p><h2 id="consumer-title">Consumer &amp; FMCG</h2><p>Tractor retail registrations provide one verified rural-linked activity observation. They are not treated as a complete rural-demand or FMCG-volume measure.</p></div>
+            <div className="consumer-metric-grid">{tractorCategory ? <ConsumerTractorCard category={tractorCategory} /> : null}</div>
+            <div className="consumer-methodology"><p><strong>Measure:</strong> FADA retail registrations sourced from VAHAN, not manufacturer wholesale dispatches, production or farm-income data.</p><p><strong>Current boundary:</strong> rural and urban demand, FMCG volumes, food inflation, wages, monsoon progress, GST and consumer confidence remain separate series. General CPI is not relabelled as food inflation.</p><Link className="sector-related-link" href="/inflation-tracker">Open the validated Inflation Tracker</Link></div>
+          </div>
+        </section>
+
         <section className="sector-section" aria-labelledby="drivers-title"><div className="wrap"><div className="sector-section-heading"><p className="eyebrow">Cross-sector lens</p><h2 id="drivers-title">Five forces connect the signals.</h2><p>No sector moves alone. These lenses connect releases without collapsing them into an unverified score.</p></div><div className="driver-grid">{drivers.map((driver) => <article className="driver-card" key={driver.name}><h3>{driver.name}</h3><p>{driver.description}</p><span>{driver.sectors}</span></article>)}</div></div></section>
 
-        <section className="sector-section sector-register" aria-labelledby="register-title"><div className="wrap"><div className="sector-section-heading"><p className="eyebrow">Coverage register</p><h2 id="register-title">The indicators behind each sector.</h2><p>Open a sector to see its planned series, update frequency and primary source owner.</p></div><div className="sector-register-grid">{sectors.map((sector) => <details className="sector-register-card" key={sector.id}><summary><span className="sector-card-title"><strong>{sector.name}</strong><span>{sector.description}</span></span><span className="sector-card-count">{sectorCoverage[sector.id] ?? `${sector.indicators.length} indicators`}</span></summary><div className="sector-card-body"><div className="sector-source-row" aria-label="Primary sources">{sector.sources.map((source) => <span key={source}>{source}</span>)}</div><div className="sector-indicator-list" role="list">{sector.indicators.map((indicator) => <div className="sector-indicator" role="listitem" key={`${sector.id}-${indicator.name}`}><strong>{indicator.name}</strong><span>{indicator.frequency}</span><small>{sector.id === banking?.id ? "Live · official RBI" : sector.id === "automobiles" ? "Live · official FADA" : sector.id === "infrastructure-capex" ? "Partial · CGA / MoSPI; source-limited series disclosed" : sector.id === "travel-transportation" ? "Partial · official PPAC; source-limited series disclosed" : sector.id === "it-technology" ? "Partial · official RBI / TRAI; source-limited series disclosed" : sector.id === "government-fiscal-context" ? ["Fiscal deficit", "Government capex", "Tax collections", "Revenue expenditure"].includes(indicator.name) ? "Live · validated CGA contract" : "Unavailable · not yet integrated" : sector.id === "energy" ? indicator.name === "Petrol and diesel consumption" ? "Live · validated PPAC contract" : "Unavailable · not yet integrated" : "Integration pending"}</small></div>)}</div>{"relatedRoute" in sector && sector.relatedRoute ? <Link className="sector-related-link" href={sector.relatedRoute}>Open the validated Fiscal Tracker</Link> : null}</div></details>)}</div></div></section>
+        <section className="sector-section sector-register" aria-labelledby="register-title"><div className="wrap"><div className="sector-section-heading"><p className="eyebrow">Coverage register</p><h2 id="register-title">The indicators behind each sector.</h2><p>Open a sector to see its planned series, update frequency and primary source owner.</p></div><div className="sector-register-grid">{sectors.map((sector) => <details className="sector-register-card" key={sector.id}><summary><span className="sector-card-title"><strong>{sector.name}</strong><span>{sector.description}</span></span><span className="sector-card-count">{sectorCoverage[sector.id] ?? `${sector.indicators.length} indicators`}</span></summary><div className="sector-card-body"><div className="sector-source-row" aria-label="Primary sources">{sector.sources.map((source) => <span key={source}>{source}</span>)}</div><div className="sector-indicator-list" role="list">{sector.indicators.map((indicator) => <div className="sector-indicator" role="listitem" key={`${sector.id}-${indicator.name}`}><strong>{indicator.name}</strong><span>{indicator.frequency}</span><small>{sector.id === banking?.id ? "Live · official RBI" : sector.id === "automobiles" ? "Live · official FADA" : sector.id === "infrastructure-capex" ? "Partial · CGA / MoSPI; source-limited series disclosed" : sector.id === "travel-transportation" ? "Partial · official PPAC; source-limited series disclosed" : sector.id === "it-technology" ? "Partial · official RBI / TRAI; source-limited series disclosed" : sector.id === "government-fiscal-context" ? ["Fiscal deficit", "Government capex", "Tax collections", "Revenue expenditure"].includes(indicator.name) ? "Live · validated CGA contract" : "Unavailable · not yet integrated" : sector.id === "energy" ? indicator.name === "Petrol and diesel consumption" ? "Live · validated PPAC contract" : "Unavailable · not yet integrated" : sector.id === "consumer-fmcg" ? indicator.name === "Tractor sales" ? "Live · validated FADA contract" : indicator.name === "Food inflation" ? "Available in the Inflation Tracker; not relabelled here" : "Unavailable · not yet integrated" : "Integration pending"}</small></div>)}</div>{"relatedRoute" in sector && sector.relatedRoute ? <Link className="sector-related-link" href={sector.relatedRoute}>Open the validated Fiscal Tracker</Link> : null}</div></details>)}</div></div></section>
 
         <section className="sector-section sector-method" aria-labelledby="method-title"><div className="wrap sector-method__layout"><div className="sector-section-heading"><p className="eyebrow">Data standard</p><h2 id="method-title">Designed to fail honestly.</h2><p>A delayed release never becomes a made-up reading. Last validated observations remain attached to their actual reporting periods.</p></div><div className="sector-method-list"><article><span>01</span><div><h3>Actual</h3><p>Published by the named official source.</p></div></article><article><span>02</span><div><h3>Derived</h3><p>Calculated only from compatible validated observations, with the method disclosed.</p></div></article><article><span>03</span><div><h3>Unavailable</h3><p>Shown when identity, period, units or reconciliation cannot be verified.</p></div></article></div></div></section>
       </main>
