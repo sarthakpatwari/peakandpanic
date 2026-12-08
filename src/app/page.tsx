@@ -12,7 +12,7 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
   const demo = Object.prototype.hasOwnProperty.call(params, "demo");
   return (
     <SmoothScroll>
-      <div className="page">
+      <div className="page home-page">
         <Header />
         <main>
           <CinematicIntro />

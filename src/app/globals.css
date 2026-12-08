@@ -1097,6 +1097,17 @@ h1, h2, h3 {
   gap: 12px 24px;
 }
 
+.home-page > .nav {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+
+.home-page #offerings,
+.home-page #about {
+  scroll-margin-top: 104px;
+}
+
 .nav__logo {
   --logo-art-width: 240px;
   position: relative;
@@ -1150,6 +1161,11 @@ h1, h2, h3 {
     width: 100%;
     justify-content: space-between;
     gap: 8px;
+  }
+
+  .home-page #offerings,
+  .home-page #about {
+    scroll-margin-top: 148px;
   }
 }
 

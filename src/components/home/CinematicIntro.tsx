@@ -1,7 +1,6 @@
 "use client";
 
-import Image from "next/image";
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useCinematicFrames } from "./useCinematicFrames";
@@ -12,38 +11,38 @@ gsap.registerPlugin(ScrollTrigger);
 const chapters = [
   {
     eyebrow: "Financial intelligence",
-    title: <>Markets move in noise. We look for the signal.</>,
-    body: "A clearer view of the global forces, Indian markets and business fundamentals moving capital.",
+    title: <>See the signal.</>,
+    body: "A clearer view of the forces moving markets, businesses and capital.",
   },
   {
     eyebrow: "Global context",
-    title: <>Global context. <span className={styles.gold}>Indian consequences.</span></>,
-    body: "Follow the connections between rates, currencies, commodities, liquidity and domestic risk assets.",
+    title: <>Global forces. <span className={styles.gold}>Indian consequences.</span></>,
+    body: "Rates, currencies, commodities and liquidity—connected to domestic markets.",
   },
   {
     eyebrow: "India intelligence",
     title: <>India, beyond the headline.</>,
-    body: "Official macro releases and market signals organised around the questions investors actually ask.",
+    body: "Official releases and market signals, placed in useful context.",
   },
   {
     eyebrow: "Sector Pulse",
-    title: <>Read the economy one sector at a time.</>,
-    body: "Banking, mobility, infrastructure, travel and the digital economy—tracked through authenticated sources.",
+    title: <>Read the economy sector by sector.</>,
+    body: "Banking, mobility, infrastructure, travel and the digital economy.",
   },
   {
     eyebrow: "Research discipline",
-    title: <>Official sources. Transparent methodology.</>,
-    body: "Every published observation retains its period, provenance and validation context. Unavailable data remains unavailable.",
+    title: <>Sources you can verify.</>,
+    body: "Every observation keeps its period, provenance and validation context.",
   },
   {
     eyebrow: "Fundamental research",
-    title: <>Evidence first. <span className={styles.gold}>Conviction second.</span></>,
-    body: "Financial models and business analysis designed to separate a compelling narrative from a defensible investment case.",
+    title: <>Evidence before <span className={styles.gold}>conviction.</span></>,
+    body: "Analysis designed to separate a compelling narrative from a defensible case.",
   },
   {
-    eyebrow: "Peak & Panic",
-    title: <>Financial intelligence for deeper conviction.</>,
-    body: "Enter the live platform to explore markets, macro indicators and sector intelligence.",
+    eyebrow: "Continue exploring",
+    title: <>Explore the live intelligence.</>,
+    body: "Markets, macro indicators and sector intelligence—updated from official sources.",
     resolve: true,
   },
 ];
@@ -54,7 +53,6 @@ export default function CinematicIntro() {
   const captionRefs = useRef<Array<HTMLDivElement | null>>([]);
   const progressRef = useRef(0);
   const staticModeRef = useRef(false);
-  const [activeChapter, setActiveChapter] = useState(0);
   const { draw, failed, ready } = useCinematicFrames("/cinematic/frames/manifest.json");
 
   useEffect(() => {
@@ -83,8 +81,6 @@ export default function CinematicIntro() {
       gsap.set(captions, { autoAlpha: 0, y: 24 });
       gsap.set(captions[0], { autoAlpha: 1, y: 0 });
       const state = { progress: 0 };
-      let previousChapter = 0;
-
       const timeline = gsap.timeline({
         defaults: { ease: "none" },
         scrollTrigger: {
@@ -102,12 +98,6 @@ export default function CinematicIntro() {
         onUpdate: () => {
           draw(canvasRef.current, state.progress);
           progressRef.current = state.progress;
-          section.style.setProperty("--chapter-progress", String(state.progress));
-          const chapter = Math.min(chapters.length - 1, Math.floor(state.progress * chapters.length));
-          if (chapter !== previousChapter) {
-            previousChapter = chapter;
-            setActiveChapter(chapter);
-          }
         },
       }, 0);
 
@@ -139,12 +129,6 @@ export default function CinematicIntro() {
         <div className={styles.copyMask} />
         <div className={styles.grain} />
 
-        <div className={styles.topline} aria-hidden="true">
-          <span>Peak &amp; Panic</span>
-          <span className={styles.toplineRule} />
-          <span>Scroll to investigate</span>
-        </div>
-
         <div className={styles.copyStage}>
           {chapters.map((chapter, index) => (
             <div
@@ -152,16 +136,6 @@ export default function CinematicIntro() {
               className={styles.chapter}
               key={chapter.eyebrow}
             >
-              {chapter.resolve && (
-                <Image
-                  className={styles.resolveLogo}
-                  src="/images/04-horizontal-emerald.png"
-                  width={2172}
-                  height={724}
-                  alt="Peak and Panic"
-                  priority={false}
-                />
-              )}
               <p className={styles.eyebrow}>{chapter.eyebrow}</p>
               {index === 0 ? <h1>{chapter.title}</h1> : <h2>{chapter.title}</h2>}
               <p>{chapter.body}</p>
@@ -174,13 +148,6 @@ export default function CinematicIntro() {
           ))}
         </div>
 
-        {!failed && (
-          <div className={styles.progress} aria-hidden="true">
-            <span>{String(activeChapter + 1).padStart(2, "0")}</span>
-            <span className={styles.progressTrack} />
-            <span>{String(chapters.length).padStart(2, "0")}</span>
-          </div>
-        )}
         {failed && <p className={styles.fallbackNotice}>Cinematic artwork unavailable. Research platform remains accessible below.</p>}
       </div>
     </section>
