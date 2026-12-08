@@ -1097,6 +1097,17 @@ h1, h2, h3 {
   gap: 12px 24px;
 }
 
+.home-page > .nav {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+
+.home-page #offerings,
+.home-page #about {
+  scroll-margin-top: calc(max(76px, calc(88 * var(--u))) + 12px);
+}
+
 .nav__logo {
   --logo-art-width: 240px;
   position: relative;
@@ -1151,6 +1162,11 @@ h1, h2, h3 {
     justify-content: space-between;
     gap: 8px;
   }
+
+  .home-page #offerings,
+  .home-page #about {
+    scroll-margin-top: 148px;
+  }
 }
 
 /* ================= Hero & Canvas ================= */
@@ -1173,7 +1189,8 @@ canvas#particles {
   padding: clamp(24px, calc(36 * var(--u)), 44px) var(--gutter) clamp(24px, calc(28 * var(--u)), 36px);
 }
 
-.hero-copy h1 {
+.hero-copy h1,
+.hero-copy h2 {
   max-width: 22ch;
   font-size: clamp(34px, calc(64 * var(--u)), 72px);
   font-weight: 700;
@@ -1189,7 +1206,8 @@ canvas#particles {
 }
 
 @media (max-width: 600px) {
-  .hero-copy h1 {
+  .hero-copy h1,
+  .hero-copy h2 {
     font-size: 34px;
   }
 }
@@ -3004,6 +3022,7 @@ a.intel-card:focus-visible {
 }
 
 .hero-copy h1,
+.hero-copy h2,
 .intro h1,
 .hero h1,
 .fiscal-hero-title {
@@ -3230,6 +3249,7 @@ a.intel-card:focus-visible {
 
 @media (max-width: 900px) {
   .hero-copy h1,
+  .hero-copy h2,
   .intro h1,
   .hero h1,
   .fiscal-hero-title {
@@ -3256,6 +3276,7 @@ a.intel-card:focus-visible {
   }
 
   .hero-copy h1,
+  .hero-copy h2,
   .intro h1,
   .hero h1,
   .fiscal-hero-title {

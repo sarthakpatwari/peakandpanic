@@ -11,6 +11,8 @@
     "test": "node --test scripts/quote-provider.test.js scripts/update-rbi.test.js scripts/update-fiscal.test.js scripts/sector-data.test.js scripts/update-sector.test.js scripts/update-auto-sector.test.js scripts/update-infrastructure-sector.test.js scripts/update-travel-sector.test.js scripts/update-it-sector.test.js"
   },
   "dependencies": {
+    "gsap": "^3.15.1",
+    "lenis": "^1.3.30",
     "next": "16.4.6",
     "pdf-parse": "^1.1.1",
     "react": "19.3.0",
