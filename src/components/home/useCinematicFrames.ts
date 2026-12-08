@@ -15,6 +15,8 @@ interface FrameManifest {
 type DrawFrame = (canvas: HTMLCanvasElement | null, progress: number) => void;
 
 const clamp = (value: number) => Math.max(0, Math.min(1, value));
+const OPENING_SHOT_FRAME_COUNT = 45;
+const OPENING_VERTICAL_CROP_RATIO = 97 / 788;
 
 function releaseFrame(frame: DecodedFrame) {
   if (frame.kind === "bitmap") frame.source.close();
@@ -80,11 +82,22 @@ export function useCinematicFrames(manifestUrl: string) {
       last.progress = clamp(progress);
       const target = Math.round(last.progress * (manifest.count - 1));
 
-      let frame = decoded.get(target);
+      let frameIndex = target;
+      let frame = decoded.get(frameIndex);
       if (!frame) {
         for (let distance = 1; distance < manifest.count; distance += 1) {
-          frame = decoded.get(target - distance) ?? decoded.get(target + distance);
-          if (frame) break;
+          const previousIndex = target - distance;
+          const nextIndex = target + distance;
+          frame = decoded.get(previousIndex);
+          if (frame) {
+            frameIndex = previousIndex;
+            break;
+          }
+          frame = decoded.get(nextIndex);
+          if (frame) {
+            frameIndex = nextIndex;
+            break;
+          }
         }
       }
       if (!frame) return;
@@ -100,13 +113,22 @@ export function useCinematicFrames(manifestUrl: string) {
       const context = canvas.getContext("2d", { alpha: false });
       if (!context) return;
       const sourceSize = dimensions(frame);
-      const scale = Math.max(width / sourceSize.width, height / sourceSize.height);
+      const cropOpeningShot = frameIndex < OPENING_SHOT_FRAME_COUNT;
+      const sourceY = cropOpeningShot
+        ? Math.round(sourceSize.height * OPENING_VERTICAL_CROP_RATIO)
+        : 0;
+      const sourceHeight = sourceSize.height - (sourceY * 2);
+      const scale = Math.max(width / sourceSize.width, height / sourceHeight);
       const drawWidth = sourceSize.width * scale;
-      const drawHeight = sourceSize.height * scale;
+      const drawHeight = sourceHeight * scale;
       context.fillStyle = "#000";
       context.fillRect(0, 0, width, height);
       context.drawImage(
         frame.source,
+        0,
+        sourceY,
+        sourceSize.width,
+        sourceHeight,
         (width - drawWidth) / 2,
         (height - drawHeight) / 2,
         drawWidth,
