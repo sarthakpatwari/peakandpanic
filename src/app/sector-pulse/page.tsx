@@ -302,6 +302,8 @@ export default function SectorPulsePage() {
     energy: energyDemandIndicators.some((item) => item.availabilityStatus !== "unavailable") ? "Partial" : "Unavailable",
     "consumer-fmcg": tractorCategory ? "Partial" : "Unavailable",
     "metals-mining": orderedMetals.some((item)=>item.dataStatus!=="unavailable") ? "Partial" : "Unavailable",
+    "real-estate": "Unavailable",
+    "pharma-healthcare": "Unavailable",
   };
   const connectedSectorCount = Object.values(sectorCoverage).filter((status) => status === "Live" || status === "Partial").length;
 
