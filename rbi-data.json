@@ -1,25 +1,25 @@
 {
-  "updatedAt": "2026-12-05T07:11:01.488Z",
+  "updatedAt": "2026-12-09T19:15:59.289Z",
   "releaseSchedules": {
     "inflation": {
       "indicator": "All India Consumer Price Index (CPI)",
       "releaseTitle": "All India Consumer Price Index (CPI)",
       "nextReleaseDate": "2026-12-12",
-      "sourceUrl": "https://www.mospi.gov.in/uploads/documents/releaseCalender/1793948871564-ARC%202026-27%20updated%20till%20October%202026.pdf",
-      "verifiedAt": "2026-11-19T13:32:17.943Z",
+      "sourceUrl": "https://www.mospi.gov.in/uploads/documents/releaseCalender/1796812454321-ARC%202026-27%20updated%20till%20November%202026.pdf",
+      "verifiedAt": "2026-12-09T19:15:59.289Z",
       "provenanceStatus": "verified-official-schedule",
       "matchingBasis": "exact CPI calendar title",
-      "sourcePublishedAt": "2026-11-06"
+      "sourcePublishedAt": "2026-12-09"
     },
     "growth": {
       "indicator": "Gross Domestic Product (GDP)",
       "releaseTitle": "First Advance Estimates of GDP for FY 2026-27",
       "nextReleaseDate": "2027-01-07",
-      "sourceUrl": "https://www.mospi.gov.in/uploads/documents/releaseCalender/1793948871564-ARC%202026-27%20updated%20till%20October%202026.pdf",
-      "verifiedAt": "2026-11-30T08:26:56.282Z",
+      "sourceUrl": "https://www.mospi.gov.in/uploads/documents/releaseCalender/1796812454321-ARC%202026-27%20updated%20till%20November%202026.pdf",
+      "verifiedAt": "2026-12-09T19:15:59.289Z",
       "provenanceStatus": "verified-official-schedule",
       "matchingBasis": "GDP title keyword and release classification",
-      "sourcePublishedAt": "2026-11-06",
+      "sourcePublishedAt": "2026-12-09",
       "releaseType": "annual GDP",
       "reportingPeriod": "FY2026-27"
     }
