@@ -10,6 +10,7 @@ import infrastructureData from "../../../infrastructure-sector-data.json";
 import travelData from "../../../travel-sector-data.json";
 import itData from "../../../it-sector-data.json";
 import fiscalData from "../../../fiscal-data.json";
+import metalsData from "../../../metals-sector-data.json";
 
 export const metadata: Metadata = {
   title: "Sector Pulse | Peak and Panic",
@@ -64,6 +65,8 @@ type FiscalContextItem = {
   indicatorId: string; indicatorLabel: string; referencePeriod: string; value: number; unit: string;
   estimateClass: string; verifiedAt: string; source: { agency: string; sourceUrl: string; publicationDate: string };
 };
+type MetalsPoint = { reportingPeriod:string; value:number; status:string };
+type MetalsIndicator = { id:string; label:string; value:number|null; unit:string|null; reportingPeriod:string|null; comparisonPeriod:string|null; change:number|null; changeType:string|null; frequency:string; coverage:string|null; revisionStatus:string|null; publicationDate:string|null; sourceUpdatedAt:string|null; verifiedAt:string|null; sourceName:string; sourceUrl:string; dataStatus:"current"|"last-known-good"|"unavailable"; statusDisclosure:string|null; history:MetalsPoint[] };
 
 const autoCategoryOrder = ["passengerVehicles", "twoWheelers", "threeWheelers", "commercialVehicles", "tractors"] as const;
 
@@ -248,6 +251,18 @@ function FiscalContextCard({ item }: { item: FiscalContextItem }) {
   </article>;
 }
 
+function MetalsCard({ indicator }: { indicator: MetalsIndicator }) {
+  const available=indicator.dataStatus!=="unavailable"&&typeof indicator.value==="number";
+  return <article className={`sector-metric-card metals-metric-card${available?"":" metals-metric-card--unavailable"}`}>
+    <div className="sector-metric-heading"><h3>{indicator.label}</h3><span>{available?(indicator.dataStatus==="last-known-good"?"Last validated":"Provisional"):"Unavailable"}</span></div>
+    <p className={`sector-metric-value${available?"":" auto-unavailable-value"}`}>{available?`${formatIndianNumber(indicator.value as number,3)} Mt`:"Unavailable"}</p>
+    <p className="sector-metric-period">{available?`${formatMonth(indicator.reportingPeriod??"")} · ${indicator.coverage==="financial-year-to-date"?"Apr–Sep cumulative":"Monthly"}`:"No authenticated compatible observation"}</p>
+    {available?<p className={`it-change auto-change--${changeDirection(indicator.change??0)}`}><span>{indicator.changeType}</span><strong>{formatChange(indicator.change as number)}</strong></p>:null}
+    {available?<div className="metals-comparables" aria-label={`${indicator.label} official comparison observations`}>{indicator.history.map((point)=><p key={`${indicator.id}-${point.reportingPeriod}`}><span>{formatMonth(point.reportingPeriod)}</span><strong>{formatIndianNumber(point.value,3)} Mt</strong><small>{point.status.replaceAll("-"," ")}</small></p>)}</div>:<p className="sector-trend-unavailable">{indicator.statusDisclosure}</p>}
+    <div className="sector-metric-source"><a className="source-link" href={indicator.sourceUrl} target="_blank" rel="noopener noreferrer">Ministry of Steel source <ExternalLinkIcon/></a>{indicator.publicationDate?<span>Published {displayDate(indicator.publicationDate)}</span>:indicator.sourceUpdatedAt?<span>Official file updated {displayDate(indicator.sourceUpdatedAt)}</span>:<span>Publication date unavailable</span>}{indicator.verifiedAt?<span>Verified {displayTimestamp(indicator.verifiedAt)}</span>:null}</div>
+  </article>;
+}
+
 export default function SectorPulsePage() {
   const sectors = sectorData.sectors;
   const indicatorCount = sectors.reduce((total, sector) => total + sector.indicators.length, 0);
@@ -275,6 +290,8 @@ export default function SectorPulsePage() {
   const fiscalOrder = ["fiscalDeficit", "capitalExpenditure", "revenueReceipts", "netTaxRevenueToCentre", "revenueExpenditure", "totalExpenditure"];
   const fiscalContextItems = fiscalOrder.map((id) => fiscalActuals[id]).filter(Boolean);
   const fiscalBudgetUse = fiscalData.calculations.fiscalDeficitPercentOfBudgetEstimate.displayedResult;
+  const metalsOrder=["crudeSteelProduction","finishedSteelConsumption","finishedSteelExports","finishedSteelImports"];
+  const orderedMetals=metalsOrder.map((id)=>(metalsData.indicators as Record<string,unknown>)[id] as MetalsIndicator).filter(Boolean);
   const sectorCoverage: Record<string, string> = {
     "banking-credit-liquidity": liveIndicators.length ? "Live" : "Unavailable",
     automobiles: automobileCategories.length ? "Live" : "Unavailable",
@@ -284,6 +301,7 @@ export default function SectorPulsePage() {
     "government-fiscal-context": fiscalContextItems.length ? "Partial" : "Unavailable",
     energy: energyDemandIndicators.some((item) => item.availabilityStatus !== "unavailable") ? "Partial" : "Unavailable",
     "consumer-fmcg": tractorCategory ? "Partial" : "Unavailable",
+    "metals-mining": orderedMetals.some((item)=>item.dataStatus!=="unavailable") ? "Partial" : "Unavailable",
   };
   const connectedSectorCount = Object.values(sectorCoverage).filter((status) => status === "Live" || status === "Partial").length;
 
@@ -487,9 +505,18 @@ export default function SectorPulsePage() {
           </div>
         </section>
 
+        <section className="sector-section sector-metals" aria-labelledby="metals-title">
+          <div className="wrap">
+            <div className="sector-section-heading"><p className="eyebrow">Connected official data</p><h2 id="metals-title">Metals &amp; Mining</h2><p>India steel production, consumption and trade observations parsed from the Ministry of Steel’s monthly report. Monthly flows and cumulative financial-year totals remain visibly distinct.</p></div>
+            <div className="metals-metric-grid">{orderedMetals.map((indicator)=><MetalsCard key={indicator.id} indicator={indicator}/>)}</div>
+            <details className="sector-history-disclosure" id="metals-history"><summary aria-controls="metals-history-table"><span>View official steel comparisons</span><span>{orderedMetals.reduce((total,item)=>total+item.history.length,0)} observations</span></summary><div className="table-wrap sector-history-table" id="metals-history-table"><table><thead><tr><th>Indicator</th><th>Period</th><th>Value</th><th>Status</th><th>Source</th></tr></thead><tbody>{orderedMetals.flatMap((indicator)=>indicator.history.map((point)=><tr key={`${indicator.id}-${point.reportingPeriod}`}><td>{indicator.label}</td><td>{formatMonth(point.reportingPeriod)}</td><td>{formatIndianNumber(point.value,3)} Mt</td><td>{point.status.replaceAll("-"," ")}</td><td><a className="source-link" href={indicator.sourceUrl} target="_blank" rel="noopener noreferrer">Official report <ExternalLinkIcon/></a></td></tr>))}</tbody></table></div></details>
+            <div className="travel-methodology"><p><strong>Current scope:</strong> crude-steel production is a monthly India observation; finished-steel consumption is April–September cumulative; imports and exports are monthly provisional flows.</p><p><strong>Unavailable:</strong> aluminium, copper, iron ore, coal, global commodities and China series remain outside the live module until separate official-source contracts pass validation. No chart values are read by eye.</p></div>
+          </div>
+        </section>
+
         <section className="sector-section" aria-labelledby="drivers-title"><div className="wrap"><div className="sector-section-heading"><p className="eyebrow">Cross-sector lens</p><h2 id="drivers-title">Five forces connect the signals.</h2><p>No sector moves alone. These lenses connect releases without collapsing them into an unverified score.</p></div><div className="driver-grid">{drivers.map((driver) => <article className="driver-card" key={driver.name}><h3>{driver.name}</h3><p>{driver.description}</p><span>{driver.sectors}</span></article>)}</div></div></section>
 
-        <section className="sector-section sector-register" aria-labelledby="register-title"><div className="wrap"><div className="sector-section-heading"><p className="eyebrow">Coverage register</p><h2 id="register-title">The indicators behind each sector.</h2><p>Open a sector to see its planned series, update frequency and primary source owner.</p></div><div className="sector-register-grid">{sectors.map((sector) => <details className="sector-register-card" key={sector.id}><summary><span className="sector-card-title"><strong>{sector.name}</strong><span>{sector.description}</span></span><span className="sector-card-count">{sectorCoverage[sector.id] ?? `${sector.indicators.length} indicators`}</span></summary><div className="sector-card-body"><div className="sector-source-row" aria-label="Primary sources">{sector.sources.map((source) => <span key={source}>{source}</span>)}</div><div className="sector-indicator-list" role="list">{sector.indicators.map((indicator) => <div className="sector-indicator" role="listitem" key={`${sector.id}-${indicator.name}`}><strong>{indicator.name}</strong><span>{indicator.frequency}</span><small>{sector.id === banking?.id ? "Live · official RBI" : sector.id === "automobiles" ? "Live · official FADA" : sector.id === "infrastructure-capex" ? "Partial · CGA / MoSPI; source-limited series disclosed" : sector.id === "travel-transportation" ? "Partial · official PPAC; source-limited series disclosed" : sector.id === "it-technology" ? "Partial · official RBI / TRAI; source-limited series disclosed" : sector.id === "government-fiscal-context" ? ["Fiscal deficit", "Government capex", "Tax collections", "Revenue expenditure"].includes(indicator.name) ? "Live · validated CGA contract" : "Unavailable · not yet integrated" : sector.id === "energy" ? indicator.name === "Petrol and diesel consumption" ? "Live · validated PPAC contract" : "Unavailable · not yet integrated" : sector.id === "consumer-fmcg" ? indicator.name === "Tractor sales" ? "Live · validated FADA contract" : indicator.name === "Food inflation" ? "Available in the Inflation Tracker; not relabelled here" : "Unavailable · not yet integrated" : "Integration pending"}</small></div>)}</div>{"relatedRoute" in sector && sector.relatedRoute ? <Link className="sector-related-link" href={sector.relatedRoute}>Open the validated Fiscal Tracker</Link> : null}</div></details>)}</div></div></section>
+        <section className="sector-section sector-register" aria-labelledby="register-title"><div className="wrap"><div className="sector-section-heading"><p className="eyebrow">Coverage register</p><h2 id="register-title">The indicators behind each sector.</h2><p>Open a sector to see its planned series, update frequency and primary source owner.</p></div><div className="sector-register-grid">{sectors.map((sector) => <details className="sector-register-card" key={sector.id}><summary><span className="sector-card-title"><strong>{sector.name}</strong><span>{sector.description}</span></span><span className="sector-card-count">{sectorCoverage[sector.id] ?? `${sector.indicators.length} indicators`}</span></summary><div className="sector-card-body"><div className="sector-source-row" aria-label="Primary sources">{sector.sources.map((source) => <span key={source}>{source}</span>)}</div><div className="sector-indicator-list" role="list">{sector.indicators.map((indicator) => <div className="sector-indicator" role="listitem" key={`${sector.id}-${indicator.name}`}><strong>{indicator.name}</strong><span>{indicator.frequency}</span><small>{sector.id === banking?.id ? "Live · official RBI" : sector.id === "automobiles" ? "Live · official FADA" : sector.id === "infrastructure-capex" ? "Partial · CGA / MoSPI; source-limited series disclosed" : sector.id === "travel-transportation" ? "Partial · official PPAC; source-limited series disclosed" : sector.id === "it-technology" ? "Partial · official RBI / TRAI; source-limited series disclosed" : sector.id === "government-fiscal-context" ? ["Fiscal deficit", "Government capex", "Tax collections", "Revenue expenditure"].includes(indicator.name) ? "Live · validated CGA contract" : "Unavailable · not yet integrated" : sector.id === "energy" ? indicator.name === "Petrol and diesel consumption" ? "Live · validated PPAC contract" : "Unavailable · not yet integrated" : sector.id === "consumer-fmcg" ? indicator.name === "Tractor sales" ? "Live · validated FADA contract" : indicator.name === "Food inflation" ? "Available in the Inflation Tracker; not relabelled here" : "Unavailable · not yet integrated" : sector.id === "metals-mining" ? ["Steel production","India steel consumption","Metals exports and imports"].includes(indicator.name) ? "Live · Ministry of Steel monthly report" : "Unavailable · not yet integrated" : "Integration pending"}</small></div>)}</div>{"relatedRoute" in sector && sector.relatedRoute ? <Link className="sector-related-link" href={sector.relatedRoute}>Open the validated Fiscal Tracker</Link> : null}</div></details>)}</div></div></section>
 
         <section className="sector-section sector-method" aria-labelledby="method-title"><div className="wrap sector-method__layout"><div className="sector-section-heading"><p className="eyebrow">Data standard</p><h2 id="method-title">Designed to fail honestly.</h2><p>A delayed release never becomes a made-up reading. Last validated observations remain attached to their actual reporting periods.</p></div><div className="sector-method-list"><article><span>01</span><div><h3>Actual</h3><p>Published by the named official source.</p></div></article><article><span>02</span><div><h3>Derived</h3><p>Calculated only from compatible validated observations, with the method disclosed.</p></div></article><article><span>03</span><div><h3>Unavailable</h3><p>Shown when identity, period, units or reconciliation cannot be verified.</p></div></article></div></div></section>
       </main>

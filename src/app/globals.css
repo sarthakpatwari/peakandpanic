@@ -574,6 +574,14 @@
 .consumer-methodology p { padding-left:14px; border-left:1px solid rgba(110,231,183,.28); color:var(--muted); font-size:14px; line-height:1.6; }
 .consumer-methodology strong { color:var(--white); }
 .consumer-methodology .sector-related-link { justify-self:start; }
+.sector-metals { background:rgba(2,12,10,.72); }
+.metals-metric-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; align-items:start; }
+.metals-metric-grid > * { min-width:0; }
+.metals-metric-card { min-height:390px; }
+.metals-comparables { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; margin-top:16px; }
+.metals-comparables p { display:grid; gap:4px; padding:10px; border:1px solid rgba(110,231,183,.12); border-radius:9px; min-width:0; }
+.metals-comparables span,.metals-comparables small { color:var(--muted); font-size:11px; text-transform:capitalize; }
+.metals-comparables strong { color:var(--white); font-size:14px; font-variant-numeric:tabular-nums; }
 
 @media (max-width: 1000px) {
   .sector-metric-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -589,6 +597,7 @@
   .fiscal-context-method { grid-template-columns: minmax(0, 1fr); }
   .energy-metric-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .consumer-methodology { grid-template-columns:minmax(0,1fr); }
+  .metals-metric-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
 }
 
 @media (max-width: 600px) {
@@ -605,6 +614,8 @@
   .fiscal-context-grid { grid-template-columns: minmax(0, 1fr); }
   .energy-metric-grid { grid-template-columns: minmax(0, 1fr); }
   .consumer-metric-grid { grid-template-columns:minmax(0,1fr); }
+  .metals-metric-grid { grid-template-columns:minmax(0,1fr); }
+  .metals-metric-card { min-height:0; }
   .sector-metric-card { padding: 20px; }
   .auto-metric-card { min-height: 0; }
   .infra-metric-card,
