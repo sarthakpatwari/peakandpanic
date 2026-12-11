@@ -1,0 +1,151 @@
+{
+  "schemaVersion": 1,
+  "sectorId": "metals-mining",
+  "status": "partially-live",
+  "generatedAt": "2026-12-09T07:04:04.122Z",
+  "indicators": {
+    "crudeSteelProduction": {
+      "id": "crudeSteelProduction",
+      "label": "India crude steel production",
+      "value": 14.77,
+      "unit": "million tonnes",
+      "reportingPeriod": "2026-08",
+      "comparisonPeriod": "2026-07",
+      "change": 2.783576896311768,
+      "changeType": "month-on-month",
+      "frequency": "monthly release",
+      "coverage": "month",
+      "revisionStatus": "provisional",
+      "publicationDate": null,
+      "sourceUpdatedAt": "2026-10-12",
+      "verifiedAt": "2026-12-09T07:04:04.122Z",
+      "sourceName": "Ministry of Steel — Monthly Economic Report",
+      "sourceUrl": "https://steel.gov.in/sites/default/files/2026-10/Monthly%20Economic%20Report-%20September%202026%20V1.pdf",
+      "dataStatus": "current",
+      "statusDisclosure": null,
+      "history": [
+        {
+          "reportingPeriod": "2025-08",
+          "value": 14.12,
+          "status": "official-comparable"
+        },
+        {
+          "reportingPeriod": "2026-07",
+          "value": 14.37,
+          "status": "official-comparable"
+        },
+        {
+          "reportingPeriod": "2026-08",
+          "value": 14.77,
+          "status": "provisional"
+        }
+      ]
+    },
+    "finishedSteelConsumption": {
+      "id": "finishedSteelConsumption",
+      "label": "Finished steel consumption",
+      "value": 84.94,
+      "unit": "million tonnes",
+      "reportingPeriod": "2026-09",
+      "comparisonPeriod": "2025-09",
+      "change": 7.50537906594102,
+      "changeType": "year-on-year cumulative",
+      "frequency": "monthly release",
+      "coverage": "financial-year-to-date",
+      "revisionStatus": "provisional",
+      "publicationDate": null,
+      "sourceUpdatedAt": "2026-10-12",
+      "verifiedAt": "2026-12-09T07:04:04.122Z",
+      "sourceName": "Ministry of Steel — Monthly Economic Report",
+      "sourceUrl": "https://steel.gov.in/sites/default/files/2026-10/Monthly%20Economic%20Report-%20September%202026%20V1.pdf",
+      "dataStatus": "current",
+      "statusDisclosure": null,
+      "history": [
+        {
+          "reportingPeriod": "2025-09",
+          "value": 79.01,
+          "status": "official-comparable-ytd"
+        },
+        {
+          "reportingPeriod": "2026-09",
+          "value": 84.94,
+          "status": "provisional-ytd"
+        }
+      ]
+    },
+    "finishedSteelExports": {
+      "id": "finishedSteelExports",
+      "label": "Finished steel exports",
+      "value": 0.562,
+      "unit": "million tonnes",
+      "reportingPeriod": "2026-09",
+      "comparisonPeriod": "2026-08",
+      "change": -19.020172910662815,
+      "changeType": "month-on-month",
+      "frequency": "monthly release",
+      "coverage": "month",
+      "revisionStatus": "provisional",
+      "publicationDate": null,
+      "sourceUpdatedAt": "2026-10-12",
+      "verifiedAt": "2026-12-09T07:04:04.122Z",
+      "sourceName": "Ministry of Steel — Monthly Economic Report",
+      "sourceUrl": "https://steel.gov.in/sites/default/files/2026-10/Monthly%20Economic%20Report-%20September%202026%20V1.pdf",
+      "dataStatus": "current",
+      "statusDisclosure": null,
+      "history": [
+        {
+          "reportingPeriod": "2025-09",
+          "value": 0.584,
+          "status": "official-comparable"
+        },
+        {
+          "reportingPeriod": "2026-08",
+          "value": 0.694,
+          "status": "official-comparable"
+        },
+        {
+          "reportingPeriod": "2026-09",
+          "value": 0.562,
+          "status": "provisional"
+        }
+      ]
+    },
+    "finishedSteelImports": {
+      "id": "finishedSteelImports",
+      "label": "Finished steel imports",
+      "value": 0.654,
+      "unit": "million tonnes",
+      "reportingPeriod": "2026-09",
+      "comparisonPeriod": "2026-08",
+      "change": -9.292649098474337,
+      "changeType": "month-on-month",
+      "frequency": "monthly release",
+      "coverage": "month",
+      "revisionStatus": "provisional",
+      "publicationDate": null,
+      "sourceUpdatedAt": "2026-10-12",
+      "verifiedAt": "2026-12-09T07:04:04.122Z",
+      "sourceName": "Ministry of Steel — Monthly Economic Report",
+      "sourceUrl": "https://steel.gov.in/sites/default/files/2026-10/Monthly%20Economic%20Report-%20September%202026%20V1.pdf",
+      "dataStatus": "current",
+      "statusDisclosure": null,
+      "history": [
+        {
+          "reportingPeriod": "2025-09",
+          "value": 0.652,
+          "status": "official-comparable"
+        },
+        {
+          "reportingPeriod": "2026-08",
+          "value": 0.721,
+          "status": "official-comparable"
+        },
+        {
+          "reportingPeriod": "2026-09",
+          "value": 0.654,
+          "status": "provisional"
+        }
+      ]
+    }
+  }
+}

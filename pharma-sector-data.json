@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "sectorId": "pharma-healthcare",
+  "status": "partially-live",
+  "generatedAt": "2026-12-09T17:49:35.489Z",
+  "indicator": {
+    "id": "pharmaExports",
+    "label": "Drugs & Pharmaceuticals exports",
+    "value": 2751.73,
+    "unit": "US$ million",
+    "reportingPeriod": "2026-10",
+    "coverage": "calendar month",
+    "comparisonValue": 2489.14,
+    "comparisonPeriod": "2025-10",
+    "yoyChange": 10.54942670962662,
+    "cumulativeValue": 18887.85,
+    "cumulativeComparisonValue": 17871.99,
+    "cumulativeCoverage": "April–October FY2026-27",
+    "cumulativeYoYChange": 5.684090020193588,
+    "revisionStatus": "quick estimate",
+    "publicationDate": "2026-11-13",
+    "verifiedAt": "2026-12-09T17:49:35.489Z",
+    "sourceUrl": "https://www.commerce.gov.in/files/2026-11/Revised-Quick-Estimates-October-2026.pdf",
+    "sourceName": "Department of Commerce — Quick Estimates",
+    "history": [
+      {
+        "reportingPeriod": "2025-10",
+        "value": 2489.14,
+        "status": "official-comparable"
+      },
+      {
+        "reportingPeriod": "2026-10",
+        "value": 2751.73,
+        "status": "quick-estimate"
+      }
+    ]
+  }
+}

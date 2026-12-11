@@ -1,0 +1,98 @@
+name: Update Sector Pulse data
+
+on:
+  schedule:
+    # Twice weekly covers monthly and fortnightly official releases without excessive polling.
+    - cron: '15 4 * * 2,5'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-sector-pulse
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out production branch
+        uses: actions/checkout@v4
+        with:
+          ref: nextjs-production-migration
+          fetch-depth: 0
+          persist-credentials: true
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run deterministic tests before fetching
+        run: npm test
+
+      - name: Refresh independent Sector Pulse contracts
+        id: refresh
+        shell: bash
+        run: |
+          set +e
+          status=0
+          for updater in \
+            scripts/update-sector.js \
+            scripts/update-auto-sector.js \
+            scripts/update-infrastructure-sector.js \
+            scripts/update-travel-sector.js \
+            scripts/update-it-sector.js \
+            scripts/update-metals-sector.js \
+            scripts/update-real-estate-sector.js \
+            scripts/update-pharma-sector.js
+          do
+            node "$updater" || status=1
+          done
+          echo "status=$status" >> "$GITHUB_OUTPUT"
+          exit 0
+
+      - name: Validate generated contracts
+        run: npm test
+
+      - name: Enforce generated-file allowlist
+        shell: bash
+        run: |
+          unexpected="$(git status --short | awk '{print $2}' | grep -Ev '^(sector-data|auto-sector-data|infrastructure-sector-data|travel-sector-data|it-sector-data|metals-sector-data|real-estate-sector-data|pharma-sector-data)\.json$' || true)"
+          if [ -n "$unexpected" ]; then
+            echo "Unexpected generated files changed:"
+            echo "$unexpected"
+            exit 1
+          fi
+
+      - name: Commit validated changes
+        shell: bash
+        run: |
+          git add \
+            sector-data.json \
+            auto-sector-data.json \
+            infrastructure-sector-data.json \
+            travel-sector-data.json \
+            it-sector-data.json \
+            metals-sector-data.json \
+            real-estate-sector-data.json \
+            pharma-sector-data.json
+          if git diff --cached --quiet; then
+            echo "Sector Pulse data unchanged"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "data: refresh official Sector Pulse indicators"
+          git push origin HEAD:nextjs-production-migration
+
+      - name: Report retained source failures
+        if: steps.refresh.outputs.status != '0'
+        run: |
+          echo "One or more independent sources failed; validated last-known-good sections were retained." >&2
+          exit 1

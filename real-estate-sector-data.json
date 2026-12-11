@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "sectorId": "real-estate",
+  "status": "partially-live",
+  "generatedAt": "2026-12-09T17:43:46.798Z",
+  "indicator": {
+    "indicatorId": "allIndiaHpi",
+    "label": "All-India House Price Index",
+    "value": 120.5,
+    "unit": "index, base 2022-23=100",
+    "reportingPeriod": "Q2 FY2026-27",
+    "qoqChange": 1.9,
+    "yoyChange": 5.5,
+    "frequency": "quarterly",
+    "coverage": "eighteen major cities",
+    "revisionStatus": "official release",
+    "publicationDate": "2026-11-30",
+    "verifiedAt": "2026-12-09T17:43:46.798Z",
+    "sourceUrl": "https://www.rbi.org.in/scripts/FS_PressRelease.aspx?prid=64079&fn=2759",
+    "sourceName": "Reserve Bank of India — All-India House Price Index",
+    "history": []
+  }
+}
