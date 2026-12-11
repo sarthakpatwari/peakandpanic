@@ -3,6 +3,7 @@ import Link from "next/link";
 import Header from "@/components/common/Header";
 import Footer from "@/components/common/Footer";
 import ExternalLinkIcon from "@/components/common/ExternalLinkIcon";
+import { SectorJumpMenu } from "@/components/common/SectorJumpMenu";
 import { displayDate, displayTimestamp } from "@/lib/display-date";
 import sectorData from "../../../sector-data.json";
 import autoData from "../../../auto-sector-data.json";
@@ -342,7 +343,9 @@ export default function SectorPulsePage() {
           </div>
         </section>
 
-        <section className="sector-section sector-banking" aria-labelledby="banking-title">
+        <SectorJumpMenu sectors={sectors.map(({ id, name }) => ({ id, name }))} />
+
+        <section className="sector-section sector-banking" id="banking-credit-liquidity" aria-labelledby="banking-title">
           <div className="wrap">
             <div className="sector-section-heading">
               <p className="eyebrow">Live official data</p>
@@ -385,7 +388,7 @@ export default function SectorPulsePage() {
           </div>
         </section>
 
-        <section className="sector-section sector-automobiles" aria-labelledby="automobiles-title">
+        <section className="sector-section sector-automobiles" id="automobiles" aria-labelledby="automobiles-title">
           <div className="wrap">
             <div className="sector-section-heading auto-sector-heading">
               <p className="eyebrow">Live official data</p>
@@ -462,7 +465,7 @@ export default function SectorPulsePage() {
           </div>
         </section>
 
-        <section className="sector-section sector-infrastructure" aria-labelledby="infrastructure-title">
+        <section className="sector-section sector-infrastructure" id="infrastructure-capex" aria-labelledby="infrastructure-title">
           <div className="wrap">
             <div className="sector-section-heading"><p className="eyebrow">Live official data</p><h2 id="infrastructure-title">Infrastructure &amp; Capex</h2><p>Public investment and industrial-input signals from validated CGA and MoSPI releases. Monthly index growth is kept separate from cumulative fiscal-year expenditure.</p></div>
             <div className="infra-metric-grid">{orderedInfrastructure.map(indicator=>indicator.id==="steelProduction"?<MetalsCard key="infrastructure-steel-production" indicator={orderedMetals.find(item=>item.id==="crudeSteelProduction") as MetalsIndicator}/>:<InfrastructureCard key={indicator.id} indicator={indicator}/>)}</div>

@@ -737,6 +737,96 @@
   line-height: 1.55;
 }
 
+.sector-jump {
+  position: sticky;
+  top: 0;
+  z-index: 18;
+  border-block: 1px solid rgba(110, 231, 183, 0.12);
+  background: rgba(0, 7, 5, 0.9);
+  backdrop-filter: blur(14px) saturate(115%);
+  -webkit-backdrop-filter: blur(14px) saturate(115%);
+}
+
+.sector-jump__inner {
+  display: flex;
+  min-height: 58px;
+  align-items: center;
+}
+
+.sector-jump__menu {
+  position: relative;
+  width: min(100%, 320px);
+}
+
+.sector-jump__menu summary {
+  display: flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 9px 14px;
+  border: 1px solid rgba(110, 231, 183, 0.24);
+  border-radius: 10px;
+  background: rgba(4, 18, 15, 0.88);
+  color: var(--white);
+  font-weight: 650;
+  cursor: pointer;
+  list-style: none;
+}
+
+.sector-jump__menu summary::-webkit-details-marker { display: none; }
+
+.sector-jump__menu summary:focus-visible,
+.sector-jump__list a:focus-visible {
+  outline: 2px solid var(--highlight);
+  outline-offset: 3px;
+}
+
+.sector-jump__chevron {
+  width: 9px;
+  height: 9px;
+  border-right: 2px solid var(--highlight);
+  border-bottom: 2px solid var(--highlight);
+  transform: rotate(45deg) translate(-2px, -2px);
+  transition: transform 180ms ease;
+}
+
+.sector-jump__menu[open] .sector-jump__chevron { transform: rotate(225deg) translate(-2px, -2px); }
+
+.sector-jump__list {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  display: grid;
+  width: min(360px, calc(100vw - (2 * var(--gutter))));
+  max-height: min(420px, calc(100vh - 90px));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 8px;
+  border: 1px solid rgba(110, 231, 183, 0.24);
+  border-radius: 12px;
+  background: rgba(2, 13, 10, 0.98);
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.42);
+}
+
+.sector-jump__list a {
+  display: flex;
+  min-height: 44px;
+  align-items: center;
+  padding: 9px 12px;
+  border-radius: 8px;
+  color: #dce9e4;
+  font-size: 14px;
+  line-height: 1.35;
+}
+
+.sector-jump__list a:hover { background: rgba(16, 185, 129, 0.13); color: var(--highlight); }
+
+.sector-pulse-page .sector-section[id],
+.sector-pulse-page .sector-section-heading h2[id] {
+  scroll-margin-top: 70px;
+}
+
 .sector-section {
   padding-block: clamp(56px, 6vw, 84px);
 }
@@ -1012,6 +1102,13 @@
 }
 
 @media (max-width: 760px) {
+  .sector-jump__menu { width: 100%; }
+
+  .sector-jump__list {
+    width: 100%;
+    max-height: min(360px, calc(100vh - 82px));
+  }
+
   .sector-hero__layout,
   .sector-method__layout {
     grid-template-columns: minmax(0, 1fr);
