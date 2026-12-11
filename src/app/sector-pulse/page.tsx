@@ -11,6 +11,8 @@ import travelData from "../../../travel-sector-data.json";
 import itData from "../../../it-sector-data.json";
 import fiscalData from "../../../fiscal-data.json";
 import metalsData from "../../../metals-sector-data.json";
+import realEstateData from "../../../real-estate-sector-data.json";
+import pharmaData from "../../../pharma-sector-data.json";
 
 export const metadata: Metadata = {
   title: "Sector Pulse | Peak and Panic",
@@ -263,6 +265,16 @@ function MetalsCard({ indicator }: { indicator: MetalsIndicator }) {
   </article>;
 }
 
+function RealEstateCard() {
+  const item=realEstateData.indicator;
+  return <article className="sector-metric-card real-estate-card"><div className="sector-metric-heading"><h3>{item.label}</h3><span>Official RBI reading</span></div><p className="sector-metric-value">{formatIndianNumber(item.value,2)}</p><p className="sector-metric-period">{item.reportingPeriod} · {item.unit}</p><div className="auto-change-grid"><p className={`auto-change auto-change--${changeDirection(item.qoqChange)}`}><span>QoQ</span><strong>{formatChange(item.qoqChange)}</strong></p><p className={`auto-change auto-change--${changeDirection(item.yoyChange)}`}><span>YoY</span><strong>{formatChange(item.yoyChange)}</strong></p></div><p className="sector-trend-unavailable">Trend pending — full-precision RBI DBIE history is not yet integrated. Rounded changes are not used to reconstruct prior index levels.</p><div className="sector-metric-source"><a className="source-link" href={item.sourceUrl} target="_blank" rel="noopener noreferrer">RBI HPI release <ExternalLinkIcon/></a><span>Published {displayDate(item.publicationDate)}</span><span>Verified {displayTimestamp(item.verifiedAt)}</span></div></article>;
+}
+
+function PharmaExportCard() {
+  const item=pharmaData.indicator;
+  return <article className="sector-metric-card pharma-export-card"><div className="sector-metric-heading"><h3>{item.label}</h3><span>Quick estimate</span></div><p className="sector-metric-value">US${formatIndianNumber(item.value,2)} mn</p><p className="sector-metric-period">{formatMonth(item.reportingPeriod)} · monthly merchandise exports</p><div className="auto-change-grid"><p className={`auto-change auto-change--${changeDirection(item.yoyChange)}`}><span>Monthly YoY</span><strong>{formatChange(item.yoyChange)}</strong></p><p className={`auto-change auto-change--${changeDirection(item.cumulativeYoYChange)}`}><span>Cumulative YoY</span><strong>{formatChange(item.cumulativeYoYChange)}</strong></p></div><div className="pharma-cumulative"><span>{item.cumulativeCoverage}</span><strong>US${formatIndianNumber(item.cumulativeValue,2)} mn</strong></div><div className="sector-metric-source"><a className="source-link" href={item.sourceUrl} target="_blank" rel="noopener noreferrer">Commerce Ministry source <ExternalLinkIcon/></a><span>Published {displayDate(item.publicationDate)}</span><span>Verified {displayTimestamp(item.verifiedAt)}</span></div></article>;
+}
+
 export default function SectorPulsePage() {
   const sectors = sectorData.sectors;
   const indicatorCount = sectors.reduce((total, sector) => total + sector.indicators.length, 0);
@@ -302,8 +314,8 @@ export default function SectorPulsePage() {
     energy: energyDemandIndicators.some((item) => item.availabilityStatus !== "unavailable") ? "Partial" : "Unavailable",
     "consumer-fmcg": tractorCategory ? "Partial" : "Unavailable",
     "metals-mining": orderedMetals.some((item)=>item.dataStatus!=="unavailable") ? "Partial" : "Unavailable",
-    "real-estate": "Unavailable",
-    "pharma-healthcare": "Unavailable",
+    "real-estate": "Partial",
+    "pharma-healthcare": "Partial",
   };
   const connectedSectorCount = Object.values(sectorCoverage).filter((status) => status === "Live" || status === "Partial").length;
 
@@ -453,7 +465,7 @@ export default function SectorPulsePage() {
         <section className="sector-section sector-infrastructure" aria-labelledby="infrastructure-title">
           <div className="wrap">
             <div className="sector-section-heading"><p className="eyebrow">Live official data</p><h2 id="infrastructure-title">Infrastructure &amp; Capex</h2><p>Public investment and industrial-input signals from validated CGA and MoSPI releases. Monthly index growth is kept separate from cumulative fiscal-year expenditure.</p></div>
-            <div className="infra-metric-grid">{orderedInfrastructure.map(indicator=><InfrastructureCard key={indicator.id} indicator={indicator}/>)}</div>
+            <div className="infra-metric-grid">{orderedInfrastructure.map(indicator=>indicator.id==="steelProduction"?<MetalsCard key="infrastructure-steel-production" indicator={orderedMetals.find(item=>item.id==="crudeSteelProduction") as MetalsIndicator}/>:<InfrastructureCard key={indicator.id} indicator={indicator}/>)}</div>
             <details className="sector-history-disclosure" id="infrastructure-history"><summary aria-controls="infrastructure-history-table"><span>View full infrastructure history</span><span>{infrastructureHistoryCount} slots</span></summary><div className="table-wrap sector-history-table" id="infrastructure-history-table"><table><caption>Validated observations represented in Infrastructure &amp; Capex cards; missing monthly slots are explicit</caption><thead><tr><th>Indicator</th><th>Period</th><th>Value</th><th>Basis</th><th>Status</th><th>Source</th></tr></thead><tbody>{orderedInfrastructure.flatMap(indicator=>indicator.history.length?indicator.history.map(point=><tr key={`${indicator.id}-${point.reportingPeriod}`}><td>{indicator.label}</td><td>{/^\d{4}-\d{2}$/.test(point.reportingPeriod)?formatMonth(point.reportingPeriod):point.reportingPeriod}</td><td>{point.value===null?"Unavailable":indicator.id==="unionCapitalExpenditure"?`₹${formatIndianNumber(point.value,0)} crore`:`${formatIndianNumber(point.value,1)}%`}</td><td>{indicator.id==="unionCapitalExpenditure"?"Cumulative FY actual":"Monthly YoY index growth"}</td><td>{point.status}</td><td>{point.sourceUrl?<a className="source-link" href={point.sourceUrl} target="_blank" rel="noopener noreferrer">Official <ExternalLinkIcon/></a>:"Unavailable"}</td></tr>):[<tr key={`${indicator.id}-unavailable`}><td>{indicator.label}</td><td>Unavailable</td><td>Unavailable</td><td>{indicator.methodology}</td><td>Unavailable</td><td><a className="source-link" href={indicator.sourceUrl} target="_blank" rel="noopener noreferrer">Official source <ExternalLinkIcon/></a></td></tr>])}</tbody></table></div></details>
             <div className="infra-methodology"><p><strong>Capex:</strong> cumulative Union Government capital expenditure; Budget utilisation uses the compatible full-year Budget Estimate. A YoY rate is withheld without a compatible previous-year cumulative value.</p><p><strong>IIP:</strong> official monthly use-based indices, base 2022-23. Published YoY growth is shown; it is not a sequential monthly change.</p><p><strong>Unavailable series:</strong> no estimate or alternate electricity measure is substituted when the intended official source cannot be authenticated.</p></div>
           </div>
@@ -501,9 +513,9 @@ export default function SectorPulsePage() {
 
         <section className="sector-section sector-consumer" aria-labelledby="consumer-title">
           <div className="wrap">
-            <div className="sector-section-heading"><p className="eyebrow">Connected official data</p><h2 id="consumer-title">Consumer &amp; FMCG</h2><p>Tractor retail registrations provide one verified rural-linked activity observation. They are not treated as a complete rural-demand or FMCG-volume measure.</p></div>
+            <div className="sector-section-heading"><p className="eyebrow">Connected official data</p><h2 id="consumer-title">Consumer &amp; FMCG</h2><p>Tractor retail registrations are shown as a rural-demand proxy. They remain a vehicle-registration series, not a direct measure of household spending or FMCG volumes.</p></div>
             <div className="consumer-metric-grid">{tractorCategory ? <ConsumerTractorCard category={tractorCategory} /> : null}</div>
-            <div className="consumer-methodology"><p><strong>Measure:</strong> FADA retail registrations sourced from VAHAN, not manufacturer wholesale dispatches, production or farm-income data.</p><p><strong>Current boundary:</strong> rural and urban demand, FMCG volumes, food inflation, wages, monsoon progress, GST and consumer confidence remain separate series. General CPI is not relabelled as food inflation.</p><Link className="sector-related-link" href="/inflation-tracker">Open the validated Inflation Tracker</Link></div>
+            <div className="consumer-methodology"><p><strong>Proxy definition:</strong> FADA tractor retail registrations sourced from VAHAN. They may reflect rural-linked activity but are not manufacturer dispatches, household consumption, farm income or a direct FMCG-demand series.</p><p><strong>Direct indicators still missing:</strong> rural and urban consumption, FMCG volume growth, rural wages, monsoon progress, GST and consumer confidence. General CPI is not relabelled as food inflation.</p><Link className="sector-related-link" href="/inflation-tracker">Open the validated Inflation Tracker</Link></div>
           </div>
         </section>
 
@@ -515,6 +527,10 @@ export default function SectorPulsePage() {
             <div className="travel-methodology"><p><strong>Current scope:</strong> crude-steel production is a monthly India observation; finished-steel consumption is April–September cumulative; imports and exports are monthly provisional flows.</p><p><strong>Unavailable:</strong> aluminium, copper, iron ore, coal, global commodities and China series remain outside the live module until separate official-source contracts pass validation. No chart values are read by eye.</p></div>
           </div>
         </section>
+
+        <section className="sector-section sector-real-estate" aria-labelledby="real-estate-title"><div className="wrap"><div className="sector-section-heading"><p className="eyebrow">Connected official data</p><h2 id="real-estate-title">Real Estate</h2><p>The RBI’s directly published national House Price Index reading provides a verified price signal across eighteen major cities. It is not a housing-sales, launch or inventory measure.</p></div><div className="real-estate-grid"><RealEstateCard/></div><div className="travel-methodology"><p><strong>Coverage:</strong> All-India HPI compiled quarterly from registration-authority transaction data; base 2022-23=100.</p><p><strong>Still unavailable:</strong> housing sales, launches, absorption, unsold inventory, office leasing and vacancy. A trend will be added only from compatible full-precision observations.</p></div></div></section>
+
+        <section className="sector-section sector-pharma" aria-labelledby="pharma-title"><div className="wrap"><div className="sector-section-heading"><p className="eyebrow">Connected official data</p><h2 id="pharma-title">Pharma &amp; Healthcare</h2><p>Monthly “Drugs &amp; Pharmaceuticals” merchandise exports from the Department of Commerce Quick Estimates. Monthly and financial-year-to-date values remain separate.</p></div><div className="pharma-grid"><PharmaExportCard/></div><div className="travel-methodology"><p><strong>Commodity and currency:</strong> the official Quick Estimates group “Drugs &amp; Pharmaceuticals”, reported in US$ million. Exports include re-exports under the source methodology.</p><p><strong>Still unavailable:</strong> domestic pharma sales, US generics, approvals, pricing, API costs and hospital occupancy. No company filing is aggregated into this national trade series.</p></div></div></section>
 
         <section className="sector-section" aria-labelledby="drivers-title"><div className="wrap"><div className="sector-section-heading"><p className="eyebrow">Cross-sector lens</p><h2 id="drivers-title">Five forces connect the signals.</h2><p>No sector moves alone. These lenses connect releases without collapsing them into an unverified score.</p></div><div className="driver-grid">{drivers.map((driver) => <article className="driver-card" key={driver.name}><h3>{driver.name}</h3><p>{driver.description}</p><span>{driver.sectors}</span></article>)}</div></div></section>
 

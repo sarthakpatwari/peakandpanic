@@ -48,7 +48,9 @@ jobs:
             scripts/update-infrastructure-sector.js \
             scripts/update-travel-sector.js \
             scripts/update-it-sector.js \
-            scripts/update-metals-sector.js
+            scripts/update-metals-sector.js \
+            scripts/update-real-estate-sector.js \
+            scripts/update-pharma-sector.js
           do
             node "$updater" || status=1
           done
@@ -61,7 +63,7 @@ jobs:
       - name: Enforce generated-file allowlist
         shell: bash
         run: |
-          unexpected="$(git status --short | awk '{print $2}' | grep -Ev '^(sector-data|auto-sector-data|infrastructure-sector-data|travel-sector-data|it-sector-data|metals-sector-data)\.json$' || true)"
+          unexpected="$(git status --short | awk '{print $2}' | grep -Ev '^(sector-data|auto-sector-data|infrastructure-sector-data|travel-sector-data|it-sector-data|metals-sector-data|real-estate-sector-data|pharma-sector-data)\.json$' || true)"
           if [ -n "$unexpected" ]; then
             echo "Unexpected generated files changed:"
             echo "$unexpected"
@@ -77,7 +79,9 @@ jobs:
             infrastructure-sector-data.json \
             travel-sector-data.json \
             it-sector-data.json \
-            metals-sector-data.json
+            metals-sector-data.json \
+            real-estate-sector-data.json \
+            pharma-sector-data.json
           if git diff --cached --quiet; then
             echo "Sector Pulse data unchanged"
             exit 0

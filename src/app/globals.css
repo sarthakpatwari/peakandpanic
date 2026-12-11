@@ -582,6 +582,14 @@
 .metals-comparables p { display:grid; gap:4px; padding:10px; border:1px solid rgba(110,231,183,.12); border-radius:9px; min-width:0; }
 .metals-comparables span,.metals-comparables small { color:var(--muted); font-size:11px; text-transform:capitalize; }
 .metals-comparables strong { color:var(--white); font-size:14px; font-variant-numeric:tabular-nums; }
+.sector-real-estate { background:rgba(3,15,12,.78); }
+.real-estate-grid { display:grid; grid-template-columns:minmax(0,612px); }
+.real-estate-card { min-height:360px; }
+.sector-pharma { background:rgba(2,12,10,.72); }
+.pharma-grid { display:grid; grid-template-columns:minmax(0,612px); }
+.pharma-export-card { min-height:360px; }
+.pharma-cumulative { display:flex; justify-content:space-between; gap:16px; margin-top:16px; padding:12px 14px; border:1px solid rgba(110,231,183,.14); border-radius:10px; color:var(--muted); }
+.pharma-cumulative strong { color:var(--white); font-variant-numeric:tabular-nums; }
 
 @media (max-width: 1000px) {
   .sector-metric-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -616,6 +624,11 @@
   .consumer-metric-grid { grid-template-columns:minmax(0,1fr); }
   .metals-metric-grid { grid-template-columns:minmax(0,1fr); }
   .metals-metric-card { min-height:0; }
+  .real-estate-grid { grid-template-columns:minmax(0,1fr); }
+  .real-estate-card { min-height:0; }
+  .pharma-grid { grid-template-columns:minmax(0,1fr); }
+  .pharma-export-card { min-height:0; }
+  .pharma-cumulative { align-items:flex-start; flex-direction:column; }
   .sector-metric-card { padding: 20px; }
   .auto-metric-card { min-height: 0; }
   .infra-metric-card,

@@ -17,9 +17,10 @@ test("Consumer tractor context retains the official FADA retail-registration mea
   assert.ok(tractor.history.every((point) => point.available === false || Number.isFinite(point.registrations)));
 });
 
-test("Consumer UI does not relabel CPI or tractor registrations as a complete demand measure", () => {
+test("Consumer UI labels tractors as a proxy and names missing direct measures", () => {
   assert.match(page, /Tractor retail registrations/);
-  assert.match(page, /not treated as a complete rural-demand or FMCG-volume measure/i);
+  assert.match(page, /shown as a rural-demand proxy/i);
+  assert.match(page, /Direct indicators still missing/i);
   assert.match(page, /General CPI is not relabelled as food inflation/i);
   assert.match(page, /href="\/inflation-tracker"/);
 });
