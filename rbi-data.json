@@ -1,12 +1,12 @@
 {
-  "updatedAt": "2026-12-09T19:15:59.289Z",
+  "updatedAt": "2026-12-13T03:09:12.895Z",
   "releaseSchedules": {
     "inflation": {
       "indicator": "All India Consumer Price Index (CPI)",
       "releaseTitle": "All India Consumer Price Index (CPI)",
-      "nextReleaseDate": "2026-12-12",
+      "nextReleaseDate": "2027-01-12",
       "sourceUrl": "https://www.mospi.gov.in/uploads/documents/releaseCalender/1796812454321-ARC%202026-27%20updated%20till%20November%202026.pdf",
-      "verifiedAt": "2026-12-09T19:15:59.289Z",
+      "verifiedAt": "2026-12-13T03:09:12.895Z",
       "provenanceStatus": "verified-official-schedule",
       "matchingBasis": "exact CPI calendar title",
       "sourcePublishedAt": "2026-12-09"
