@@ -1,0 +1,226 @@
+.nav {
+  --u: 1px;
+  /* The light: one triple per card, the source's "cobalt" (edge = main glow, hot = near-white core, deep = falloff).
+     --lit is the light's strength: it rests at 0.76 and the controller raises it to 1 with the beam's arrival pulse. */
+  --edge: 96 128 255;
+  --hot: 190 214 255;
+  --deep: 60 40 210;
+  --lit: 0.76;
+  /* where the light sits along the bar (design px), written every frame: under the beam */
+  --px: 0;
+
+  /* Type: Inter only, 500 for labels, no tracking under 22 px, tabular numerals */
+  --font-sans: "Inter", system-ui, sans-serif;
+  --tab-size: calc(15 * var(--u));
+  --tab-weight: 500;
+  --tab-tracking: 0;
+  --tab-ink: rgba(251, 250, 248, 0.55);
+
+  /* Page: pure black, nothing on it but the beam and the blooms */
+  --page: #000;
+  --backdrop: #000;
+
+  /* Film grain: white fractal noise, a 200-px tile, overlay at 14% (it only shows where there is light) */
+  --grain: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.95' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  --grain-tile: calc(200 * var(--u));
+  --grain-opacity: 0.14;
+
+  /* The bar: a near-black card lit from inside. Paint order, top first: the shade that holds the light back from
+     the labels, the light under the beam, the two sides, the wide core along the bottom edge, the surface. */
+  --bar-y: calc(510 * var(--u));
+  --bar-h: calc(62 * var(--u));
+  --bar-radius: calc(31 * var(--u));
+  --bar-glass:
+    radial-gradient(70% 40% at 50% 34%, rgba(5, 5, 5, 0.96) 0%, rgba(5, 5, 5, 0.6) 60%, transparent 100%),
+    radial-gradient(
+      calc(190 * var(--u)) 95% at calc(var(--px) * var(--u)) 122%,
+      rgb(var(--hot) / calc(0.9 * var(--lit))) 0%,
+      rgb(var(--edge) / calc(0.82 * var(--lit))) 28%,
+      rgb(var(--deep) / calc(0.5 * var(--lit))) 52%,
+      transparent 80%
+    ),
+    radial-gradient(26% 90% at -4% 70%, rgb(var(--edge) / calc(0.4 * var(--lit))), transparent 62%),
+    radial-gradient(26% 90% at 104% 70%, rgb(var(--edge) / calc(0.4 * var(--lit))), transparent 62%),
+    radial-gradient(
+      70% 90% at 50% 125%,
+      rgb(var(--hot) / calc(0.6 * var(--lit))) 0%,
+      rgb(var(--edge) / calc(0.8 * var(--lit))) 30%,
+      rgb(var(--deep) / calc(0.45 * var(--lit))) 55%,
+      transparent 82%
+    ),
+    #050505;
+  --bar-shadow: none;
+  --bar-rim: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.2),
+    rgba(255, 255, 255, 0.04) 40%,
+    rgb(var(--hot) / calc(0.7 * var(--lit))) 100%
+  );
+  --rim-width: calc(1.5 * var(--u));
+
+  /* The bloom under the bar: a blurred ellipse of the edge colour, centred under its bottom edge */
+  --bloom: radial-gradient(closest-side, rgb(var(--edge) / calc(0.68 * var(--lit))), transparent);
+  --bloom-inset: calc(30 * var(--u)) calc(30 * var(--u)) calc(-70 * var(--u));
+  --bloom-blur: calc(40 * var(--u));
+
+  /* The light line on the bar's top rim, under the beam */
+  --rimlight-y: calc(-1 * var(--u));
+  --rimlight-h: calc(2 * var(--u));
+  --rimlight-radius: calc(2 * var(--u));
+  --rimlight: radial-gradient(closest-side, rgb(var(--hot) / 0.95), rgb(var(--hot) / 0));
+
+  /* Pills: the selected one is white with ink on it and a white glow; the one under the pointer is glass */
+  --pill-y: calc(7 * var(--u));
+  --pill-h: calc(48 * var(--u));
+  --pill-radius: calc(24 * var(--u));
+  --active-glass: #fff;
+  --active-shadow: 0 0 calc(24 * var(--u)) rgba(255, 255, 255, 0.35);
+  --active-rim: none;
+  --active-spark: none;
+  --active-spark-inset: 18%;
+  --active-spark-blur: calc(0.5 * var(--u));
+  --hover-glass: rgba(255, 255, 255, 0.08);
+  --hover-rim: linear-gradient(rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.12));
+
+  /* Tabs */
+  --tab-pad: calc(21 * var(--u));
+  --tab-gap: calc(10 * var(--u));
+  --icon-size: calc(18 * var(--u));
+
+  /* The beam (a 360 × 400 canvas whose bottom edge sits 8 px inside the bar) and the light pool on the floor */
+  --beam-y: calc(118 * var(--u));
+  --beam-w: calc(360 * var(--u));
+  --beam-h: calc(400 * var(--u));
+  --beam-blur: calc(4 * var(--u));
+  --floor-y: calc(556 * var(--u));
+  --floor-h: calc(60 * var(--u));
+  --floor-blur: calc(18 * var(--u));
+
+}
+
+/* Header integration: reference surfaces in measured CSS pixels. */
+.nav.nav {
+  position: sticky;
+  top: 12px;
+  z-index: 20;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  background: var(--bar-glass);
+  box-shadow: var(--bar-shadow);
+  gap: clamp(10px, 1.8vw, 30px);
+}
+.nav.nav::before { background: none; }
+.nav.nav::after {
+  left: clamp(0px, calc(var(--px) * 1px - 190px), calc(100% - min(380px, 50%)));
+  right: auto;
+  width: min(380px, 50%);
+  height: 70px;
+  bottom: -48px;
+  background: var(--bloom);
+  filter: blur(40px);
+}
+.nav__item {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 21px;
+  border-radius: 24px;
+  white-space: nowrap;
+  color: var(--tab-ink);
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.nav__lighting {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  overflow: visible;
+}
+.nav__beam-clip { position: absolute; inset: -400px 0 0; overflow: hidden; pointer-events: none; }
+.nav__beam {
+  position: absolute;
+  left: calc(var(--x, 0) * 1px);
+  top: 8px;
+  width: 360px;
+  height: 400px;
+  filter: blur(4px);
+  transform-origin: 50% 100%;
+}
+.nav__floor-clip { position: absolute; inset: 0 0 -80px; overflow: hidden; pointer-events: none; }
+.nav__floor {
+  position: absolute;
+  left: calc(var(--x, 0) * 1px);
+  width: calc(var(--w, 0) * 1px);
+  top: 46px;
+  height: 60px;
+  filter: blur(18px);
+}
+.nav__rim {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: var(--bar-rim);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+.nav__rimlight {
+  position: absolute;
+  left: calc(var(--x, 0) * 1px);
+  width: calc(var(--w, 0) * 1px);
+  top: -1px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--rimlight);
+}
+.nav__active-clip {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(-30px calc(100% - var(--chrome-start, 100%)) -30px var(--nav-start, 0px));
+  /* The travelling glass passes behind, never over, the central logo artwork. */
+  mask-image: linear-gradient(to right, #000 0 var(--logo-start), transparent var(--logo-start) var(--logo-end), #000 var(--logo-end));
+}
+.nav__pill {
+  position: absolute;
+  top: 6px;
+  left: calc(var(--x, 0) * 1px);
+  width: max(0px, calc(var(--w, 0) * 1px));
+  height: 48px;
+  border-radius: 24px;
+}
+.nav__active { background: var(--active-glass); box-shadow: var(--active-shadow); }
+.nav__hover { background: var(--hover-glass); border: 1px solid rgba(255,255,255,.12); opacity: 0; }
+.nav__caustic { position: absolute; inset: 0; border-radius: inherit; }
+.nav__sign-in-slot { z-index: 2; }
+
+/* Equal side tracks keep the artwork at the capsule's geometric center. */
+.nav__links { display: flex; align-items: center; justify-self: start; min-width: 0; gap: 2px; }
+.nav.nav .nav__logo { grid-column: 2; grid-row: 1; justify-self: center; }
+.nav.nav .nav__sign-in-slot { grid-column: 3; grid-row: 1; }
+@media (max-width: 1000px) {
+  .nav.nav { gap: 8px; }
+  .nav__item { padding-inline: 12px; font-size: 14px; }
+  .nav.nav .nav__logo { --logo-art-width: 156px; width: 168px; }
+}
+@media (max-width: 700px) {
+  .nav.nav { gap: 5px; padding-inline: 8px; }
+  .nav__item { padding-inline: 7px; font-size: 12px; }
+  .nav.nav .nav__logo { --logo-art-width: 100px; width: 106px; }
+}
+@media (max-width: 480px) {
+  .nav.nav { gap: 3px; padding-inline: 5px; }
+  .nav.nav .nav__logo { --logo-art-width: 76px; width: 80px; }
+  .nav__links { width: 100%; }
+  .nav__item { padding-inline: 4px; font-size: 12px; white-space: normal; text-align: center; line-height: 1.25; }
+  .nav__item:first-child { flex: 1; }
+  .nav__item:last-child { flex: 1.35; }
+}
+@media (max-width: 370px) {
+  .nav.nav .nav__logo { --logo-art-width: 60px; width: 64px; }
+  .nav__item { font-size: 11px; padding-inline: 3px; }
+}

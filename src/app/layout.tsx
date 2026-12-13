@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Figtree } from "next/font/google";
+import { Figtree, Inter } from "next/font/google";
 import "./globals.css";
 
 const figtree = Figtree({
@@ -7,6 +7,14 @@ const figtree = Figtree({
   display: "swap",
   variable: "--font-figtree",
   fallback: ["system-ui", "Arial"],
+});
+
+const inter = Inter({
+  subsets: ["latin"],
+  weight: "600",
+  display: "swap",
+  variable: "--font-inter",
+  fallback: ["Arial", "sans-serif"],
 });
 
 export const metadata: Metadata = {
@@ -20,7 +28,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={figtree.variable}>
+    <html lang="en" className={`${figtree.variable} ${inter.variable}`}>
       <body>{children}</body>
     </html>
   );

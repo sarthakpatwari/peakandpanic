@@ -1205,6 +1205,23 @@ body {
   width: 100%;
 }
 
+/* One restrained atmospheric background across the homepage, scoped away from trackers. */
+body:has(.home-page) {
+  --page-bg: #060911;
+  background: var(--page-bg);
+}
+.home-page {
+  --home-primary: #060911;
+  --home-secondary: #0B1120;
+  --home-atmosphere: #111B30;
+  --home-cobalt: #6080FF;
+  --home-ice: #BED6FF;
+  --white: #F4F6FC;
+  background:
+    linear-gradient(115deg, transparent 8%, rgba(17, 27, 48, 0.28) 48%, transparent 90%),
+    linear-gradient(180deg, var(--home-primary) 0%, var(--home-secondary) 32%, #090e1a 64%, var(--home-primary) 100%);
+}
+
 img {
   display: block;
   max-width: 100%;
@@ -1323,91 +1340,254 @@ h1, h2, h3 {
   pointer-events: none;
 }
 
-.nav__spotlight {
+/* ===== Sign In: Uiverse "liquid chrome" button (by dexter-st), faithful port ===== */
+.nav__sign-in-slot {
   position: relative;
-  z-index: 2;
+  justify-self: end;
+  width: 140px;
+  min-width: 140px;
+  height: 48px;
+  min-height: 48px;
   display: grid;
   place-items: center;
+  overflow: visible;
 }
 
-.nav__spotlight-canvas {
-  position: absolute;
-  z-index: 1;
-  inset: -24px 0 -30px;
-  width: 100%;
-  height: calc(100% + 54px);
-  pointer-events: none;
-  border-radius: 31px;
+.nav__sign-in-scale {
+  --sign-in-backdrop: #202020;
+  width: max-content;
+  border-radius: 32px;
+  background: var(--sign-in-backdrop);
+  isolation: isolate;
+  zoom: 0.78;
 }
 
-.nav__offerings {
+.nav__sign-in-interaction {
+  transform-origin: center;
+  transition: transform 300ms ease;
+}
+
+@media (hover: hover) {
+  .nav__sign-in-interaction:hover {
+    transform: scale(1.1);
+  }
+}
+
+.nav__sign-in-interaction:has(.gradient-btn:focus-visible) {
+  transform: scale(1.1);
+}
+
+.nav__sign-in-interaction:active {
+  transform: scale(0.95);
+}
+
+/* ---- Uiverse original: values unchanged ---- */
+.btn-wrapper {
+  --rad: 32px;
+  --color-wrapper-border: #fff;
+  --color-btn-bg: #f00;
+  --color-btn-text: #000;
+  --color-btn-text-shadow: #fff;
+  --color-btn-inset-shadow: #558;
+  --color-layer-a: #fff;
+  --color-layer-b: #00f;
+  --color-overlay-text: #000;
+  --color-overlay-glow: #fff;
+  --color-overlay-shadow: #0004;
+  --color-overlay-highlight: #fff5;
+
   position: relative;
-  z-index: 2;
-  min-width: 190px;
-  min-height: 48px;
-  padding: 0 24px;
-  display: inline-flex;
+  display: flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
-  border: 1px solid rgba(255, 255, 255, 0.92);
-  border-radius: 999px;
-  background: #ffffff;
-  color: #0a0a0a;
-  font-size: 15px;
-  font-weight: 500;
-  letter-spacing: -0.01em;
-  box-shadow:
-    0 0 0 1px rgba(190, 214, 255, 0.16),
-    0 0 22px rgba(96, 128, 255, 0.27),
-    inset 0 1px 0 rgba(255, 255, 255, 0.95);
-  transition: box-shadow 180ms ease, transform 180ms ease, background 180ms ease;
+
+  overflow: clip;
+  overflow-clip-margin: 4px;
+
+  border: 2px solid var(--color-wrapper-border);
+  border-radius: var(--rad);
+
+  font-family: var(--font-inter, Inter), Inter, sans-serif;
+  font-size: 1.5rem;
+  font-weight: 600;
+
+  filter: saturate(0.65) brightness(1.8);
 }
 
-.nav__offerings:hover {
-  color: #0a0a0a;
-  background: #f7f8ff;
-  box-shadow:
-    0 0 0 1px rgba(190, 214, 255, 0.38),
-    0 0 28px rgba(96, 128, 255, 0.42),
-    inset 0 1px 0 #ffffff;
-  transform: translateY(-1px);
-}
+.gradient-btn {
+  position: relative;
+  z-index: -1;
 
-.nav__grid-icon {
-  width: 18px;
-  height: 18px;
-  flex: 0 0 auto;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.5;
-}
+  padding: 12px 36px;
+  border: none;
+  border-radius: var(--rad);
 
-.nav__sign-in {
-  justify-self: end;
-  min-width: 88px;
-  min-height: 44px;
-  padding: 0 20px;
-  border: 1px solid rgba(255, 255, 255, 0.34);
-  border-radius: 999px;
-  background: #050505;
-  color: #ffffff;
-  font: inherit;
-  font-size: 14px;
-  font-weight: 500;
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+  letter-spacing: 0.15rem;
+
+  color: var(--color-btn-text);
+  background-color: var(--color-btn-bg);
+  background-size: 200% 200%;
+  box-shadow: inset 0 0 10px 9px var(--color-btn-inset-shadow);
+  text-shadow: 0 1px 3px var(--color-btn-text-shadow);
+
   cursor: pointer;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
-  transition: border-color 180ms ease, box-shadow 180ms ease, background 180ms ease;
+  mix-blend-mode: color-dodge;
+  transition:
+    color 0.3s ease,
+    text-shadow 0.3s ease;
 }
 
-.nav__sign-in:hover {
-  border-color: rgba(190, 214, 255, 0.72);
-  background: #090a10;
-  box-shadow: 0 0 18px rgba(96, 128, 255, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.09);
+.gradient-btn::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+
+  border-radius: var(--rad);
+  background-size: 200% 200%;
+  mix-blend-mode: difference;
+  z-index: 1;
 }
 
-.nav__offerings:focus-visible,
-.nav__sign-in:focus-visible,
+.gradient-layer {
+  position: absolute;
+  pointer-events: none;
+
+  left: -160px;
+  width: 500%;
+  aspect-ratio: 1;
+
+  background: radial-gradient(
+    ellipse at 65% 180%,
+    var(--color-layer-a),
+    var(--color-layer-b),
+    var(--color-layer-a),
+    var(--color-layer-b),
+    var(--color-layer-a),
+    var(--color-layer-b),
+    var(--color-layer-a),
+    var(--color-layer-b),
+    var(--color-layer-a),
+    var(--color-layer-b),
+    var(--color-layer-a)
+  );
+
+  mix-blend-mode: difference;
+  animation: rotate var(--layer-duration, 8s) linear var(--layer-delay, 0s) infinite;
+}
+
+/* The original's `.gradient-layer:last-child { mix-blend-mode: color-dodge }` never matches
+   (the last child is .text-overlay), so every layer blends with `difference`.
+   DO NOT add a :nth-of-type / :nth-child override: it changes the picture. */
+
+@keyframes rotate {
+  0% {
+    transform: rotate(0deg);
+  }
+
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.text-overlay {
+  position: absolute;
+  pointer-events: none;
+  z-index: 2;
+
+  padding: 12px 36px;
+  border-radius: var(--rad);
+
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+  letter-spacing: 0.15rem;
+
+  color: var(--color-overlay-text);
+  text-shadow: 0 0 4px var(--color-overlay-glow);
+  box-shadow:
+    inset 0 -4px 4px 0 var(--color-overlay-shadow),
+    inset 0 4px 4px 0 var(--color-overlay-highlight);
+  mix-blend-mode: multiply;
+  animation: opacityPulse 5s ease infinite;
+}
+
+.btn-wrapper:hover .gradient-btn,
+.btn-wrapper:active .gradient-btn {
+  color: #0000;
+  text-shadow: 0 0 0 #0000;
+}
+
+.light {
+  position: absolute;
+
+  pointer-events: none;
+  z-index: 1;
+  border-radius: 50px;
+  width: 80%;
+  height: 1.9rem;
+  aspect-ratio: 1;
+  background-color: #fff5;
+  filter: blur(5px);
+  animation: pulse 3s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.1;
+  }
+}
+
+@keyframes opacityPulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+/* Keyboard focus ring on the capsule (the inner button is clipped and blended). */
+.nav__sign-in-scale:has(.gradient-btn:focus-visible) {
+  outline: 2px solid rgb(190, 214, 255);
+  outline-offset: 3px;
+}
+
+/* Reduced motion: no continuous movement. The liquid is frozen on a chosen frame
+   (15s into the original timeline) instead of the blank 0s frame. */
+@media (prefers-reduced-motion: reduce) {
+  .btn-wrapper .gradient-layer {
+    animation-duration: var(--layer-duration, 8s) !important;
+    animation-delay: calc(var(--layer-delay, 0s) - 15s) !important;
+    animation-iteration-count: infinite !important;
+    animation-play-state: paused !important;
+  }
+
+  .btn-wrapper .light,
+  .btn-wrapper .text-overlay {
+    animation: none !important;
+  }
+
+  .nav__sign-in-interaction,
+  .btn-wrapper .gradient-btn {
+    transition: none !important;
+  }
+}
+
+.nav__item:focus-visible,
+.gradient-btn:focus-visible,
 .nav__logo:focus-visible {
   outline: 2px solid rgb(190, 214, 255);
   outline-offset: 3px;
@@ -1443,26 +1623,20 @@ h1, h2, h3 {
     grid-row: 1;
   }
 
-  .nav__sign-in {
-    min-width: 62px;
-    padding-inline: 10px;
+  .nav__sign-in-slot {
+    width: 60px;
+    min-width: 60px;
+    height: 46px;
+    min-height: 46px;
     grid-column: 3;
     grid-row: 1;
-    font-size: 13px;
   }
 
-  .nav__spotlight {
-    grid-column: 2;
-    grid-row: 1;
+  .nav__sign-in-scale {
+    zoom: 0.33;
   }
 
-  .nav__offerings {
-    min-width: 140px;
-    min-height: 46px;
-    padding-inline: 13px;
-    gap: 7px;
-    font-size: 13px;
-  }
+
 
   .home-page #offerings {
     scroll-margin-top: 82px;
@@ -1475,14 +1649,14 @@ h1, h2, h3 {
     width: 102px;
   }
 
-  .nav__offerings {
-    min-width: 132px;
-    padding-inline: 10px;
+
+  .nav__sign-in-slot {
+    width: 56px;
+    min-width: 56px;
   }
 
-  .nav__sign-in {
-    min-width: 58px;
-    padding-inline: 8px;
+  .nav__sign-in-scale {
+    zoom: 0.3;
   }
 }
 
