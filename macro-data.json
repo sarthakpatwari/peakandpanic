@@ -10,14 +10,14 @@
       "updatedAt": "2026-12-04"
     },
     "inflation": {
-      "value": "6.09%",
+      "value": "6.17%",
       "lines": [
         "CPI, YoY",
         "All India Combined",
-        "2026-10"
+        "2026-11"
       ],
       "source": "MoSPI CPI API",
-      "updatedAt": "2026-11-12"
+      "updatedAt": "2026-12-14"
     },
     "growth": {
       "value": "7.92%",
