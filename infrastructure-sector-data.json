@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "sectorId": "infrastructure-capex",
   "status": "partially-live",
-  "generatedAt": "2026-12-06T12:08:23.244Z",
+  "generatedAt": "2026-12-16T00:17:28.297Z",
   "indicators": {
     "eightCoreIndustries": {
       "id": "eightCoreIndustries",
@@ -117,8 +117,8 @@
       "observationStatus": "official",
       "revisionStatus": "current-api-vintage",
       "publicationDate": "2026-11-30",
-      "fetchedAt": "2026-12-06T12:08:23.244Z",
-      "verifiedAt": "2026-12-06T12:08:23.244Z",
+      "fetchedAt": "2026-12-16T00:17:28.297Z",
+      "verifiedAt": "2026-12-16T00:17:28.297Z",
       "dataStatus": "current",
       "statusDisclosure": null,
       "sourceName": "Ministry of Statistics and Programme Implementation — Index of Industrial Production",
@@ -248,7 +248,7 @@
       ],
       "lastKnownGood": {
         "reportingPeriod": "2026-10",
-        "verifiedAt": "2026-12-06T12:08:23.244Z",
+        "verifiedAt": "2026-12-16T00:17:28.297Z",
         "sourceUrl": "https://www.mospi.gov.in/uploads/latestReleases/latest_release_1796034034695_65895831-21ce-48a0-91b9-d870b045084a_IIP_Press_Release_October_2026.pdf"
       }
     },
@@ -273,8 +273,8 @@
       "observationStatus": "official",
       "revisionStatus": "current-api-vintage",
       "publicationDate": "2026-11-30",
-      "fetchedAt": "2026-12-06T12:08:23.244Z",
-      "verifiedAt": "2026-12-06T12:08:23.244Z",
+      "fetchedAt": "2026-12-16T00:17:28.297Z",
+      "verifiedAt": "2026-12-16T00:17:28.297Z",
       "dataStatus": "current",
       "statusDisclosure": null,
       "sourceName": "Ministry of Statistics and Programme Implementation — Index of Industrial Production",
@@ -404,7 +404,7 @@
       ],
       "lastKnownGood": {
         "reportingPeriod": "2026-10",
-        "verifiedAt": "2026-12-06T12:08:23.244Z",
+        "verifiedAt": "2026-12-16T00:17:28.297Z",
         "sourceUrl": "https://www.mospi.gov.in/uploads/latestReleases/latest_release_1796034034695_65895831-21ce-48a0-91b9-d870b045084a_IIP_Press_Release_October_2026.pdf"
       }
     },
@@ -430,10 +430,10 @@
       "observationStatus": "unaudited-provisional-actual",
       "revisionStatus": "unaudited-provisional-actual",
       "publicationDate": "2026-11-30",
-      "fetchedAt": "2026-11-30T12:45:06.895Z",
-      "verifiedAt": "2026-11-30T12:45:06.895Z",
-      "dataStatus": "last-known-good",
-      "statusDisclosure": "Official source refresh unavailable; retained the last validated observation.",
+      "fetchedAt": "2026-12-16T00:17:28.297Z",
+      "verifiedAt": "2026-12-16T00:17:28.297Z",
+      "dataStatus": "current",
+      "statusDisclosure": null,
       "sourceName": "Controller General of Accounts — Union Government Accounts at a Glance",
       "sourceUrl": "https://cga.nic.in/writereaddata/MonthAccount/102026/DATA2627.htm",
       "methodology": "Cumulative Union Government capital expenditure. No YoY is shown because a compatible previous-year cumulative observation is not present in the validated contract.",
@@ -449,7 +449,7 @@
       ],
       "lastKnownGood": {
         "reportingPeriod": "Apr–Oct FY2026-27",
-        "verifiedAt": "2026-11-30T12:45:06.895Z",
+        "verifiedAt": "2026-12-16T00:17:28.297Z",
         "sourceUrl": "https://cga.nic.in/writereaddata/MonthAccount/102026/DATA2627.htm"
       }
     }

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-11-28T12:26:10.683Z",
+  "updatedAt": "2026-12-16T00:16:51.965Z",
   "status": "partially-live",
   "sectors": [
     {
@@ -602,22 +602,16 @@
           "classification": "actual",
           "sourceName": "Reserve Bank of India — Weekly Statistical Supplement",
           "current": {
-            "value": 19.3,
+            "value": 20.3,
             "unit": "percent",
             "frequency": "Fortnightly",
             "classification": "actual",
-            "reportingPeriod": "2026-11-15",
-            "publicationDate": "2026-11-27",
-            "verifiedAt": "2026-11-28T12:26:10.683Z",
-            "sourceUrl": "https://www.rbi.org.in/Scripts/WSSView.aspx?Id=28866"
+            "reportingPeriod": "2026-11-30",
+            "publicationDate": "2026-12-11",
+            "verifiedAt": "2026-12-16T00:16:51.965Z",
+            "sourceUrl": "https://www.rbi.org.in/Scripts/WSSView.aspx?Id=28896"
           },
           "history": [
-            {
-              "value": 17.7,
-              "reportingPeriod": "2026-05-31",
-              "publicationDate": "2026-06-19",
-              "sourceUrl": "https://www.rbi.org.in/Scripts/WSSView.aspx?Id=28521"
-            },
             {
               "value": 17.7,
               "reportingPeriod": "2026-06-15",
@@ -681,8 +675,14 @@
             {
               "value": 19.3,
               "reportingPeriod": "2026-11-15",
-              "publicationDate": "2026-11-27",
-              "sourceUrl": "https://www.rbi.org.in/Scripts/WSSView.aspx?Id=28866"
+              "publicationDate": "2026-12-04",
+              "sourceUrl": "https://www.rbi.org.in/Scripts/WSSView.aspx?Id=28881"
+            },
+            {
+              "value": 20.3,
+              "reportingPeriod": "2026-11-30",
+              "publicationDate": "2026-12-11",
+              "sourceUrl": "https://www.rbi.org.in/Scripts/WSSView.aspx?Id=28896"
             }
           ]
         },
@@ -694,22 +694,16 @@
           "classification": "actual",
           "sourceName": "Reserve Bank of India — Weekly Statistical Supplement",
           "current": {
-            "value": 16.4,
+            "value": 16.8,
             "unit": "percent",
             "frequency": "Fortnightly",
             "classification": "actual",
-            "reportingPeriod": "2026-11-15",
-            "publicationDate": "2026-11-27",
-            "verifiedAt": "2026-11-28T12:26:10.683Z",
-            "sourceUrl": "https://www.rbi.org.in/Scripts/WSSView.aspx?Id=28866"
+            "reportingPeriod": "2026-11-30",
+            "publicationDate": "2026-12-11",
+            "verifiedAt": "2026-12-16T00:16:51.965Z",
+            "sourceUrl": "https://www.rbi.org.in/Scripts/WSSView.aspx?Id=28896"
           },
           "history": [
-            {
-              "value": 12.2,
-              "reportingPeriod": "2026-05-31",
-              "publicationDate": "2026-06-19",
-              "sourceUrl": "https://www.rbi.org.in/Scripts/WSSView.aspx?Id=28521"
-            },
             {
               "value": 12,
               "reportingPeriod": "2026-06-15",
@@ -773,8 +767,14 @@
             {
               "value": 16.4,
               "reportingPeriod": "2026-11-15",
-              "publicationDate": "2026-11-27",
-              "sourceUrl": "https://www.rbi.org.in/Scripts/WSSView.aspx?Id=28866"
+              "publicationDate": "2026-12-04",
+              "sourceUrl": "https://www.rbi.org.in/Scripts/WSSView.aspx?Id=28881"
+            },
+            {
+              "value": 16.8,
+              "reportingPeriod": "2026-11-30",
+              "publicationDate": "2026-12-11",
+              "sourceUrl": "https://www.rbi.org.in/Scripts/WSSView.aspx?Id=28896"
             }
           ]
         },
@@ -786,22 +786,16 @@
           "classification": "derived",
           "sourceName": "Reserve Bank of India — Weekly Statistical Supplement",
           "current": {
-            "value": 82.40311612046183,
+            "value": 82.8950959818465,
             "unit": "percent",
             "frequency": "Fortnightly",
             "classification": "derived",
-            "reportingPeriod": "2026-11-15",
-            "publicationDate": "2026-11-27",
-            "verifiedAt": "2026-11-28T12:26:10.683Z",
-            "sourceUrl": "https://www.rbi.org.in/Scripts/WSSView.aspx?Id=28866"
+            "reportingPeriod": "2026-11-30",
+            "publicationDate": "2026-12-11",
+            "verifiedAt": "2026-12-16T00:16:51.965Z",
+            "sourceUrl": "https://www.rbi.org.in/Scripts/WSSView.aspx?Id=28896"
           },
           "history": [
-            {
-              "value": 82.74700903073004,
-              "reportingPeriod": "2026-05-31",
-              "publicationDate": "2026-06-19",
-              "sourceUrl": "https://www.rbi.org.in/Scripts/WSSView.aspx?Id=28521"
-            },
             {
               "value": 83.38149275170795,
               "reportingPeriod": "2026-06-15",
@@ -865,8 +859,14 @@
             {
               "value": 82.40311612046183,
               "reportingPeriod": "2026-11-15",
-              "publicationDate": "2026-11-27",
-              "sourceUrl": "https://www.rbi.org.in/Scripts/WSSView.aspx?Id=28866"
+              "publicationDate": "2026-12-04",
+              "sourceUrl": "https://www.rbi.org.in/Scripts/WSSView.aspx?Id=28881"
+            },
+            {
+              "value": 82.8950959818465,
+              "reportingPeriod": "2026-11-30",
+              "publicationDate": "2026-12-11",
+              "sourceUrl": "https://www.rbi.org.in/Scripts/WSSView.aspx?Id=28896"
             }
           ]
         },
@@ -884,22 +884,10 @@
             "classification": "actual",
             "reportingPeriod": "2026-11-15",
             "publicationDate": "2026-11-27",
-            "verifiedAt": "2026-11-28T12:26:10.683Z",
+            "verifiedAt": "2026-12-16T00:16:51.965Z",
             "sourceUrl": "https://www.rbi.org.in/Scripts/WSSView.aspx?Id=28868"
           },
           "history": [
-            {
-              "value": 12,
-              "reportingPeriod": "2026-05-31",
-              "publicationDate": "2026-06-19",
-              "sourceUrl": "https://www.rbi.org.in/Scripts/WSSView.aspx?Id=28523"
-            },
-            {
-              "value": 11.9,
-              "reportingPeriod": "2026-06-15",
-              "publicationDate": "2026-07-03",
-              "sourceUrl": "https://www.rbi.org.in/Scripts/WSSView.aspx?Id=28553"
-            },
             {
               "value": 13,
               "reportingPeriod": "2026-06-30",
@@ -913,34 +901,10 @@
               "sourceUrl": "https://www.rbi.org.in/Scripts/WSSView.aspx?Id=28628"
             },
             {
-              "value": 14.7,
-              "reportingPeriod": "2026-07-31",
-              "publicationDate": "2026-08-21",
-              "sourceUrl": "https://www.rbi.org.in/Scripts/WSSView.aspx?Id=28658"
-            },
-            {
               "value": 14.2,
               "reportingPeriod": "2026-08-15",
               "publicationDate": "2026-09-04",
               "sourceUrl": "https://www.rbi.org.in/Scripts/WSSView.aspx?Id=28688"
-            },
-            {
-              "value": 16.7,
-              "reportingPeriod": "2026-08-31",
-              "publicationDate": "2026-09-18",
-              "sourceUrl": "https://www.rbi.org.in/Scripts/WSSView.aspx?Id=28718"
-            },
-            {
-              "value": 16.6,
-              "reportingPeriod": "2026-09-15",
-              "publicationDate": "2026-10-02",
-              "sourceUrl": "https://www.rbi.org.in/Scripts/WSSView.aspx?Id=28748"
-            },
-            {
-              "value": 16.9,
-              "reportingPeriod": "2026-09-30",
-              "publicationDate": "2026-10-16",
-              "sourceUrl": "https://www.rbi.org.in/Scripts/WSSView.aspx?Id=28778"
             },
             {
               "value": 16,
@@ -970,20 +934,20 @@
           "classification": "actual",
           "sourceName": "Reserve Bank of India — Money Market Operations",
           "current": {
-            "value": 47641.2,
+            "value": 790.71,
             "unit": "₹ crore",
             "frequency": "Daily",
             "classification": "actual",
-            "reportingPeriod": "2026-11-26",
-            "publicationDate": "2026-11-27",
-            "verifiedAt": "2026-11-28T12:21:20.050Z",
+            "reportingPeriod": "2026-12-14",
+            "publicationDate": "2026-12-15",
+            "verifiedAt": "2026-12-16T00:16:51.965Z",
             "sourceUrl": "https://www.rbi.org.in/scriptS/BS_ViewMMO.aspx"
           },
           "history": [
             {
-              "value": 47641.2,
-              "reportingPeriod": "2026-11-26",
-              "publicationDate": "2026-11-27",
+              "value": 790.71,
+              "reportingPeriod": "2026-12-14",
+              "publicationDate": "2026-12-15",
               "sourceUrl": "https://www.rbi.org.in/scriptS/BS_ViewMMO.aspx"
             }
           ]
