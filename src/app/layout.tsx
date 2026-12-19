@@ -1,21 +1,8 @@
 import type { Metadata } from "next";
-import { Figtree, Inter } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 
-const figtree = Figtree({
-  subsets: ["latin"],
-  display: "swap",
-  variable: "--font-figtree",
-  fallback: ["system-ui", "Arial"],
-});
-
-const inter = Inter({
-  subsets: ["latin"],
-  weight: "600",
-  display: "swap",
-  variable: "--font-inter",
-  fallback: ["Arial", "sans-serif"],
-});
+const urbanist = localFont({ src: "../../public/fonts/Urbanist-Variable.ttf", variable: "--font-urbanist", weight: "100 900", display: "swap", adjustFontFallback: false });
 
 export const metadata: Metadata = {
   title: "Peak and Panic",
@@ -28,7 +15,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${figtree.variable} ${inter.variable}`}>
+    <html lang="en" className={urbanist.variable}>
       <body>{children}</body>
     </html>
   );

@@ -1,5 +1,5 @@
 :root {
-  --font-site: var(--font-figtree), system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-site: var(--font-urbanist);
   --space-1: 4px;
   --space-2: 8px;
   --space-3: 12px;
@@ -33,13 +33,6 @@
   --row-space: clamp(var(--space-10), 6vw, var(--space-11));
 }
 
-@font-face {
-  font-family: "Spotlight Inter";
-  src: url("/fonts/InterVariable.woff2") format("woff2");
-  font-style: normal;
-  font-weight: 100 900;
-  font-display: swap;
-}
 
 /* React market grid: equal cards, no featured instrument. */
 .market-grid--balanced { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(16px, 2vw, 24px); align-items: start; }
@@ -1274,7 +1267,7 @@ h1, h2, h3 {
   gap: clamp(10px, 1.8vw, 30px);
   isolation: isolate;
   overflow: visible;
-  font-family: "Spotlight Inter", Inter, Arial, sans-serif;
+  font-family: var(--font-site);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.08),
     inset 0 -18px 34px rgba(60, 40, 210, 0.12),
@@ -1407,7 +1400,7 @@ h1, h2, h3 {
   border: 2px solid var(--color-wrapper-border);
   border-radius: var(--rad);
 
-  font-family: var(--font-inter, Inter), Inter, sans-serif;
+  font-family: var(--font-site);
   font-size: 1.5rem;
   font-weight: 600;
 
@@ -3836,3 +3829,29 @@ a.intel-card:focus-visible {
     min-height: 0;
   }
 }
+
+/* One locally hosted font across page text, controls and SVG labels. */
+html, body, button, input, select, textarea, code, pre, kbd, samp, svg text {
+  font-family: var(--font-site);
+}
+.nav .nav__item { font-family: var(--font-site); font-size: 15px; font-weight: 500; }
+.nav .gradient-btn, .nav .text-overlay {
+  font-family: var(--font-site);
+  font-weight: 700;
+  font-size: 17px;
+  letter-spacing: 0;
+}
+/* Retain the map and quote controls, remove its baked-in emerald wash,
+   and feather its edge into the continuous midnight page background. */
+.home-page .hero-map-stage {
+  mask-image: linear-gradient(to bottom, transparent, #000 24%, #000 78%, transparent);
+}
+.home-page .hero-base-bg { filter: grayscale(1) sepia(1) saturate(2) hue-rotate(175deg); mix-blend-mode: screen; opacity: .65; }
+.home-page .hero-image {
+  --glass-1: rgba(11, 17, 32, .78);
+  --glass-2: rgba(17, 27, 48, .62);
+  --glass-border: rgba(190, 214, 255, .22);
+  --glow: rgba(96, 128, 255, .16);
+  --border: #263858;
+}
+.home-page .m-node, .home-page .m-benchmarks { border-color: rgba(190, 214, 255, .22); }

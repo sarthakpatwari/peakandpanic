@@ -9,8 +9,8 @@
   /* where the light sits along the bar (design px), written every frame: under the beam */
   --px: 0;
 
-  /* Type: Inter only, 500 for labels, no tracking under 22 px, tabular numerals */
-  --font-sans: "Inter", system-ui, sans-serif;
+  /* Urbanist throughout, including the spotlight labels. */
+  --font-sans: var(--font-site);
   --tab-size: calc(15 * var(--u));
   --tab-weight: 500;
   --tab-tracking: 0;

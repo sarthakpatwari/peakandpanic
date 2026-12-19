@@ -28,7 +28,7 @@ import { barLeft, createSpotlight, layout, select, step } from "./spotlight";
 
 const REDUCED = "(prefers-reduced-motion: reduce)";
 /** The face the tabs are set in; the bar is measured once it has loaded (or after FONT_WAIT ms without it). */
-const FONT = '500 15px "Spotlight Inter"';
+const FONT = '500 15px "urbanist"';
 const FONT_WAIT = 3000;
 
 function part<T extends Element>(root: Element, name: string): T {

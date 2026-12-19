@@ -5,11 +5,11 @@ import ExternalLinkIcon from "@/components/common/ExternalLinkIcon";
 import { displayDate, displayTimestamp } from "@/lib/display-date";
 import fiscalJson from "../../../fiscal-data.json";
 function money(n: number) {
-  return Number.isFinite(n) ? "₹" + new Intl.NumberFormat("en-IN").format(n) + " crore" : "Unavailable";
+  return Number.isFinite(n) ? "INR " + new Intl.NumberFormat("en-IN").format(n) + " crore" : "Unavailable";
 }
 function FinancialMoney({ value, tone }: { value: number; tone?: "actual" | "estimate" }) {
   if (!Number.isFinite(value)) return <div className="financial-status">Unavailable</div>;
-  return <div className={`financial-value${tone ? ` ${tone}` : ""}`} aria-label={`${money(value)}`}><span className="financial-value__number" aria-hidden="true">₹{new Intl.NumberFormat("en-IN").format(value)}</span><span className="financial-value__unit" aria-hidden="true">crore</span></div>;
+  return <div className={`financial-value${tone ? ` ${tone}` : ""}`} aria-label={`${money(value)}`}><span className="financial-value__number" aria-hidden="true">INR {new Intl.NumberFormat("en-IN").format(value)}</span><span className="financial-value__unit" aria-hidden="true">crore</span></div>;
 }
 
 export default function FiscalTrackerPage() {
@@ -56,7 +56,7 @@ export default function FiscalTrackerPage() {
 <aside className="glass fiscal-hero-card">
   <h2>Receipts and expenditure</h2>
   <p className="note fiscal-hero-unit">
-    Cumulative year-to-date · ₹ crore
+    Cumulative year-to-date · INR  crore
   </p>
 
   {/* TOTAL EXPENDITURE */}
