@@ -17,7 +17,7 @@
   position: absolute;
   inset: 6%;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(92,86,200,.16) 0%, rgba(70,66,170,.08) 42%, transparent 68%);
+  background: radial-gradient(circle, rgba(0,135,189,.16) 0%, rgba(16,43,64,.08) 42%, transparent 68%);
   filter: blur(18px);
   pointer-events: none;
 }

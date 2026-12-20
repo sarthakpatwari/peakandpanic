@@ -124,5 +124,5 @@ export default function EnergySphere() {
       queueMicrotask(() => { if (!initialized.current) gl.getExtension("WEBGL_lose_context")?.loseContext(); });
     };
   }, []);
-  return <section className={styles.stage} aria-label="Energy sphere"><div className={styles.orb}><canvas ref={ref} role="img" aria-label="Lavender energy sphere" /></div></section>;
+  return <section className={styles.stage} aria-label="Energy sphere"><div className={styles.orb}><canvas ref={ref} role="img" aria-label="Metallic blue energy sphere" /></div></section>;
 }

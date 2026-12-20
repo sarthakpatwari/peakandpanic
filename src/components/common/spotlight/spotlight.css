@@ -2,9 +2,9 @@
   --u: 1px;
   /* The light: one triple per card, the source's "cobalt" (edge = main glow, hot = near-white core, deep = falloff).
      --lit is the light's strength: it rests at 0.76 and the controller raises it to 1 with the beam's arrival pulse. */
-  --edge: 96 128 255;
-  --hot: 190 214 255;
-  --deep: 60 40 210;
+  --edge: 55 207 240;
+  --hot: 163 233 253;
+  --deep: 0 135 189;
   --lit: 0.76;
   /* where the light sits along the bar (design px), written every frame: under the beam */
   --px: 0;
@@ -14,11 +14,11 @@
   --tab-size: calc(15 * var(--u));
   --tab-weight: 500;
   --tab-tracking: 0;
-  --tab-ink: rgba(251, 250, 248, 0.55);
+  --tab-ink: rgba(240, 250, 255, 0.55);
 
   /* Page: pure black, nothing on it but the beam and the blooms */
-  --page: #000;
-  --backdrop: #000;
+  --page: #080e18;
+  --backdrop: #080e18;
 
   /* Film grain: white fractal noise, a 200-px tile, overlay at 14% (it only shows where there is light) */
   --grain: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.95' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
@@ -31,7 +31,7 @@
   --bar-h: calc(62 * var(--u));
   --bar-radius: calc(31 * var(--u));
   --bar-glass:
-    radial-gradient(70% 40% at 50% 34%, rgba(5, 5, 5, 0.96) 0%, rgba(5, 5, 5, 0.6) 60%, transparent 100%),
+    radial-gradient(70% 40% at 50% 34%, rgba(8, 14, 24, 0.96) 0%, rgba(8, 14, 24, 0.6) 60%, transparent 100%),
     radial-gradient(
       calc(190 * var(--u)) 95% at calc(var(--px) * var(--u)) 122%,
       rgb(var(--hot) / calc(0.9 * var(--lit))) 0%,
@@ -48,7 +48,7 @@
       rgb(var(--deep) / calc(0.45 * var(--lit))) 55%,
       transparent 82%
     ),
-    #050505;
+    #080e18;
   --bar-shadow: none;
   --bar-rim: linear-gradient(
     180deg,
@@ -73,14 +73,14 @@
   --pill-y: calc(7 * var(--u));
   --pill-h: calc(48 * var(--u));
   --pill-radius: calc(24 * var(--u));
-  --active-glass: #fff;
-  --active-shadow: 0 0 calc(24 * var(--u)) rgba(255, 255, 255, 0.35);
+  --active-glass: linear-gradient(150deg, rgba(240,250,255,.94), rgba(163,233,253,.84) 52%, rgba(55,207,240,.72));
+  --active-shadow: 0 0 calc(24 * var(--u)) rgba(163, 233, 253, 0.35);
   --active-rim: none;
   --active-spark: none;
   --active-spark-inset: 18%;
   --active-spark-blur: calc(0.5 * var(--u));
-  --hover-glass: rgba(255, 255, 255, 0.08);
-  --hover-rim: linear-gradient(rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.12));
+  --hover-glass: rgba(163, 233, 253, 0.08);
+  --hover-rim: linear-gradient(rgba(163, 233, 253, 0.12), rgba(163, 233, 253, 0.12));
 
   /* Tabs */
   --tab-pad: calc(21 * var(--u));
@@ -194,7 +194,7 @@
   border-radius: 24px;
 }
 .nav__active { background: var(--active-glass); box-shadow: var(--active-shadow); }
-.nav__hover { background: var(--hover-glass); border: 1px solid rgba(255,255,255,.12); opacity: 0; }
+.nav__hover { background: var(--hover-glass); border: 1px solid rgba(163,233,253,.12); opacity: 0; }
 .nav__caustic { position: absolute; inset: 0; border-radius: inherit; }
 .nav__sign-in-slot { z-index: 2; }
 

@@ -9,14 +9,14 @@
 .home-page .m-node[data-session="open"] {
   --quote-flow: conic-gradient(
     from var(--quote-flow-angle),
-    rgb(96 128 255 / .18) 0deg,
-    rgb(96 128 255 / .25) 190deg,
-    #397dff 245deg,
-    #6080ff 275deg,
-    #bed6ff 300deg,
-    #f4f8ff 312deg,
-    #75e5ff 325deg,
-    rgb(96 128 255 / .18) 360deg
+    rgb(0 135 189 / .18) 0deg,
+    rgb(0 135 189 / .25) 190deg,
+    #0087bd 245deg,
+    #37cff0 275deg,
+    #a3e9fd 300deg,
+    #f0faff 312deg,
+    #37cff0 325deg,
+    rgb(0 135 189 / .18) 360deg
   );
   isolation: isolate;
   animation: quote-border-flow 10s linear infinite;
