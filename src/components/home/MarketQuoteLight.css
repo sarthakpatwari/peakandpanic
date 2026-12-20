@@ -1,0 +1,67 @@
+@property --quote-flow-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: true;
+}
+
+/* The session attribute comes from the existing exchange calendar. Only an
+   open session creates these decorative layers; no hover or price trigger. */
+.home-page .m-node[data-session="open"] {
+  --quote-flow: conic-gradient(
+    from var(--quote-flow-angle),
+    rgb(96 128 255 / .18) 0deg,
+    rgb(96 128 255 / .25) 190deg,
+    #397dff 245deg,
+    #6080ff 275deg,
+    #bed6ff 300deg,
+    #f4f8ff 312deg,
+    #75e5ff 325deg,
+    rgb(96 128 255 / .18) 360deg
+  );
+  isolation: isolate;
+  animation: quote-border-flow 10s linear infinite;
+}
+
+.home-page .m-node[data-session="open"]::before,
+.home-page .m-node[data-session="open"]::after {
+  content: "";
+  position: absolute;
+  border-radius: inherit;
+  background: var(--quote-flow);
+  pointer-events: none;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+}
+
+.home-page .m-node[data-session="open"]::before {
+  inset: -1px;
+  padding: 1px;
+}
+
+.home-page .m-node[data-session="open"]::after {
+  inset: 0;
+  padding: 10px;
+  opacity: .14;
+  filter: blur(7px);
+  clip-path: inset(0 round 12px);
+}
+
+.home-page .m-node[data-session="open"] > * {
+  position: relative;
+  z-index: 1;
+}
+
+.home-page .m-node[data-session="unknown"] {
+  border-color: rgb(170 185 205 / .22);
+}
+
+@keyframes quote-border-flow {
+  to { --quote-flow-angle: 360deg; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-page .m-node[data-session="open"] {
+    --quote-flow-angle: 45deg;
+    animation: none;
+  }
+}

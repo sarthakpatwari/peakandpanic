@@ -1716,7 +1716,7 @@ canvas#particles {
 .hero-map-stage {
   position: relative;
   width: 100%;
-  aspect-ratio: 1672 / 941;
+  aspect-ratio: 1774 / 887;
 }
 
 .hero-base-bg {
@@ -1767,6 +1767,11 @@ canvas#particles {
   position: relative;
   width: 100%;
 }
+
+/* Geographic anchors within the approved 2:1 world-map artwork. */
+.m-location--us { top: 40%; left: 30%; transform: translate(-50%, -50%); }
+.m-location--india { position: absolute; top: 52%; left: 68.5%; width: 220px; transform: translate(-50%, -50%); }
+.m-location--india > .m-node { position: relative; width: 100%; }
 
 .m-header {
   display: flex;
@@ -3494,6 +3499,7 @@ a.intel-card:focus-visible {
   }
   .m-group { display: contents; }
   .m-group .m-node { flex: 0 0 208px; }
+  .m-location--us, .m-location--india { transform: none; }
   .m-node--primary { width: 220px; }
   .m-benchmarks { flex-basis: 244px; }
 }
@@ -3841,13 +3847,16 @@ html, body, button, input, select, textarea, code, pre, kbd, samp, svg text {
   font-size: 17px;
   letter-spacing: 0;
 }
-/* Retain the map and quote controls, remove its baked-in emerald wash,
-   and feather its edge into the continuous midnight page background. */
+/* Feather only the outer margins of the approved artwork. Keep its colours,
+   dotted texture and built-in bottom reflections at full strength. */
+.home-page .map-scroll { mix-blend-mode: lighten; }
 .home-page .hero-map-stage {
-  mask-image: linear-gradient(to bottom, transparent, #000 24%, #000 78%, transparent);
+  mask-image: linear-gradient(to bottom, transparent, #000 8%, #000 98%, transparent),
+    linear-gradient(to right, transparent, #000 2%, #000 98%, transparent);
+  mask-composite: intersect;
 }
-.home-page .hero-base-bg { filter: grayscale(1) sepia(1) saturate(2) hue-rotate(175deg); mix-blend-mode: screen; opacity: .65; }
 .home-page .hero-image {
+  z-index: auto;
   --glass-1: rgba(11, 17, 32, .78);
   --glass-2: rgba(17, 27, 48, .62);
   --glass-border: rgba(190, 214, 255, .22);
