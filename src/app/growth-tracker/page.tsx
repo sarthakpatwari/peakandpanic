@@ -66,11 +66,11 @@ export default function GrowthTrackerPage() {
                 <aside className="glass snapshot-details" aria-label="Growth snapshot details">
                   <div className="detail">
                     <p className="label">Real GDP level</p>
-                    <span className="figure">₹{latestQuarter.realLevel.toFixed(2)} tn</span>
+                    <span className="figure">INR {latestQuarter.realLevel.toFixed(2)} tn</span>
                   </div>
                   <div className="detail">
                     <p className="label">Prior-year quarter</p>
-                    <span className="figure">₹{latestQuarter.previousYearRealLevel.toFixed(2)} tn</span>
+                    <span className="figure">INR {latestQuarter.previousYearRealLevel.toFixed(2)} tn</span>
                   </div>
                   <div className="detail">
                     <p className="label">Annual real growth</p>
@@ -139,8 +139,8 @@ export default function GrowthTrackerPage() {
                         <tr key={idx}>
                           <td>{q.referencePeriod}</td>
                           <td className="number" style={{ color: "var(--highlight)" }}>{q.realGrowth?.value?.toFixed(2)}%</td>
-                          <td className="number">₹{q.realLevel?.toFixed(2)} tn</td>
-                          <td className="number">₹{q.previousYearRealLevel?.toFixed(2)} tn</td>
+                          <td className="number">INR {q.realLevel?.toFixed(2)} tn</td>
+                          <td className="number">INR {q.previousYearRealLevel?.toFixed(2)} tn</td>
                           <td>{q.revisionStatus}</td>
                           <td>{displayDate(q.provenance?.publishedAt, "Publication date unavailable")}</td>
                           <td>{displayTimestamp(q.provenance?.verifiedAt, "Verification time unavailable")}</td>
@@ -168,13 +168,13 @@ export default function GrowthTrackerPage() {
                   <span className="chip">{item.revisionStatus || "Revision not stated"}</span>
                   <h3>{item.referencePeriod}</h3>
                   <p className="figure">{Number.isFinite(item.realGrowth?.value) ? `${item.realGrowth.value.toFixed(2)}%` : "Unavailable"}</p>
-                  <p className="card-copy">Real GDP · {Number.isFinite(item.realLevel) ? `₹${item.realLevel.toFixed(2)} lakh crore` : "level unavailable"}</p>
+                  <p className="card-copy">Real GDP · {Number.isFinite(item.realLevel) ? `INR ${item.realLevel.toFixed(2)} lakh crore` : "level unavailable"}</p>
                   <div className="provenance"><span>Published {displayDate(item.provenance?.publishedAt, "date unavailable")}</span><span>Verified {displayTimestamp(item.provenance?.verifiedAt, "time unavailable")}</span><a className="source-link" href={item.provenance?.sourceUrl || "https://mospi.gov.in"} target="_blank" rel="noopener noreferrer">MoSPI source <ExternalLinkIcon /></a></div>
                 </article>)}
               </div>
               <div className="table-wrap annual-table-wrap">
                 <table><caption className="table-caption">Supplementary annual data table</caption><thead><tr><th>Fiscal year</th><th>Real growth</th><th>Real GDP</th><th>Revision</th><th>Published</th><th>Verified</th><th>Source</th></tr></thead>
-                  <tbody>{annual.map((item, idx) => <tr key={idx}><td>{item.referencePeriod}</td><td className="number">{Number.isFinite(item.realGrowth?.value) ? `${item.realGrowth.value.toFixed(2)}%` : "Unavailable"}</td><td className="number">{Number.isFinite(item.realLevel) ? `₹${item.realLevel.toFixed(2)} lakh crore` : "Unavailable"}</td><td>{item.revisionStatus || "Not stated by API"}</td><td>{displayDate(item.provenance?.publishedAt, "Unavailable")}</td><td>{displayTimestamp(item.provenance?.verifiedAt, "Unavailable")}</td><td><a className="source-link" href={item.provenance?.sourceUrl || "https://mospi.gov.in"} target="_blank" rel="noopener noreferrer">MoSPI <ExternalLinkIcon /></a></td></tr>)}</tbody>
+                  <tbody>{annual.map((item, idx) => <tr key={idx}><td>{item.referencePeriod}</td><td className="number">{Number.isFinite(item.realGrowth?.value) ? `${item.realGrowth.value.toFixed(2)}%` : "Unavailable"}</td><td className="number">{Number.isFinite(item.realLevel) ? `INR ${item.realLevel.toFixed(2)} lakh crore` : "Unavailable"}</td><td>{item.revisionStatus || "Not stated by API"}</td><td>{displayDate(item.provenance?.publishedAt, "Unavailable")}</td><td>{displayTimestamp(item.provenance?.verifiedAt, "Unavailable")}</td><td><a className="source-link" href={item.provenance?.sourceUrl || "https://mospi.gov.in"} target="_blank" rel="noopener noreferrer">MoSPI <ExternalLinkIcon /></a></td></tr>)}</tbody>
                 </table>
               </div>
             </section>
@@ -188,12 +188,12 @@ export default function GrowthTrackerPage() {
               <div className="comparison-grid">
                 <article className="glass comparison-card">
                   <p className="label">Constant prices · {latestQuarter.referencePeriod}</p>
-                  <p className="figure">₹{latestQuarter.realLevel.toFixed(2)} tn</p>
+                  <p className="figure">INR {latestQuarter.realLevel.toFixed(2)} tn</p>
                   <p className="card-copy">Removes price effects to show changes in output volume.</p>
                 </article>
                 <article className="glass comparison-card">
                   <p className="label">Current prices · {latestQuarter.referencePeriod}</p>
-                  <p className="figure">{Number.isFinite(latestQuarter.nominalLevel) ? `₹${latestQuarter.nominalLevel.toFixed(2)} lakh crore` : "Unavailable"}</p>
+                  <p className="figure">{Number.isFinite(latestQuarter.nominalLevel) ? `INR ${latestQuarter.nominalLevel.toFixed(2)} lakh crore` : "Unavailable"}</p>
                   <p className="card-copy">Measures the economy at prevailing prices.</p>
                 </article>
                 <article className="glass comparison-card">
