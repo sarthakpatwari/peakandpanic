@@ -58,10 +58,10 @@ export function drawBeam(g: CanvasRenderingContext2D, T: number, w: number, focu
   // a trapezoid from the top edge (half-width half0) to the bottom edge (half1), brightest at the foot
   const body = (half0: number, half1: number, alpha: number) => {
     const gr = g.createLinearGradient(0, 0, 0, H);
-    gr.addColorStop(0, "rgba(96,128,255,0)");
-    gr.addColorStop(0.45, `rgba(120,150,255,${alpha * 0.25})`);
-    gr.addColorStop(0.92, `rgba(190,214,255,${alpha})`);
-    gr.addColorStop(1, `rgba(226,236,255,${alpha * 1.2})`);
+    gr.addColorStop(0, "rgba(0,135,189,0)");
+    gr.addColorStop(0.45, `rgba(55,207,240,${alpha * 0.25})`);
+    gr.addColorStop(0.92, `rgba(163,233,253,${alpha})`);
+    gr.addColorStop(1, `rgba(240,250,255,${alpha * 1.2})`);
     g.fillStyle = gr;
     g.beginPath();
     g.moveTo(W / 2 - half0, 0);
@@ -78,9 +78,9 @@ export function drawBeam(g: CanvasRenderingContext2D, T: number, w: number, focu
     const cx = r.o * bot * 0.36;
     const hw = bot * r.w * 0.5;
     const gr = g.createLinearGradient(0, 0, 0, H);
-    gr.addColorStop(0, "rgba(120,150,255,0)");
-    gr.addColorStop(0.6, `rgba(150,178,255,${0.04 * r.a * br * f})`);
-    gr.addColorStop(1, `rgba(190,214,255,${(0.14 * r.a * br * f + 0.1 * pulse).toFixed(3)})`);
+    gr.addColorStop(0, "rgba(55,207,240,0)");
+    gr.addColorStop(0.6, `rgba(105,220,246,${0.04 * r.a * br * f})`);
+    gr.addColorStop(1, `rgba(163,233,253,${(0.14 * r.a * br * f + 0.1 * pulse).toFixed(3)})`);
     g.fillStyle = gr;
     g.beginPath();
     g.moveTo(W / 2 + cx * 0.05 - 1, 0);
@@ -97,7 +97,7 @@ export function drawBeam(g: CanvasRenderingContext2D, T: number, w: number, focu
     const yy = (((d.y - T * d.v) % 1) + 1) % 1,
       half = lerp(top, bot, yy) / 2,
       xx = W / 2 + (d.x - 0.5) * 2 * half * 0.9 + Math.sin(T + d.p) * 3;
-    g.fillStyle = `rgba(210,226,255,${((0.12 + 0.45 * yy) * (0.5 + 0.5 * Math.sin(T * 2 + d.p)) * f).toFixed(3)})`;
+    g.fillStyle = `rgba(201,242,255,${((0.12 + 0.45 * yy) * (0.5 + 0.5 * Math.sin(T * 2 + d.p)) * f).toFixed(3)})`;
     g.beginPath();
     g.arc(xx, yy * H, d.s, 0, Math.PI * 2);
     g.fill();

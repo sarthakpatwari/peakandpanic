@@ -12,12 +12,12 @@
   padding: clamp(24px, 4svh, 48px) 16px clamp(48px, 8svh, 96px);
   overflow-x: clip;
   font-family: var(--font-site);
-  color: #f4f8ff;
+  color: #f0faff;
 }
 .eyebrow {
   order: 0;
   margin: 0 0 16px;
-  color: #bed6ff;
+  color: #a3e9fd;
   font-size: 12px;
   font-weight: 600;
   line-height: 1.2;
@@ -50,7 +50,7 @@
   order: 4;
   margin: 16px auto 0;
   max-width: 62ch;
-  color: #b6c3d9;
+  color: #b6ccd9;
   font-family: var(--font-site);
   font-size: 17px;
   font-weight: 500;
