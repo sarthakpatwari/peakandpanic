@@ -79,7 +79,7 @@ export default function Header() {
         </Link>
       </nav>
       <Link href="/" className="nav__logo" aria-label="Peak and Panic home">
-        <img src="/images/04-horizontal-blue.png" width="2105" height="631" alt="Peak and Panic" />
+        <img src="/images/04-horizontal-glacier.png" width="2172" height="724" alt="Peak and Panic" />
       </Link>
       <SignInButton />
     </header>

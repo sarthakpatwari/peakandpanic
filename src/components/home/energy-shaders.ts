@@ -1,4 +1,4 @@
-// Approved motion and structure; logo-blue RGB values preserve source luminance.
+// Approved flow and particle structure with Glacier Glass optical shading.
 export const VS = `
 attribute vec4 aSeed;            // xyz = point on unit sphere, w = random
 uniform float uT, uScale, uSize, uPass;
@@ -37,13 +37,14 @@ void main(){
   gl_Position=vec4(q.xy*.76,-q.z*.1,1.);
   gl_PointSize=uSize*uScale*(uPass>.5?(.8+.6*fract(r*3.7)):(.9+.8*fract(r*5.3)));
 }`;
+// Premultiplied glacier pigments remain visible on pearl-white without colour inversion.
 export const FS = `
 precision mediump float;
 varying float vA; varying float vR; varying float vP;
 void main(){
   float d=length(gl_PointCoord-.5); if(d>.5) discard;
-  vec3 c; float a;
-  if(vP>.5){ a=exp(-d*d*9.)*.03*vA; c=vec3(.05,.364315,.52)*a; }
-  else{ a=(1.-smoothstep(.2,.5,d))*.4*vA; c=mix(vec3(.34,.755123,.95),vec3(.98),fract(vR*9.1)*fract(vR*9.1))*a; }
-  gl_FragColor=vec4(c,max(c.r,max(c.g,c.b)));
+  vec3 colour; float a;
+  if(vP>.5){ a=exp(-d*d*9.)*.006*vA; colour=vec3(.20,.57,.72); }
+  else{ a=(1.-smoothstep(.2,.5,d))*.44*vA; colour=mix(vec3(.025,.32,.49),vec3(.17,.68,.82),fract(vR*9.1)*fract(vR*9.1)); }
+  gl_FragColor=vec4(colour*a,a);
 }`;

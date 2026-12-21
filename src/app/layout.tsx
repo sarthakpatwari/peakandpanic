@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
+import "./glacier.css";
 
 const urbanist = localFont({ src: "../../public/fonts/Urbanist-Variable.ttf", variable: "--font-urbanist", weight: "100 900", display: "swap", adjustFontFallback: false });
 
