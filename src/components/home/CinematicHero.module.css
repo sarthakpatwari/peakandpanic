@@ -1,27 +1,18 @@
 .hero {
   --sphere-frac: .76;
-  --sphere-d: clamp(248px, min(48svh, 76vw), 520px);
+  --sphere-d: clamp(248px, min(50svh, 76vw), 500px);
   --box: calc(var(--sphere-d) / var(--sphere-frac));
   --clear: clamp(16px, 2.2vw, 28px);
   --pull: calc((var(--box) - var(--sphere-d)) / 2 - var(--clear));
-  --headline-size: clamp(28px, min(5.555556vw, 4.8svh), 80px);
+  --headline-size: clamp(32px, 6.05vw, 88px);
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
-  padding: clamp(24px, 4svh, 48px) 16px clamp(48px, 8svh, 96px);
+  padding: clamp(35px, 4vw, 52px) 16px clamp(48px, 8svh, 96px);
   overflow-x: clip;
   font-family: var(--font-site);
   color: #102b40;
-}
-.eyebrow {
-  order: 0;
-  margin: 0 0 16px;
-  color: #176f94;
-  font-size: 12px;
-  font-weight: 600;
-  line-height: 1.2;
-  letter-spacing: 2px;
 }
 .headline { display: contents; }
 .opening, .answer {
@@ -30,11 +21,17 @@
   z-index: 1;
   font-family: var(--font-site);
   font-size: var(--headline-size);
-  font-weight: 600;
-  line-height: 1.25;
+  font-weight: 800;
+  line-height: 1.12;
   letter-spacing: -.035em;
 }
 .opening { order: 1; }
+.opening {
+  color: #112d4a;
+  background: linear-gradient(100deg, #0b1a3d 18%, #12336f 52%, #4e4bd0 100%);
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
 .visual {
   order: 2;
   width: var(--box);
@@ -46,13 +43,24 @@
   pointer-events: none;
 }
 .answer { order: 3; }
+.answer {
+  color: #244878;
+  background: linear-gradient(100deg, #5051d3, #087fa7 88%);
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
 .supporting {
   order: 4;
-  margin: 16px auto 0;
-  max-width: 62ch;
-  color: #49677d;
+  margin: 12px auto 0;
+  max-width: 770px;
+  color: #425978;
   font-family: var(--font-site);
-  font-size: 17px;
+  font-size: 19px;
   font-weight: 500;
   line-height: 1.6;
+}
+.supporting strong { color: #111c43; font-weight: 700; }
+@media (max-width: 700px) {
+  .hero { --headline-size: clamp(29px, 7.8vw, 44px); }
+  .supporting { font-size: 16px; max-width: 36ch; }
 }

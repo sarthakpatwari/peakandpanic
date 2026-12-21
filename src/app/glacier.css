@@ -23,8 +23,21 @@ body:has(.home-page) { --page-bg: #eff7fc; background: #eff7fc; }
   --home-atmosphere: #dceffb;
   --home-cobalt: #007fab;
   --home-ice: #14749a;
-  background: linear-gradient(135deg, #f8fcff, #e8f5fd 48%, #f3faff);
+  background:
+    radial-gradient(ellipse 42% 40% at 0% 9%, rgba(74,217,247,.20), transparent 78%),
+    radial-gradient(ellipse 38% 52% at 100% 20%, rgba(121,130,211,.13), transparent 82%),
+    linear-gradient(135deg, #fff, #f3faff 56%, #f8f9ff);
 }
+.home-page .nav.nav {
+  --tab-ink: rgba(240,250,255,.8);
+  --bar-glass: linear-gradient(180deg, rgba(17,43,65,.94), rgba(8,23,42,.96));
+  --bar-shadow: 0 12px 36px rgba(18,69,103,.19), inset 0 1px 0 rgba(198,239,252,.38);
+}
+.home-page .nav__links .nav__item { color: #e7f6ff !important; }
+.home-page .nav__links .nav__item[data-spotlight-active="true"] { color: #102b40 !important; }
+.home-page .nav__sign-in-slot { --sign-in-backdrop: #effcff; }
+.home-page .nav .btn-wrapper { filter: none; }
+.home-page .nav__logo img { content: url('/images/04-horizontal-blue.png'); }
 ::selection { background: #b4e9f6; color: #102b40; }
 a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid #087cac; outline-offset: 4px; }
 .nav.nav { backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); }

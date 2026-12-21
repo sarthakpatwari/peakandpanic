@@ -15,14 +15,13 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
       <Header />
       <main>
         <section className={styles.hero} id="live-intelligence" aria-labelledby="hero-title">
-          <p className={styles.eyebrow} data-hero="eyebrow">FINANCIAL INTELLIGENCE</p>
           <h1 className={styles.headline} id="hero-title">
             <span className={styles.opening} data-hero="line1">The world moves markets.</span>{" "}
             <span className={styles.answer} data-hero="line2">We explain why.</span>
           </h1>
           <div className={styles.visual} data-hero="sphere"><EnergySphere /></div>
           <p className={styles.supporting} data-hero="copy">
-            Global economics, Indian markets and fundamental research, built for investors who want to understand what’s happening beneath the headlines.
+            Rate decisions, oil shocks, earnings and elections. We follow each one from the global cause to <strong>what it means for Indian investors.</strong>
           </p>
         </section>
         <div className="hero-wrap">
