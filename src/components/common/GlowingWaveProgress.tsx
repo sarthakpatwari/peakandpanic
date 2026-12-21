@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, type CSSProperties } from "react";
 
 interface GlowingWaveProgressProps {
     leftPercent: number;  // Dynamic receipts % (e.g., 72)
@@ -161,9 +161,9 @@ export default function GlowingWaveProgress({
         const a = layer.alphaFactor * r.intensity;
 
         // Smooth transition from Emerald to Amber across splitX
-        strokeGrad.addColorStop(0, `rgba(16, 185, 129, ${a * 0.4})`);
-        strokeGrad.addColorStop(Math.max(0, splitRatio * 0.5), `rgba(52, 211, 153, ${a * 0.95})`);
-        strokeGrad.addColorStop(Math.max(0, splitRatio - 0.02), `rgba(110, 231, 183, ${a})`);
+        strokeGrad.addColorStop(0, `rgba(0, 125, 174, ${a * 0.4})`);
+        strokeGrad.addColorStop(Math.max(0, splitRatio * 0.5), `rgba(32, 143, 184, ${a * 0.95})`);
+        strokeGrad.addColorStop(Math.max(0, splitRatio - 0.02), `rgba(56, 178, 212, ${a})`);
         strokeGrad.addColorStop(Math.min(1, splitRatio + 0.02), `rgba(253, 230, 138, ${a})`);
         strokeGrad.addColorStop(Math.min(1, splitRatio + (1 - splitRatio) * 0.5), `rgba(251, 191, 36, ${a * 0.95})`);
         strokeGrad.addColorStop(1, `rgba(245, 158, 11, ${a * 0.4})`);
@@ -173,7 +173,7 @@ export default function GlowingWaveProgress({
         ctx.strokeStyle = strokeGrad;
         ctx.lineWidth = layer.width;
         ctx.shadowBlur = layer.blur;
-        ctx.shadowColor = splitRatio > 0.5 ? "rgba(16, 185, 129, 0.4)" : "rgba(245, 158, 11, 0.4)";
+        ctx.shadowColor = splitRatio > 0.5 ? "rgba(0, 125, 174, 0.4)" : "rgba(245, 158, 11, 0.4)";
         ctx.lineCap = "round";
         ctx.lineJoin = "round";
         ctx.stroke();
@@ -198,20 +198,20 @@ export default function GlowingWaveProgress({
             ctx.clip();
 
       // --- Deep Dark Obsidian Base ---
-      ctx.fillStyle = "#020504";
+      ctx.fillStyle = "#e5f1f8";
       ctx.fillRect(0, 0, width, height);
 
       // --- Additive Luminous Lighting (Only the spreading light illuminates the bar) ---
-      ctx.globalCompositeOperation = "lighter";
+      ctx.globalCompositeOperation = "source-over";
 
       // 1. Natural Ambient Light Dispersion (Bathes the green and gold chambers softly in light)
       const greenChamber = ctx.createRadialGradient(
         splitX * 0.5, height * 0.5, 2,
         splitX * 0.5, height * 0.5, splitX * 0.65
       );
-      greenChamber.addColorStop(0, "rgba(16, 185, 129, 0.18)");
-      greenChamber.addColorStop(0.6, "rgba(16, 185, 129, 0.07)");
-      greenChamber.addColorStop(1, "rgba(16, 185, 129, 0)");
+      greenChamber.addColorStop(0, "rgba(0, 125, 174, 0.18)");
+      greenChamber.addColorStop(0.6, "rgba(0, 125, 174, 0.07)");
+      greenChamber.addColorStop(1, "rgba(0, 125, 174, 0)");
       ctx.fillStyle = greenChamber;
       ctx.fillRect(0, 0, splitX, height);
 
@@ -249,9 +249,9 @@ export default function GlowingWaveProgress({
 
                 ctx.save();
                 ctx.globalAlpha = s.alpha;
-                ctx.fillStyle = isLeft ? "#a7f3d0" : "#fef08a";
+                ctx.fillStyle = isLeft ? "#127ca5" : "#ad7825";
                 ctx.shadowBlur = 8;
-                ctx.shadowColor = isLeft ? "#10b981" : "#f59e0b";
+                ctx.shadowColor = isLeft ? "#0087bd" : "#b48230";
 
                 ctx.beginPath();
                 ctx.arc(px, py, s.size, 0, Math.PI * 2);
@@ -266,10 +266,10 @@ export default function GlowingWaveProgress({
             ctx.save();
             ctx.beginPath();
             ctx.roundRect(0.5, 0.5, splitX, height - 1, [16, 0, 0, 16]);
-            ctx.strokeStyle = "rgba(52, 211, 153, 0.40)";
+            ctx.strokeStyle = "rgba(32, 143, 184, 0.40)";
             ctx.lineWidth = 1;
             ctx.shadowBlur = 8;
-            ctx.shadowColor = "rgba(16, 185, 129, 0.35)";
+            ctx.shadowColor = "rgba(0, 125, 174, 0.35)";
             ctx.stroke();
             ctx.restore();
 
@@ -299,6 +299,7 @@ export default function GlowingWaveProgress({
         <div
             ref={containerRef}
             className={`fiscal-progress ${className}`}
+            style={{ "--receipt-share": `${normalizedLeft}%` } as CSSProperties}
         >
             <canvas ref={canvasRef} className="fiscal-progress__canvas" />
 

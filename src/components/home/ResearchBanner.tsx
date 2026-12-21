@@ -1,7 +1,7 @@
 export default function ResearchBanner() {
   return (
     <section className="research">
-      <img className="research__bg" src="/images/pp-research-banner-emerald.webp" alt="" />
+      <img className="research__bg" src="/images/pp-research-banner-glacier.webp" alt="" />
       <div className="research__copy">
         <h2>Numbers into<br />Conviction</h2>
         <p>

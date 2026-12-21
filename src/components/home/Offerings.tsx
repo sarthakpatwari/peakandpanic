@@ -1,9 +1,9 @@
 import Link from "next/link";
 
 const offerings = [
-  { title: "The world doesn’t trade in isolation", description: "Understand the global forces shaping investment markets, from interest rates and inflation to currencies, commodities, geopolitics and global capital flows.", image: "/images/pp-global-markets-emerald.webp", alt: "Global markets artwork", available: false },
-  { title: "India Beyond the Index", description: "Track the trends shaping Indian equities, from earnings and valuations to sectors, liquidity, FII flows and the economic forces driving the market.", href: "/india-markets", image: "/images/pp-indian-markets-emerald.webp", alt: "Indian markets artwork", available: true },
-  { title: "Spot the move before it becomes the story.", description: "A systematic watchlist tracking stocks showing unusual price, volume and relative-strength signals, helping you identify emerging momentum across Indian markets.", image: "/images/pp-momentum-emerald.webp", alt: "Momentum dashboard", available: false },
+  { title: "The world doesn’t trade in isolation", description: "Understand the global forces shaping investment markets, from interest rates and inflation to currencies, commodities, geopolitics and global capital flows.", image: "/images/pp-global-markets-glacier.webp", alt: "Global markets artwork", available: false },
+  { title: "India Beyond the Index", description: "Track the trends shaping Indian equities, from earnings and valuations to sectors, liquidity, FII flows and the economic forces driving the market.", href: "/india-markets", image: "/images/pp-indian-markets-glacier.webp", alt: "Indian markets artwork", available: true },
+  { title: "Spot the move before it becomes the story.", description: "A systematic watchlist tracking stocks showing unusual price, volume and relative-strength signals, helping you identify emerging momentum across Indian markets.", image: "/images/pp-momentum-glacier.webp", alt: "Momentum dashboard", available: false },
 ];
 
 export default function Offerings() {

@@ -1,0 +1,80 @@
+/* Glacier Glass is the single site theme, painted by the server before hydration. */
+:root {
+  color-scheme: light;
+  --page-bg: #eff7fc;
+  --nav-bg: #f5fbff;
+  --white: #102b40;
+  --muted: #49677d;
+  --accent: #007fab;
+  --highlight: #086d98;
+  --border: #b5d4e5;
+  --glass-1: rgba(255,255,255,.76);
+  --glass-2: rgba(226,242,252,.70);
+  --glass-border: rgba(95,151,184,.28);
+  --glass-highlight: rgba(255,255,255,.95);
+  --shadow: 0 14px 42px rgba(47,109,145,.10), inset 0 1px 0 #fff;
+}
+html, body { background: #eff7fc; color: #102b40; }
+body:has(.home-page) { --page-bg: #eff7fc; background: #eff7fc; }
+.home-page {
+  --white: #102b40;
+  --home-primary: #eff7fc;
+  --home-secondary: #e6f3fc;
+  --home-atmosphere: #dceffb;
+  --home-cobalt: #007fab;
+  --home-ice: #14749a;
+  background: linear-gradient(135deg, #f8fcff, #e8f5fd 48%, #f3faff);
+}
+::selection { background: #b4e9f6; color: #102b40; }
+a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid #087cac; outline-offset: 4px; }
+.nav.nav { backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); }
+.nav__sign-in-slot { --sign-in-backdrop: #caeafa; }
+.nav .btn-wrapper { box-shadow: 0 3px 10px rgba(38,112,152,.16); }
+.nav__beam { opacity: .65; }
+.home-page .hero-image {
+  --glass-1: rgba(255,255,255,.86);
+  --glass-2: rgba(226,242,252,.82);
+  --glass-border: rgba(64,139,179,.28);
+  --glow: rgba(0,160,204,.12);
+  --border: #a6cada;
+}
+.home-page .map-scroll { mix-blend-mode: normal; }
+.hero-base-bg { mix-blend-mode: multiply; }
+.home-page .m-node, .home-page .m-benchmarks {
+  border-color: rgba(57,133,172,.28);
+  background: linear-gradient(145deg, rgba(255,255,255,.94), rgba(222,241,251,.88));
+  box-shadow: 0 8px 24px rgba(47,109,145,.12), inset 0 1px 0 #fff;
+  backdrop-filter: blur(16px);
+}
+.m-name, .m-price, .m-panel-title { color: #173c55; }
+.m-session { color: #48677c; }
+.m-chg.pos { color: #076b70; }
+.m-chg.neg { color: #aa4054; }
+.market-status-bar { color: #264c66; background: rgba(181,228,248,.40); border-color: #abd9ed; }
+.offer { background: linear-gradient(145deg, rgba(255,255,255,.82), rgba(229,244,254,.70)); box-shadow: var(--shadow); border-color: #c0dae9; }
+.offer__img, .offer__link { background: #eaf5fc; border-color: #bad9e9; }
+.offer img { aspect-ratio: 3 / 2; object-fit: cover; }
+.offer__status, .availability { color: #176582; border-color: #a7d6ea; background: #e1f4fc; box-shadow: inset 0 1px 0 #fff; }
+.research { background: #edf7fd; border-color: #c4deec; }
+.research::before { background: linear-gradient(90deg,#eff8fd 0%,rgba(239,248,253,.95) 42%,rgba(239,248,253,.06) 72%); }
+.research__bg { object-fit: cover; }
+.research p { color: var(--muted); }
+.btn-explore--disabled, .btn-explore--disabled:hover { background: #e4f0f7; color: #526d80; border-color: #bad0df; }
+.glass, .market-card, .intel-card, .tracker-card, .sector-card { box-shadow: var(--shadow); }
+.intro-art { background: #e7f3fb; }
+.intro-art img { mix-blend-mode: normal; opacity: 1; filter: none; }
+.art-label { background: rgba(247,252,255,.94); color: #42657c; }
+.chart-shell { background: rgba(255,255,255,.65); }
+.market-card--positive .chart polyline { stroke: #087cac; }
+.market-card--negative .chart polyline { stroke: #aa4054; }
+.market-card--neutral .chart polyline { stroke: #527a91; }
+.market-change.positive { color: #076b70; }
+.market-change.negative { color: #aa4054; }
+.fiscal-progress__labels { color: #173c55; text-shadow: 0 1px 1px rgba(255,255,255,.75); }
+.fiscal-progress { background: linear-gradient(90deg, #cbeafa 0 var(--receipt-share), #f3e5c8 var(--receipt-share) 100%); border: 1px solid #afcddd; border-radius: 16px; }
+.stance-stop[aria-current="true"] { color: #105675; }
+.footer { background: rgba(232,245,252,.65); border-color: #c3dce9; }
+@media (max-width: 800px) {
+  .research::before { background: rgba(239,248,253,.88); }
+  .research__bg { object-position: 70% center; }
+}

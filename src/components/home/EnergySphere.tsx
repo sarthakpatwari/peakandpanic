@@ -67,7 +67,7 @@ export default function EnergySphere() {
         const attribute = gl!.getAttribLocation(program, "aSeed");
         gl!.enableVertexAttribArray(attribute); gl!.vertexAttribPointer(attribute, 4, gl!.FLOAT, false, 0, 0);
         uniforms = Object.fromEntries(["uT", "uScale", "uSize", "uPass"].map(n => [n, gl!.getUniformLocation(program!, n)]));
-        gl!.enable(gl!.BLEND); gl!.blendFunc(gl!.ONE, gl!.ONE); gl!.clearColor(0, 0, 0, 0);
+        gl!.enable(gl!.BLEND); gl!.blendFunc(gl!.ONE, gl!.ONE_MINUS_SRC_ALPHA); gl!.clearColor(0, 0, 0, 0);
         delete orb.dataset.unavailable;
         return true;
       } catch {
@@ -124,5 +124,5 @@ export default function EnergySphere() {
       queueMicrotask(() => { if (!initialized.current) gl.getExtension("WEBGL_lose_context")?.loseContext(); });
     };
   }, []);
-  return <section className={styles.stage} aria-label="Energy sphere"><div className={styles.orb}><canvas ref={ref} role="img" aria-label="Metallic blue energy sphere" /></div></section>;
+  return <section className={styles.stage} aria-label="Energy sphere"><div className={styles.orb}><canvas ref={ref} role="img" aria-label="Glacier glass energy sphere" /></div></section>;
 }
