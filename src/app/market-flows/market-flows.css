@@ -22,9 +22,24 @@
 .flows-source p{margin:8px 0 0}.flows-source a{color:#176b91;font-weight:700;text-underline-offset:3px}
 .flows-source dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 30px;margin:0}
 .flows-source dt{color:#49677d;font-size:12px}.flows-source dd{margin:3px 0 0;font-size:13px;font-weight:650}
+.flows-history{padding:44px 0 58px;border-top:1px solid #bfd8e8}
+.flows-charts{display:grid;grid-template-columns:1fr;gap:14px;margin:20px 0}
+.flows-charts>div{min-width:0;padding:18px;border:1px solid #c1d9e8;border-radius:14px;background:rgba(255,255,255,.75)}
+.flows-charts h3{margin:0 0 12px;font-size:17px}
+.flows-chart-scroll{max-width:100%;overflow-x:auto;scrollbar-color:#80aec5 transparent}
+.flows-chart-scroll:focus-visible{outline:2px solid #087cac;outline-offset:2px}
+.flows-chart-scroll svg{display:block;width:100%;height:auto}
+.flows-chart-unavailable{margin:0;color:#49677d;font-size:14px}
+.flows-table-wrap{max-width:100%;overflow-x:auto;border:1px solid #c1d9e8;border-radius:14px;background:rgba(255,255,255,.75)}
+.flows-table-wrap table{width:100%;border-collapse:collapse;font-size:13px;white-space:nowrap}
+.flows-table-wrap caption{padding:12px 16px;color:#49677d;text-align:left;caption-side:top}
+.flows-table-wrap th,.flows-table-wrap td{padding:11px 14px;border-top:1px solid #d0e0e9;text-align:left}
+.flows-table-wrap thead th{color:#49677d;font-size:11px;text-transform:uppercase;letter-spacing:.05em}
+.flows-table-wrap tbody th{font-weight:700}.flows-table-wrap a{color:#176b91;font-weight:700;text-underline-offset:3px}
 .flows-method{padding:clamp(36px,4vw,58px) 0 70px;border-top:1px solid #bfd8e8}
 .flows-method__inner{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:38px}
 .flows-method__copy{color:#49677d;font-size:15px;line-height:1.65}.flows-method__copy p{margin:0 0 16px}
 .flows-method__note{padding:13px 16px;border-left:3px solid #46b6d4;background:#e6f4fb;color:#244d65}
+@media(max-width:700px){.flows-chart-scroll svg{min-width:680px}}
 @media(max-width:700px){.flows-hero__inner,.flows-heading,.flows-source{display:block}.flows-back{display:inline-block;margin-top:20px}.flows-heading>p{margin-top:8px}.flows-grid,.flows-method__inner{grid-template-columns:1fr}.flows-source dl{margin-top:20px}.flows-method__inner{gap:16px}}
 @media(max-width:390px){.flows-card__value{font-size:36px}.flows-source dl{grid-template-columns:1fr}}
