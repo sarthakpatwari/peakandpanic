@@ -3,6 +3,7 @@
 !.env.example
 node_modules/
 .next/
+.npm-cache/
 out/
 next-env.d.ts
 *.tsbuildinfo
@@ -15,3 +16,4 @@ scripts/probe-output-2.txt
 macros.xlsx.xlsx
 peak-panic-emerald-assets.zip
 artifacts/
+momentum-sector-data.json
