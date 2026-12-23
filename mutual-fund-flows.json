@@ -1,0 +1,20 @@
+{
+  "sourceName": "AMFI monthly note",
+  "frequency": "monthly",
+  "unit": "INR crore",
+  "methodology": "Monthly net subscriptions less redemptions; total mutual-fund industry and growth/equity-oriented schemes remain separate.",
+  "observations": [
+    { "month": "2025-12", "total": -66591, "equity": 28054, "unit": "INR crore", "sourceUrl": "https://www.amfiindia.com/uploads/AMFI_Monthly_Note_Apr2026_782ed81775.pdf", "publicationDate": null, "verifiedAt": "2026-12-22", "revisionStatus": "not stated" },
+    { "month": "2026-01", "total": 156459, "equity": 24029, "unit": "INR crore", "sourceUrl": "https://www.amfiindia.com/uploads/AMFI_Monthly_Note_Apr2026_782ed81775.pdf", "publicationDate": null, "verifiedAt": "2026-12-22", "revisionStatus": "not stated" },
+    { "month": "2026-02", "total": 94530, "equity": 25978, "unit": "INR crore", "sourceUrl": "https://www.amfiindia.com/uploads/AMFI_Monthly_Note_Apr2026_782ed81775.pdf", "publicationDate": null, "verifiedAt": "2026-12-22", "revisionStatus": "not stated" },
+    { "month": "2026-03", "total": -239910, "equity": 40450, "unit": "INR crore", "sourceUrl": "https://www.amfiindia.com/uploads/AMFI_Monthly_Note_Apr2026_782ed81775.pdf", "publicationDate": null, "verifiedAt": "2026-12-22", "revisionStatus": "not stated" },
+    { "month": "2026-04", "total": 322403, "equity": 38440, "unit": "INR crore", "sourceUrl": "https://www.amfiindia.com/uploads/AMFI_Monthly_Note_Apr2026_782ed81775.pdf", "publicationDate": null, "verifiedAt": "2026-12-22", "revisionStatus": "not stated" },
+    { "month": "2026-05", "total": -64021, "equity": 22908, "unit": "INR crore", "sourceUrl": "https://www.amfiindia.com/uploads/AMFI_Monthly_Note_Nov2026_de9a67eb76.pdf", "publicationDate": null, "verifiedAt": "2026-12-22", "revisionStatus": "not stated" },
+    { "month": "2026-06", "total": -52949, "equity": 28973, "unit": "INR crore", "sourceUrl": "https://www.amfiindia.com/uploads/AMFI_Monthly_Note_Nov2026_de9a67eb76.pdf", "publicationDate": null, "verifiedAt": "2026-12-22", "revisionStatus": "not stated" },
+    { "month": "2026-07", "total": 235902, "equity": 24697, "unit": "INR crore", "sourceUrl": "https://www.amfiindia.com/uploads/AMFI_Monthly_Note_Nov2026_de9a67eb76.pdf", "publicationDate": null, "verifiedAt": "2026-12-22", "revisionStatus": "not stated" },
+    { "month": "2026-08", "total": 41354, "equity": 29329, "unit": "INR crore", "sourceUrl": "https://www.amfiindia.com/uploads/AMFI_Monthly_Note_Nov2026_de9a67eb76.pdf", "publicationDate": null, "verifiedAt": "2026-12-22", "revisionStatus": "not stated" },
+    { "month": "2026-09", "total": -133376, "equity": 38307, "unit": "INR crore", "sourceUrl": "https://www.amfiindia.com/uploads/AMFI_Monthly_Note_Nov2026_de9a67eb76.pdf", "publicationDate": null, "verifiedAt": "2026-12-22", "revisionStatus": "not stated" },
+    { "month": "2026-10", "total": 173829, "equity": 32994, "unit": "INR crore", "sourceUrl": "https://www.amfiindia.com/uploads/AMFI_Monthly_Note_Nov2026_de9a67eb76.pdf", "publicationDate": null, "verifiedAt": "2026-12-22", "revisionStatus": "not stated" },
+    { "month": "2026-11", "total": -4179, "equity": 6929, "unit": "INR crore", "sourceUrl": "https://www.amfiindia.com/uploads/AMFI_Monthly_Note_Nov2026_de9a67eb76.pdf", "publicationDate": null, "verifiedAt": "2026-12-22", "revisionStatus": "not stated" }
+  ]
+}
