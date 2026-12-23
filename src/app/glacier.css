@@ -35,13 +35,11 @@ body:has(.home-page) { --page-bg: #eff7fc; background: #eff7fc; }
 }
 .nav__links .nav__item { color: #e7f6ff !important; }
 .nav__links .nav__item[data-spotlight-active="true"] { color: #102b40 !important; }
-.nav__sign-in-slot { --sign-in-backdrop: #effcff; }
-.nav .btn-wrapper { filter: none; }
+.nav__sign-in-slot { --sign-in-backdrop: #caeafa; }
 .nav__logo img { content: url('/images/04-horizontal-blue.png'); }
 ::selection { background: #b4e9f6; color: #102b40; }
 a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid #087cac; outline-offset: 4px; }
 .nav.nav { backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); }
-.nav__sign-in-slot { --sign-in-backdrop: #effcff; }
 .nav .btn-wrapper { box-shadow: 0 3px 10px rgba(38,112,152,.16); }
 .nav__beam { opacity: .65; }
 @media (max-width: 900px) {
