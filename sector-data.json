@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-22T11:27:45.610Z",
+  "updatedAt": "2026-12-25T11:28:25.336Z",
   "status": "partially-live",
   "sectors": [
     {
@@ -916,20 +916,20 @@
           "classification": "actual",
           "sourceName": "Reserve Bank of India — Money Market Operations",
           "current": {
-            "value": 376170.71,
+            "value": 383823.72,
             "unit": "₹ crore",
             "frequency": "Daily",
             "classification": "actual",
-            "reportingPeriod": "2026-12-21",
-            "publicationDate": "2026-12-22",
-            "verifiedAt": "2026-12-22T11:27:45.610Z",
+            "reportingPeriod": "2026-12-23",
+            "publicationDate": "2026-12-24",
+            "verifiedAt": "2026-12-25T11:28:25.336Z",
             "sourceUrl": "https://www.rbi.org.in/scriptS/BS_ViewMMO.aspx"
           },
           "history": [
             {
-              "value": 376170.71,
-              "reportingPeriod": "2026-12-21",
-              "publicationDate": "2026-12-22",
+              "value": 383823.72,
+              "reportingPeriod": "2026-12-23",
+              "publicationDate": "2026-12-24",
               "sourceUrl": "https://www.rbi.org.in/scriptS/BS_ViewMMO.aspx"
             }
           ]
