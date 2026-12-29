@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-14T23:10:25.752Z",
+  "updatedAt": "2026-12-29T13:50:31.037Z",
   "releaseSchedules": {
     "inflation": {
       "indicator": "All India Consumer Price Index (CPI)",
@@ -1065,24 +1065,6 @@
     "series": "Current",
     "monthly": [
       {
-        "period": "2026-01",
-        "index": 104.45,
-        "yoy": 2.74,
-        "geography": "All India",
-        "sector": "Combined",
-        "measure": "CPI (General)",
-        "baseYear": "2024=100",
-        "series": "Current",
-        "provenanceStatus": "verified",
-        "provenance": {
-          "sourceUrl": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&state_code=1&sector_code=3&division_code=0&limit=100",
-          "publishedAt": "2026-02-12",
-          "fetchedAt": "2026-12-14T23:10:25.752Z",
-          "verifiedAt": "2026-12-14T23:10:25.752Z",
-          "publicationUrl": "https://www.mospi.gov.in/uploads/latestReleases/latest_release_1770891893893_6b458c0a-c327-4fef-a554-41131ea67273_Press_Relase_of_CPI_for_Jan26.pdf"
-        }
-      },
-      {
         "period": "2026-02",
         "index": 104.57,
         "yoy": 3.21,
@@ -1095,8 +1077,8 @@
         "provenance": {
           "sourceUrl": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&state_code=1&sector_code=3&division_code=0&limit=100",
           "publishedAt": "2026-03-12",
-          "fetchedAt": "2026-12-14T23:10:25.752Z",
-          "verifiedAt": "2026-12-14T23:10:25.752Z",
+          "fetchedAt": "2026-12-29T13:50:31.037Z",
+          "verifiedAt": "2026-12-29T13:50:31.037Z",
           "publicationUrl": "https://www.mospi.gov.in/uploads/latestReleases/latest_release_1773310539387_714ce3b5-4644-4aef-b2e3-64433640a9c3_Press_Release_of_CPI_February_2026.pdf"
         }
       },
@@ -1113,8 +1095,8 @@
         "provenance": {
           "sourceUrl": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&state_code=1&sector_code=3&division_code=0&limit=100",
           "publishedAt": "2026-04-13",
-          "fetchedAt": "2026-12-14T23:10:25.752Z",
-          "verifiedAt": "2026-12-14T23:10:25.752Z",
+          "fetchedAt": "2026-12-29T13:50:31.037Z",
+          "verifiedAt": "2026-12-29T13:50:31.037Z",
           "publicationUrl": "https://www.mospi.gov.in/uploads/latestReleases/latest_release_1776075408775_60ad93d0-aedc-405b-864a-d1e965e7ba40_Press_Release_of_CPI_March_2026.pdf"
         }
       },
@@ -1131,8 +1113,8 @@
         "provenance": {
           "sourceUrl": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&state_code=1&sector_code=3&division_code=0&limit=100",
           "publishedAt": "2026-05-12",
-          "fetchedAt": "2026-12-14T23:10:25.752Z",
-          "verifiedAt": "2026-12-14T23:10:25.752Z",
+          "fetchedAt": "2026-12-29T13:50:31.037Z",
+          "verifiedAt": "2026-12-29T13:50:31.037Z",
           "publicationUrl": "https://www.mospi.gov.in/uploads/PressRelease/CPI%20Press%20Release%20of%20April%202026.pdf"
         }
       },
@@ -1149,8 +1131,8 @@
         "provenance": {
           "sourceUrl": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&state_code=1&sector_code=3&division_code=0&limit=100",
           "publishedAt": "2026-06-12",
-          "fetchedAt": "2026-12-14T23:10:25.752Z",
-          "verifiedAt": "2026-12-14T23:10:25.752Z",
+          "fetchedAt": "2026-12-29T13:50:31.037Z",
+          "verifiedAt": "2026-12-29T13:50:31.037Z",
           "publicationUrl": "https://www.mospi.gov.in/uploads/latestReleases/latest_release_1781259853555_04875571-19f2-4830-9cad-3a1bfd5992e1_Press_Release_of_CPI_for_May_2026.pdf"
         }
       },
@@ -1167,8 +1149,8 @@
         "provenance": {
           "sourceUrl": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&state_code=1&sector_code=3&division_code=0&limit=100",
           "publishedAt": "2026-07-13",
-          "fetchedAt": "2026-12-14T23:10:25.752Z",
-          "verifiedAt": "2026-12-14T23:10:25.752Z",
+          "fetchedAt": "2026-12-29T13:50:31.037Z",
+          "verifiedAt": "2026-12-29T13:50:31.037Z",
           "publicationUrl": "https://www.mospi.gov.in/uploads/latestReleases/latest_release_1783937698596_1013f1a1-3400-41aa-b4f4-5bbff10db7b7_Press_Release_of_CPI_for_June_2026.pdf"
         }
       },
@@ -1185,8 +1167,8 @@
         "provenance": {
           "sourceUrl": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&state_code=1&sector_code=3&division_code=0&limit=100",
           "publishedAt": "2026-08-12",
-          "fetchedAt": "2026-12-14T23:10:25.752Z",
-          "verifiedAt": "2026-12-14T23:10:25.752Z",
+          "fetchedAt": "2026-12-29T13:50:31.037Z",
+          "verifiedAt": "2026-12-29T13:50:31.037Z",
           "publicationUrl": "https://www.mospi.gov.in/uploads/latestReleases/latest_release_1786529680747_3113661d-1a2b-4b9a-af06-b340193ef9a0_Press_Release_CPI_July_2026.pdf"
         }
       },
@@ -1203,8 +1185,8 @@
         "provenance": {
           "sourceUrl": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&state_code=1&sector_code=3&division_code=0&limit=100",
           "publishedAt": "2026-09-14",
-          "fetchedAt": "2026-12-14T23:10:25.752Z",
-          "verifiedAt": "2026-12-14T23:10:25.752Z",
+          "fetchedAt": "2026-12-29T13:50:31.037Z",
+          "verifiedAt": "2026-12-29T13:50:31.037Z",
           "publicationUrl": "https://www.mospi.gov.in/uploads/latestReleases/latest_release_1789381904344_6c792dcf-8a9f-4fca-93d3-99d833bdb358_Press_Release_of_CPI_for_August_2026.pdf"
         }
       },
@@ -1221,8 +1203,8 @@
         "provenance": {
           "sourceUrl": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&state_code=1&sector_code=3&division_code=0&limit=100",
           "publishedAt": "2026-10-12",
-          "fetchedAt": "2026-12-14T23:10:25.752Z",
-          "verifiedAt": "2026-12-14T23:10:25.752Z",
+          "fetchedAt": "2026-12-29T13:50:31.037Z",
+          "verifiedAt": "2026-12-29T13:50:31.037Z",
           "publicationUrl": "https://www.mospi.gov.in/uploads/latestReleases/latest_release_1791800601071_643518af-5320-4e52-b78c-75c92b83885b_Press_Release_for_the_month_of_September,_2026.pdf"
         }
       },
@@ -1239,8 +1221,8 @@
         "provenance": {
           "sourceUrl": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&state_code=1&sector_code=3&division_code=0&limit=100",
           "publishedAt": "2026-11-12",
-          "fetchedAt": "2026-12-14T23:10:25.752Z",
-          "verifiedAt": "2026-12-14T23:10:25.752Z",
+          "fetchedAt": "2026-12-29T13:50:31.037Z",
+          "verifiedAt": "2026-12-29T13:50:31.037Z",
           "publicationUrl": "https://www.mospi.gov.in/uploads/latestReleases/latest_release_1794478693814_7c90e80f-9e64-4aa4-b44a-1dc727b0fed9_Press_Release_of_CPI_for_October_2026_.pdf"
         }
       },
@@ -1257,8 +1239,8 @@
         "provenance": {
           "sourceUrl": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&state_code=1&sector_code=3&division_code=0&limit=100",
           "publishedAt": "2026-12-14",
-          "fetchedAt": "2026-12-14T23:10:25.752Z",
-          "verifiedAt": "2026-12-14T23:10:25.752Z",
+          "fetchedAt": "2026-12-29T13:50:31.037Z",
+          "verifiedAt": "2026-12-29T13:50:31.037Z",
           "publicationUrl": "https://www.mospi.gov.in/uploads/latestReleases/latest_release_1797244360891_8394876e-f412-48b4-b0b5-0ebbf643aa45_Press_Release_of_CPI_for_November_2026.pdf"
         }
       }
@@ -1277,8 +1259,8 @@
         "provenance": {
           "sourceUrl": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&state_code=1&sector_code=1&division_code=0&limit=100",
           "publishedAt": "2026-12-14",
-          "fetchedAt": "2026-12-14T23:10:25.752Z",
-          "verifiedAt": "2026-12-14T23:10:25.752Z",
+          "fetchedAt": "2026-12-29T13:50:31.037Z",
+          "verifiedAt": "2026-12-29T13:50:31.037Z",
           "publicationUrl": "https://www.mospi.gov.in/uploads/latestReleases/latest_release_1797244360891_8394876e-f412-48b4-b0b5-0ebbf643aa45_Press_Release_of_CPI_for_November_2026.pdf"
         }
       },
@@ -1295,61 +1277,14 @@
         "provenance": {
           "sourceUrl": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&state_code=1&sector_code=2&division_code=0&limit=100",
           "publishedAt": "2026-12-14",
-          "fetchedAt": "2026-12-14T23:10:25.752Z",
-          "verifiedAt": "2026-12-14T23:10:25.752Z",
+          "fetchedAt": "2026-12-29T13:50:31.037Z",
+          "verifiedAt": "2026-12-29T13:50:31.037Z",
           "publicationUrl": "https://www.mospi.gov.in/uploads/latestReleases/latest_release_1797244360891_8394876e-f412-48b4-b0b5-0ebbf643aa45_Press_Release_of_CPI_for_November_2026.pdf"
         }
       }
     },
     "projection": {
       "actuals": [
-        {
-          "label": "Q4 FY26",
-          "value": 3.12,
-          "kind": "derived-quarterly-average",
-          "provenanceStatus": "derived",
-          "partial": false,
-          "derivation": {
-            "method": "arithmetic mean of monthly All India Combined CPI YoY observations",
-            "formula": "sum(monthly YoY values) / observation count",
-            "observationCount": 3,
-            "expectedObservationCount": 3,
-            "observations": [
-              {
-                "period": "2026-01",
-                "value": 2.74
-              },
-              {
-                "period": "2026-02",
-                "value": 3.21
-              },
-              {
-                "period": "2026-03",
-                "value": 3.4
-              }
-            ],
-            "sourceUrl": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&state_code=1&sector_code=3&division_code=0&limit=100",
-            "baseYear": "2024=100",
-            "series": "Current",
-            "releases": [
-              {
-                "period": "2026-01",
-                "publishedAt": "2026-02-12",
-                "sourceUrl": "https://www.mospi.gov.in/uploads/latestReleases/latest_release_1770891893893_6b458c0a-c327-4fef-a554-41131ea67273_Press_Relase_of_CPI_for_Jan26.pdf"
-              },
-              {
-                "period": "2026-02",
-                "publishedAt": "2026-03-12",
-                "sourceUrl": "https://www.mospi.gov.in/uploads/latestReleases/latest_release_1773310539387_714ce3b5-4644-4aef-b2e3-64433640a9c3_Press_Release_of_CPI_February_2026.pdf"
-              },
-              {
-                "period": "2026-03",
-                "publishedAt": "2026-04-13",
-                "sourceUrl": "https://www.mospi.gov.in/uploads/latestReleases/latest_release_1776075408775_60ad93d0-aedc-405b-864a-d1e965e7ba40_Press_Release_of_CPI_March_2026.pdf"
-              }
-            ]
-          }
-        },
         {
           "label": "Q1 FY27",
           "value": 3.93,
@@ -1491,8 +1426,8 @@
           "provenance": {
             "sourceUrl": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64116",
             "publishedAt": "2026-12-04",
-            "fetchedAt": "2026-12-14T23:10:25.752Z",
-            "verifiedAt": "2026-12-14T23:10:25.752Z"
+            "fetchedAt": "2026-12-29T13:50:31.037Z",
+            "verifiedAt": "2026-12-29T13:50:31.037Z"
           }
         },
         {
@@ -1502,8 +1437,8 @@
           "provenance": {
             "sourceUrl": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64116",
             "publishedAt": "2026-12-04",
-            "fetchedAt": "2026-12-14T23:10:25.752Z",
-            "verifiedAt": "2026-12-14T23:10:25.752Z"
+            "fetchedAt": "2026-12-29T13:50:31.037Z",
+            "verifiedAt": "2026-12-29T13:50:31.037Z"
           }
         },
         {
@@ -1513,8 +1448,8 @@
           "provenance": {
             "sourceUrl": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64116",
             "publishedAt": "2026-12-04",
-            "fetchedAt": "2026-12-14T23:10:25.752Z",
-            "verifiedAt": "2026-12-14T23:10:25.752Z"
+            "fetchedAt": "2026-12-29T13:50:31.037Z",
+            "verifiedAt": "2026-12-29T13:50:31.037Z"
           }
         }
       ]
@@ -1529,8 +1464,8 @@
     "provenance": {
       "sourceUrl": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&state_code=1&sector_code=3&division_code=0&limit=100",
       "publishedAt": "2026-12-14",
-      "fetchedAt": "2026-12-14T23:10:25.752Z",
-      "verifiedAt": "2026-12-14T23:10:25.752Z",
+      "fetchedAt": "2026-12-29T13:50:31.037Z",
+      "verifiedAt": "2026-12-29T13:50:31.037Z",
       "publicationUrl": "https://www.mospi.gov.in/uploads/latestReleases/latest_release_1797244360891_8394876e-f412-48b4-b0b5-0ebbf643aa45_Press_Release_of_CPI_for_November_2026.pdf"
     },
     "source": "MoSPI CPI API (All India Combined)"
