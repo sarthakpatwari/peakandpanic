@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "sectorId": "infrastructure-capex",
   "status": "partially-live",
-  "generatedAt": "2026-12-16T00:17:28.297Z",
+  "generatedAt": "2026-12-29T12:25:24.954Z",
   "indicators": {
     "eightCoreIndustries": {
       "id": "eightCoreIndustries",
@@ -99,42 +99,32 @@
     "iipCapitalGoods": {
       "id": "iipCapitalGoods",
       "label": "IIP Capital Goods",
-      "value": 22.5,
+      "value": 3.4,
       "unit": "percent YoY",
-      "reportingPeriod": "2026-10",
-      "comparisonPeriod": "2025-10",
+      "reportingPeriod": "2026-11",
+      "comparisonPeriod": "2025-11",
       "changeType": "monthly-year-on-year-index-growth",
-      "currentRawValue": 143.1,
-      "comparableRawValue": 116.8,
+      "currentRawValue": 131.3,
+      "comparableRawValue": 127,
       "calculation": {
         "method": "(current IIP index / same-month previous-year IIP index − 1) × 100; reconciled to MoSPI published growth",
-        "numerator": 143.1,
-        "denominator": 116.8,
-        "calculatedValue": 22.517123287671236,
-        "unroundedValue": 22.5,
-        "displayRoundedValue": 22.5
+        "numerator": 131.3,
+        "denominator": 127,
+        "calculatedValue": 3.385826771653555,
+        "unroundedValue": 3.4,
+        "displayRoundedValue": 3.4
       },
       "observationStatus": "official",
       "revisionStatus": "current-api-vintage",
-      "publicationDate": "2026-11-30",
-      "fetchedAt": "2026-12-16T00:17:28.297Z",
-      "verifiedAt": "2026-12-16T00:17:28.297Z",
+      "publicationDate": "2026-12-28",
+      "fetchedAt": "2026-12-29T12:25:24.954Z",
+      "verifiedAt": "2026-12-29T12:25:24.954Z",
       "dataStatus": "current",
       "statusDisclosure": null,
       "sourceName": "Ministry of Statistics and Programme Implementation — Index of Industrial Production",
-      "sourceUrl": "https://www.mospi.gov.in/uploads/latestReleases/latest_release_1796034034695_65895831-21ce-48a0-91b9-d870b045084a_IIP_Press_Release_October_2026.pdf",
-      "methodology": "Monthly use-based IIP category, base 2022-23. Index level 143.1; growth is the official YoY rate.",
+      "sourceUrl": "https://www.mospi.gov.in/uploads/latestReleases/latest_release_1798453391499_cfe8e438-45f0-4f7b-8890-aa3abcfd5031_Press_Release_IIP_2022-23_Nov_2026.pdf",
+      "methodology": "Monthly use-based IIP category, base 2022-23. Index level 131.3; growth is the official YoY rate.",
       "history": [
-        {
-          "reportingPeriod": "2025-11",
-          "value": 16.6,
-          "indexValue": 127,
-          "unit": "percent YoY",
-          "status": "official",
-          "revisionStatus": "current-api-vintage",
-          "publicationDate": "2026-11-30",
-          "sourceUrl": "https://www.mospi.gov.in/uploads/latestReleases/latest_release_1796034034695_65895831-21ce-48a0-91b9-d870b045084a_IIP_Press_Release_October_2026.pdf"
-        },
         {
           "reportingPeriod": "2025-12",
           "value": 12.9,
@@ -142,8 +132,8 @@
           "unit": "percent YoY",
           "status": "official",
           "revisionStatus": "current-api-vintage",
-          "publicationDate": "2026-11-30",
-          "sourceUrl": "https://www.mospi.gov.in/uploads/latestReleases/latest_release_1796034034695_65895831-21ce-48a0-91b9-d870b045084a_IIP_Press_Release_October_2026.pdf"
+          "publicationDate": "2026-12-28",
+          "sourceUrl": "https://www.mospi.gov.in/uploads/latestReleases/latest_release_1798453391499_cfe8e438-45f0-4f7b-8890-aa3abcfd5031_Press_Release_IIP_2022-23_Nov_2026.pdf"
         },
         {
           "reportingPeriod": "2026-01",
@@ -152,8 +142,8 @@
           "unit": "percent YoY",
           "status": "official",
           "revisionStatus": "current-api-vintage",
-          "publicationDate": "2026-11-30",
-          "sourceUrl": "https://www.mospi.gov.in/uploads/latestReleases/latest_release_1796034034695_65895831-21ce-48a0-91b9-d870b045084a_IIP_Press_Release_October_2026.pdf"
+          "publicationDate": "2026-12-28",
+          "sourceUrl": "https://www.mospi.gov.in/uploads/latestReleases/latest_release_1798453391499_cfe8e438-45f0-4f7b-8890-aa3abcfd5031_Press_Release_IIP_2022-23_Nov_2026.pdf"
         },
         {
           "reportingPeriod": "2026-02",
@@ -162,8 +152,8 @@
           "unit": "percent YoY",
           "status": "official",
           "revisionStatus": "current-api-vintage",
-          "publicationDate": "2026-11-30",
-          "sourceUrl": "https://www.mospi.gov.in/uploads/latestReleases/latest_release_1796034034695_65895831-21ce-48a0-91b9-d870b045084a_IIP_Press_Release_October_2026.pdf"
+          "publicationDate": "2026-12-28",
+          "sourceUrl": "https://www.mospi.gov.in/uploads/latestReleases/latest_release_1798453391499_cfe8e438-45f0-4f7b-8890-aa3abcfd5031_Press_Release_IIP_2022-23_Nov_2026.pdf"
         },
         {
           "reportingPeriod": "2026-03",
@@ -172,8 +162,8 @@
           "unit": "percent YoY",
           "status": "official",
           "revisionStatus": "current-api-vintage",
-          "publicationDate": "2026-11-30",
-          "sourceUrl": "https://www.mospi.gov.in/uploads/latestReleases/latest_release_1796034034695_65895831-21ce-48a0-91b9-d870b045084a_IIP_Press_Release_October_2026.pdf"
+          "publicationDate": "2026-12-28",
+          "sourceUrl": "https://www.mospi.gov.in/uploads/latestReleases/latest_release_1798453391499_cfe8e438-45f0-4f7b-8890-aa3abcfd5031_Press_Release_IIP_2022-23_Nov_2026.pdf"
         },
         {
           "reportingPeriod": "2026-04",
@@ -182,8 +172,8 @@
           "unit": "percent YoY",
           "status": "official",
           "revisionStatus": "current-api-vintage",
-          "publicationDate": "2026-11-30",
-          "sourceUrl": "https://www.mospi.gov.in/uploads/latestReleases/latest_release_1796034034695_65895831-21ce-48a0-91b9-d870b045084a_IIP_Press_Release_October_2026.pdf"
+          "publicationDate": "2026-12-28",
+          "sourceUrl": "https://www.mospi.gov.in/uploads/latestReleases/latest_release_1798453391499_cfe8e438-45f0-4f7b-8890-aa3abcfd5031_Press_Release_IIP_2022-23_Nov_2026.pdf"
         },
         {
           "reportingPeriod": "2026-05",
@@ -192,8 +182,8 @@
           "unit": "percent YoY",
           "status": "official",
           "revisionStatus": "current-api-vintage",
-          "publicationDate": "2026-11-30",
-          "sourceUrl": "https://www.mospi.gov.in/uploads/latestReleases/latest_release_1796034034695_65895831-21ce-48a0-91b9-d870b045084a_IIP_Press_Release_October_2026.pdf"
+          "publicationDate": "2026-12-28",
+          "sourceUrl": "https://www.mospi.gov.in/uploads/latestReleases/latest_release_1798453391499_cfe8e438-45f0-4f7b-8890-aa3abcfd5031_Press_Release_IIP_2022-23_Nov_2026.pdf"
         },
         {
           "reportingPeriod": "2026-06",
@@ -202,8 +192,8 @@
           "unit": "percent YoY",
           "status": "official",
           "revisionStatus": "current-api-vintage",
-          "publicationDate": "2026-11-30",
-          "sourceUrl": "https://www.mospi.gov.in/uploads/latestReleases/latest_release_1796034034695_65895831-21ce-48a0-91b9-d870b045084a_IIP_Press_Release_October_2026.pdf"
+          "publicationDate": "2026-12-28",
+          "sourceUrl": "https://www.mospi.gov.in/uploads/latestReleases/latest_release_1798453391499_cfe8e438-45f0-4f7b-8890-aa3abcfd5031_Press_Release_IIP_2022-23_Nov_2026.pdf"
         },
         {
           "reportingPeriod": "2026-07",
@@ -212,8 +202,8 @@
           "unit": "percent YoY",
           "status": "official",
           "revisionStatus": "current-api-vintage",
-          "publicationDate": "2026-11-30",
-          "sourceUrl": "https://www.mospi.gov.in/uploads/latestReleases/latest_release_1796034034695_65895831-21ce-48a0-91b9-d870b045084a_IIP_Press_Release_October_2026.pdf"
+          "publicationDate": "2026-12-28",
+          "sourceUrl": "https://www.mospi.gov.in/uploads/latestReleases/latest_release_1798453391499_cfe8e438-45f0-4f7b-8890-aa3abcfd5031_Press_Release_IIP_2022-23_Nov_2026.pdf"
         },
         {
           "reportingPeriod": "2026-08",
@@ -222,8 +212,8 @@
           "unit": "percent YoY",
           "status": "official",
           "revisionStatus": "current-api-vintage",
-          "publicationDate": "2026-11-30",
-          "sourceUrl": "https://www.mospi.gov.in/uploads/latestReleases/latest_release_1796034034695_65895831-21ce-48a0-91b9-d870b045084a_IIP_Press_Release_October_2026.pdf"
+          "publicationDate": "2026-12-28",
+          "sourceUrl": "https://www.mospi.gov.in/uploads/latestReleases/latest_release_1798453391499_cfe8e438-45f0-4f7b-8890-aa3abcfd5031_Press_Release_IIP_2022-23_Nov_2026.pdf"
         },
         {
           "reportingPeriod": "2026-09",
@@ -232,65 +222,65 @@
           "unit": "percent YoY",
           "status": "official",
           "revisionStatus": "current-api-vintage",
-          "publicationDate": "2026-11-30",
-          "sourceUrl": "https://www.mospi.gov.in/uploads/latestReleases/latest_release_1796034034695_65895831-21ce-48a0-91b9-d870b045084a_IIP_Press_Release_October_2026.pdf"
+          "publicationDate": "2026-12-28",
+          "sourceUrl": "https://www.mospi.gov.in/uploads/latestReleases/latest_release_1798453391499_cfe8e438-45f0-4f7b-8890-aa3abcfd5031_Press_Release_IIP_2022-23_Nov_2026.pdf"
         },
         {
           "reportingPeriod": "2026-10",
-          "value": 22.5,
-          "indexValue": 143.1,
+          "value": 21.7,
+          "indexValue": 142.2,
           "unit": "percent YoY",
           "status": "official",
           "revisionStatus": "current-api-vintage",
-          "publicationDate": "2026-11-30",
-          "sourceUrl": "https://www.mospi.gov.in/uploads/latestReleases/latest_release_1796034034695_65895831-21ce-48a0-91b9-d870b045084a_IIP_Press_Release_October_2026.pdf"
+          "publicationDate": "2026-12-28",
+          "sourceUrl": "https://www.mospi.gov.in/uploads/latestReleases/latest_release_1798453391499_cfe8e438-45f0-4f7b-8890-aa3abcfd5031_Press_Release_IIP_2022-23_Nov_2026.pdf"
+        },
+        {
+          "reportingPeriod": "2026-11",
+          "value": 3.4,
+          "indexValue": 131.3,
+          "unit": "percent YoY",
+          "status": "official",
+          "revisionStatus": "current-api-vintage",
+          "publicationDate": "2026-12-28",
+          "sourceUrl": "https://www.mospi.gov.in/uploads/latestReleases/latest_release_1798453391499_cfe8e438-45f0-4f7b-8890-aa3abcfd5031_Press_Release_IIP_2022-23_Nov_2026.pdf"
         }
       ],
       "lastKnownGood": {
-        "reportingPeriod": "2026-10",
-        "verifiedAt": "2026-12-16T00:17:28.297Z",
-        "sourceUrl": "https://www.mospi.gov.in/uploads/latestReleases/latest_release_1796034034695_65895831-21ce-48a0-91b9-d870b045084a_IIP_Press_Release_October_2026.pdf"
+        "reportingPeriod": "2026-11",
+        "verifiedAt": "2026-12-29T12:25:24.954Z",
+        "sourceUrl": "https://www.mospi.gov.in/uploads/latestReleases/latest_release_1798453391499_cfe8e438-45f0-4f7b-8890-aa3abcfd5031_Press_Release_IIP_2022-23_Nov_2026.pdf"
       }
     },
     "iipInfrastructureConstructionGoods": {
       "id": "iipInfrastructureConstructionGoods",
       "label": "IIP Infrastructure/Construction Goods",
-      "value": 10.2,
+      "value": 1.8,
       "unit": "percent YoY",
-      "reportingPeriod": "2026-10",
-      "comparisonPeriod": "2025-10",
+      "reportingPeriod": "2026-11",
+      "comparisonPeriod": "2025-11",
       "changeType": "monthly-year-on-year-index-growth",
-      "currentRawValue": 134.8,
-      "comparableRawValue": 122.3,
+      "currentRawValue": 127,
+      "comparableRawValue": 124.8,
       "calculation": {
         "method": "(current IIP index / same-month previous-year IIP index − 1) × 100; reconciled to MoSPI published growth",
-        "numerator": 134.8,
-        "denominator": 122.3,
-        "calculatedValue": 10.220768601798857,
-        "unroundedValue": 10.2,
-        "displayRoundedValue": 10.2
+        "numerator": 127,
+        "denominator": 124.8,
+        "calculatedValue": 1.7628205128205066,
+        "unroundedValue": 1.8,
+        "displayRoundedValue": 1.8
       },
       "observationStatus": "official",
       "revisionStatus": "current-api-vintage",
-      "publicationDate": "2026-11-30",
-      "fetchedAt": "2026-12-16T00:17:28.297Z",
-      "verifiedAt": "2026-12-16T00:17:28.297Z",
+      "publicationDate": "2026-12-28",
+      "fetchedAt": "2026-12-29T12:25:24.954Z",
+      "verifiedAt": "2026-12-29T12:25:24.954Z",
       "dataStatus": "current",
       "statusDisclosure": null,
       "sourceName": "Ministry of Statistics and Programme Implementation — Index of Industrial Production",
-      "sourceUrl": "https://www.mospi.gov.in/uploads/latestReleases/latest_release_1796034034695_65895831-21ce-48a0-91b9-d870b045084a_IIP_Press_Release_October_2026.pdf",
-      "methodology": "Monthly use-based IIP category, base 2022-23. Index level 134.8; growth is the official YoY rate.",
+      "sourceUrl": "https://www.mospi.gov.in/uploads/latestReleases/latest_release_1798453391499_cfe8e438-45f0-4f7b-8890-aa3abcfd5031_Press_Release_IIP_2022-23_Nov_2026.pdf",
+      "methodology": "Monthly use-based IIP category, base 2022-23. Index level 127; growth is the official YoY rate.",
       "history": [
-        {
-          "reportingPeriod": "2025-11",
-          "value": 12,
-          "indexValue": 124.8,
-          "unit": "percent YoY",
-          "status": "official",
-          "revisionStatus": "current-api-vintage",
-          "publicationDate": "2026-11-30",
-          "sourceUrl": "https://www.mospi.gov.in/uploads/latestReleases/latest_release_1796034034695_65895831-21ce-48a0-91b9-d870b045084a_IIP_Press_Release_October_2026.pdf"
-        },
         {
           "reportingPeriod": "2025-12",
           "value": 12.3,
@@ -298,8 +288,8 @@
           "unit": "percent YoY",
           "status": "official",
           "revisionStatus": "current-api-vintage",
-          "publicationDate": "2026-11-30",
-          "sourceUrl": "https://www.mospi.gov.in/uploads/latestReleases/latest_release_1796034034695_65895831-21ce-48a0-91b9-d870b045084a_IIP_Press_Release_October_2026.pdf"
+          "publicationDate": "2026-12-28",
+          "sourceUrl": "https://www.mospi.gov.in/uploads/latestReleases/latest_release_1798453391499_cfe8e438-45f0-4f7b-8890-aa3abcfd5031_Press_Release_IIP_2022-23_Nov_2026.pdf"
         },
         {
           "reportingPeriod": "2026-01",
@@ -308,8 +298,8 @@
           "unit": "percent YoY",
           "status": "official",
           "revisionStatus": "current-api-vintage",
-          "publicationDate": "2026-11-30",
-          "sourceUrl": "https://www.mospi.gov.in/uploads/latestReleases/latest_release_1796034034695_65895831-21ce-48a0-91b9-d870b045084a_IIP_Press_Release_October_2026.pdf"
+          "publicationDate": "2026-12-28",
+          "sourceUrl": "https://www.mospi.gov.in/uploads/latestReleases/latest_release_1798453391499_cfe8e438-45f0-4f7b-8890-aa3abcfd5031_Press_Release_IIP_2022-23_Nov_2026.pdf"
         },
         {
           "reportingPeriod": "2026-02",
@@ -318,8 +308,8 @@
           "unit": "percent YoY",
           "status": "official",
           "revisionStatus": "current-api-vintage",
-          "publicationDate": "2026-11-30",
-          "sourceUrl": "https://www.mospi.gov.in/uploads/latestReleases/latest_release_1796034034695_65895831-21ce-48a0-91b9-d870b045084a_IIP_Press_Release_October_2026.pdf"
+          "publicationDate": "2026-12-28",
+          "sourceUrl": "https://www.mospi.gov.in/uploads/latestReleases/latest_release_1798453391499_cfe8e438-45f0-4f7b-8890-aa3abcfd5031_Press_Release_IIP_2022-23_Nov_2026.pdf"
         },
         {
           "reportingPeriod": "2026-03",
@@ -328,8 +318,8 @@
           "unit": "percent YoY",
           "status": "official",
           "revisionStatus": "current-api-vintage",
-          "publicationDate": "2026-11-30",
-          "sourceUrl": "https://www.mospi.gov.in/uploads/latestReleases/latest_release_1796034034695_65895831-21ce-48a0-91b9-d870b045084a_IIP_Press_Release_October_2026.pdf"
+          "publicationDate": "2026-12-28",
+          "sourceUrl": "https://www.mospi.gov.in/uploads/latestReleases/latest_release_1798453391499_cfe8e438-45f0-4f7b-8890-aa3abcfd5031_Press_Release_IIP_2022-23_Nov_2026.pdf"
         },
         {
           "reportingPeriod": "2026-04",
@@ -338,8 +328,8 @@
           "unit": "percent YoY",
           "status": "official",
           "revisionStatus": "current-api-vintage",
-          "publicationDate": "2026-11-30",
-          "sourceUrl": "https://www.mospi.gov.in/uploads/latestReleases/latest_release_1796034034695_65895831-21ce-48a0-91b9-d870b045084a_IIP_Press_Release_October_2026.pdf"
+          "publicationDate": "2026-12-28",
+          "sourceUrl": "https://www.mospi.gov.in/uploads/latestReleases/latest_release_1798453391499_cfe8e438-45f0-4f7b-8890-aa3abcfd5031_Press_Release_IIP_2022-23_Nov_2026.pdf"
         },
         {
           "reportingPeriod": "2026-05",
@@ -348,8 +338,8 @@
           "unit": "percent YoY",
           "status": "official",
           "revisionStatus": "current-api-vintage",
-          "publicationDate": "2026-11-30",
-          "sourceUrl": "https://www.mospi.gov.in/uploads/latestReleases/latest_release_1796034034695_65895831-21ce-48a0-91b9-d870b045084a_IIP_Press_Release_October_2026.pdf"
+          "publicationDate": "2026-12-28",
+          "sourceUrl": "https://www.mospi.gov.in/uploads/latestReleases/latest_release_1798453391499_cfe8e438-45f0-4f7b-8890-aa3abcfd5031_Press_Release_IIP_2022-23_Nov_2026.pdf"
         },
         {
           "reportingPeriod": "2026-06",
@@ -358,8 +348,8 @@
           "unit": "percent YoY",
           "status": "official",
           "revisionStatus": "current-api-vintage",
-          "publicationDate": "2026-11-30",
-          "sourceUrl": "https://www.mospi.gov.in/uploads/latestReleases/latest_release_1796034034695_65895831-21ce-48a0-91b9-d870b045084a_IIP_Press_Release_October_2026.pdf"
+          "publicationDate": "2026-12-28",
+          "sourceUrl": "https://www.mospi.gov.in/uploads/latestReleases/latest_release_1798453391499_cfe8e438-45f0-4f7b-8890-aa3abcfd5031_Press_Release_IIP_2022-23_Nov_2026.pdf"
         },
         {
           "reportingPeriod": "2026-07",
@@ -368,8 +358,8 @@
           "unit": "percent YoY",
           "status": "official",
           "revisionStatus": "current-api-vintage",
-          "publicationDate": "2026-11-30",
-          "sourceUrl": "https://www.mospi.gov.in/uploads/latestReleases/latest_release_1796034034695_65895831-21ce-48a0-91b9-d870b045084a_IIP_Press_Release_October_2026.pdf"
+          "publicationDate": "2026-12-28",
+          "sourceUrl": "https://www.mospi.gov.in/uploads/latestReleases/latest_release_1798453391499_cfe8e438-45f0-4f7b-8890-aa3abcfd5031_Press_Release_IIP_2022-23_Nov_2026.pdf"
         },
         {
           "reportingPeriod": "2026-08",
@@ -378,8 +368,8 @@
           "unit": "percent YoY",
           "status": "official",
           "revisionStatus": "current-api-vintage",
-          "publicationDate": "2026-11-30",
-          "sourceUrl": "https://www.mospi.gov.in/uploads/latestReleases/latest_release_1796034034695_65895831-21ce-48a0-91b9-d870b045084a_IIP_Press_Release_October_2026.pdf"
+          "publicationDate": "2026-12-28",
+          "sourceUrl": "https://www.mospi.gov.in/uploads/latestReleases/latest_release_1798453391499_cfe8e438-45f0-4f7b-8890-aa3abcfd5031_Press_Release_IIP_2022-23_Nov_2026.pdf"
         },
         {
           "reportingPeriod": "2026-09",
@@ -388,24 +378,34 @@
           "unit": "percent YoY",
           "status": "official",
           "revisionStatus": "current-api-vintage",
-          "publicationDate": "2026-11-30",
-          "sourceUrl": "https://www.mospi.gov.in/uploads/latestReleases/latest_release_1796034034695_65895831-21ce-48a0-91b9-d870b045084a_IIP_Press_Release_October_2026.pdf"
+          "publicationDate": "2026-12-28",
+          "sourceUrl": "https://www.mospi.gov.in/uploads/latestReleases/latest_release_1798453391499_cfe8e438-45f0-4f7b-8890-aa3abcfd5031_Press_Release_IIP_2022-23_Nov_2026.pdf"
         },
         {
           "reportingPeriod": "2026-10",
-          "value": 10.2,
-          "indexValue": 134.8,
+          "value": 10.7,
+          "indexValue": 135.4,
           "unit": "percent YoY",
           "status": "official",
           "revisionStatus": "current-api-vintage",
-          "publicationDate": "2026-11-30",
-          "sourceUrl": "https://www.mospi.gov.in/uploads/latestReleases/latest_release_1796034034695_65895831-21ce-48a0-91b9-d870b045084a_IIP_Press_Release_October_2026.pdf"
+          "publicationDate": "2026-12-28",
+          "sourceUrl": "https://www.mospi.gov.in/uploads/latestReleases/latest_release_1798453391499_cfe8e438-45f0-4f7b-8890-aa3abcfd5031_Press_Release_IIP_2022-23_Nov_2026.pdf"
+        },
+        {
+          "reportingPeriod": "2026-11",
+          "value": 1.8,
+          "indexValue": 127,
+          "unit": "percent YoY",
+          "status": "official",
+          "revisionStatus": "current-api-vintage",
+          "publicationDate": "2026-12-28",
+          "sourceUrl": "https://www.mospi.gov.in/uploads/latestReleases/latest_release_1798453391499_cfe8e438-45f0-4f7b-8890-aa3abcfd5031_Press_Release_IIP_2022-23_Nov_2026.pdf"
         }
       ],
       "lastKnownGood": {
-        "reportingPeriod": "2026-10",
-        "verifiedAt": "2026-12-16T00:17:28.297Z",
-        "sourceUrl": "https://www.mospi.gov.in/uploads/latestReleases/latest_release_1796034034695_65895831-21ce-48a0-91b9-d870b045084a_IIP_Press_Release_October_2026.pdf"
+        "reportingPeriod": "2026-11",
+        "verifiedAt": "2026-12-29T12:25:24.954Z",
+        "sourceUrl": "https://www.mospi.gov.in/uploads/latestReleases/latest_release_1798453391499_cfe8e438-45f0-4f7b-8890-aa3abcfd5031_Press_Release_IIP_2022-23_Nov_2026.pdf"
       }
     },
     "unionCapitalExpenditure": {
@@ -430,8 +430,8 @@
       "observationStatus": "unaudited-provisional-actual",
       "revisionStatus": "unaudited-provisional-actual",
       "publicationDate": "2026-11-30",
-      "fetchedAt": "2026-12-16T00:17:28.297Z",
-      "verifiedAt": "2026-12-16T00:17:28.297Z",
+      "fetchedAt": "2026-12-29T12:25:24.954Z",
+      "verifiedAt": "2026-12-29T12:25:24.954Z",
       "dataStatus": "current",
       "statusDisclosure": null,
       "sourceName": "Controller General of Accounts — Union Government Accounts at a Glance",
@@ -449,7 +449,7 @@
       ],
       "lastKnownGood": {
         "reportingPeriod": "Apr–Oct FY2026-27",
-        "verifiedAt": "2026-12-16T00:17:28.297Z",
+        "verifiedAt": "2026-12-29T12:25:24.954Z",
         "sourceUrl": "https://cga.nic.in/writereaddata/MonthAccount/102026/DATA2627.htm"
       }
     }
