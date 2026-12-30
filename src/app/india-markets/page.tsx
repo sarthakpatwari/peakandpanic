@@ -7,7 +7,7 @@ export default function IndiaMarketsPage() {
   return <div className="page india-markets-page"><Header /><main>
     <section className="intro" aria-labelledby="page-title"><div className="wrap"><div className="intro-inner">
       <div className="intro-copy"><p className="eyebrow">India Markets</p><h1 id="page-title">India markets, beyond the headline.</h1><p>Major indices, volatility and the forces shaping India’s market direction.</p></div>
-      <figure className="intro-art"><img src="/images/pp-indian-markets-glacier.webp" width={1536} height={1024} alt="Glacier glass illustration of India with an abstract market line and chart bars" /><figcaption className="art-label">Illustrative artwork</figcaption></figure>
+      <figure className="intro-art"><img src="/images/indian-city-banknote-cutout.png" width={1484} height={1060} style={{ aspectRatio: "3 / 2", objectFit: "contain" }} alt="Illustration of an Indian city skyline rising from an Indian banknote" /></figure>
     </div></div></section>
     <section className="market-shell snapshot" aria-labelledby="snapshot-title"><div className="wrap">
       <div className="section-heading"><h2 id="snapshot-title">Market snapshot</h2><p>Major Indian indices and volatility, using the latest validated provider response.</p></div>
