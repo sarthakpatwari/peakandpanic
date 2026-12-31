@@ -29,15 +29,15 @@
       "updatedAt": "2026-11-30"
     },
     "fiscal": {
-      "value": "₹9.54 lakh crore",
+      "value": "₹10.71 lakh crore",
       "lines": [
         "Fiscal deficit",
-        "56.3% of Budget Estimate",
-        "Apr–Oct FY2026-27",
+        "63.2% of Budget Estimate",
+        "Apr–Nov FY2026-27",
         "Provisional actual"
       ],
       "source": "Controller General of Accounts",
-      "updatedAt": "2026-11-30",
+      "updatedAt": "2026-12-31",
       "status": "available"
     }
   }
