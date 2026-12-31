@@ -1314,6 +1314,7 @@ h1, h2, h3 {
 
 .home-page #offerings {
   scroll-margin-top: 86px;
+  margin-top: clamp(24px, 3vw, 40px);
 }
 
 .nav__logo {
@@ -1708,10 +1709,10 @@ canvas#particles {
   position: relative;
   z-index: 1;
   display: grid;
-  grid-template-areas: 'map' 'note' 'status';
+  grid-template-areas: 'map';
   grid-template-columns: minmax(0, 1fr);
-  gap: 12px;
-  padding-bottom: clamp(16px, calc(24 * var(--u)), 32px);
+  gap: 0;
+  padding-bottom: clamp(12px, 1.5vw, 20px);
 }
 
 .map-scroll {
@@ -1886,26 +1887,7 @@ canvas#particles {
   color: var(--muted);
 }
 
-.market-status-bar {
-  grid-area: status;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin-inline: var(--gutter);
-  padding: 6px 10px;
-  border: 1px solid var(--border);
-  background: rgba(225,241,250, 0.94);
-  color: var(--muted);
-  font-size: 12px;
-}
-.demo-notice { grid-area: note; margin: 0 var(--gutter); padding: 8px 12px; border: 1px solid var(--accent); color: var(--highlight); background: #eff7fc; font-size: 14px; font-weight: 700; }
-
-.status-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--accent);
-}
+.demo-notice { margin: 12px var(--gutter) 0; padding: 8px 12px; border: 1px solid var(--accent); color: var(--highlight); background: #eff7fc; font-size: 14px; font-weight: 700; }
 
 /* ================= Offerings ================= */
 .section-title {
@@ -3485,7 +3467,7 @@ a.intel-card:focus-visible {
 }
 
 @media (max-width: 700px) {
-  .hero-image { grid-template-areas: "map" "nodes" "note" "status"; }
+  .hero-image { grid-template-areas: "map" "nodes"; row-gap: 12px; }
   .map-scroll { overflow: hidden; }
   .market-nodes-container {
     grid-area: nodes;

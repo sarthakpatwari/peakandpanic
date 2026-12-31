@@ -65,7 +65,6 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
 .m-session { color: #48677c; }
 .m-chg.pos { color: #076b70; }
 .m-chg.neg { color: #aa4054; }
-.market-status-bar { color: #264c66; background: rgba(181,228,248,.40); border-color: #abd9ed; }
 .offer { background: linear-gradient(145deg, rgba(255,255,255,.82), rgba(229,244,254,.70)); box-shadow: var(--shadow); border-color: #c0dae9; }
 .offer__img, .offer__link { background: #eaf5fc; border-color: #bad9e9; }
 .offer img { aspect-ratio: 3 / 2; object-fit: cover; }
