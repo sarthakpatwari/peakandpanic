@@ -73,3 +73,23 @@ test('commodity provider failures expose only safe reason categories', async () 
     globalThis.fetch = originalFetch;
   }
 });
+
+test('commodity quote falls back to the second Yahoo host without changing other symbols', async () => {
+  const originalFetch = globalThis.fetch;
+  const hosts = [];
+  globalThis.fetch = async url => {
+    const parsed = new URL(url);
+    hosts.push(parsed.host);
+    if (parsed.searchParams.get('symbols') !== SYMBOLS.gold || parsed.host === 'query2.finance.yahoo.com')
+      return { ok: false, status: 503 };
+    return { ok: true, json: async () => fixture(SYMBOLS.gold) };
+  };
+  try {
+    const { data } = await collectQuotes();
+    assert.equal(data.gold?.price, 110);
+    assert.ok(hosts.includes('query2.finance.yahoo.com'));
+    assert.ok(hosts.includes('query1.finance.yahoo.com'));
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
+});

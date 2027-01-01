@@ -68,15 +68,21 @@ export function parseQuote(payload: unknown, symbol: string): Quote {
 }
 
 async function getQuote(symbol: string): Promise<Quote> {
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 8_000);
-  try {
-    const url = `https://query1.finance.yahoo.com/v7/finance/spark?symbols=${encodeURIComponent(symbol)}&range=1d&interval=5m`;
-    const response = await fetch(url, { headers: { "User-Agent": "Mozilla/5.0" }, signal: controller.signal, cache: "no-store" });
-    if (!response.ok) throw new Error(symbol === SYMBOLS.gold || symbol === SYMBOLS.brent
-      ? `Quote provider HTTP ${response.status}` : "Quote provider request failed");
-    return parseQuote(await response.json(), symbol);
-  } finally { clearTimeout(timer); }
+  const commodity = symbol === SYMBOLS.gold || symbol === SYMBOLS.brent;
+  const hosts = commodity ? ["query2.finance.yahoo.com", "query1.finance.yahoo.com"] : ["query1.finance.yahoo.com"];
+  let lastError: unknown;
+  for (const host of hosts) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), commodity ? 4_000 : 8_000);
+    try {
+      const url = `https://${host}/v7/finance/spark?symbols=${encodeURIComponent(symbol)}&range=1d&interval=5m`;
+      const response = await fetch(url, { headers: { "User-Agent": "Mozilla/5.0" }, signal: controller.signal, cache: "no-store" });
+      if (!response.ok) throw new Error(commodity ? `Quote provider HTTP ${response.status}` : "Quote provider request failed");
+      return parseQuote(await response.json(), symbol);
+    } catch (error) { lastError = error; }
+    finally { clearTimeout(timer); }
+  }
+  throw lastError;
 }
 
 export async function collectQuotes() {
@@ -92,7 +98,9 @@ export async function collectQuotes() {
       const reason = result.reason;
       const safeCommodityError = (key === "gold" || key === "brent") && reason instanceof Error &&
         (/^(Provider (commodity fields are invalid|quote fields are invalid|quote response is incomplete|previous close is invalid|daily-change fields are inconsistent)|Quote provider HTTP \d{3})$/.test(reason.message)
-          ? reason.message : reason.name === "AbortError" ? "Provider request timed out" : null);
+          ? reason.message : reason.name === "AbortError" ? "Provider request timed out"
+            : reason instanceof TypeError ? "Provider network request failed"
+            : reason instanceof SyntaxError ? "Provider response is not JSON" : null);
       providerErrors[key] = safeCommodityError || "Provider quote unavailable";
     }
   });
