@@ -73,7 +73,8 @@ async function getQuote(symbol: string): Promise<Quote> {
   try {
     const url = `https://query1.finance.yahoo.com/v7/finance/spark?symbols=${encodeURIComponent(symbol)}&range=1d&interval=5m`;
     const response = await fetch(url, { headers: { "User-Agent": "Mozilla/5.0" }, signal: controller.signal, cache: "no-store" });
-    if (!response.ok) throw new Error("Quote provider request failed");
+    if (!response.ok) throw new Error(symbol === SYMBOLS.gold || symbol === SYMBOLS.brent
+      ? `Quote provider HTTP ${response.status}` : "Quote provider request failed");
     return parseQuote(await response.json(), symbol);
   } finally { clearTimeout(timer); }
 }
@@ -86,7 +87,14 @@ export async function collectQuotes() {
   settled.forEach((result, index) => {
     const key = entries[index][0];
     if (result.status === "fulfilled") data[key] = result.value;
-    else { data[key] = null; providerErrors[key] = "Provider quote unavailable"; }
+    else {
+      data[key] = null;
+      const reason = result.reason;
+      const safeCommodityError = (key === "gold" || key === "brent") && reason instanceof Error &&
+        (/^(Provider (commodity fields are invalid|quote fields are invalid|quote response is incomplete|previous close is invalid|daily-change fields are inconsistent)|Quote provider HTTP \d{3})$/.test(reason.message)
+          ? reason.message : reason.name === "AbortError" ? "Provider request timed out" : null);
+      providerErrors[key] = safeCommodityError || "Provider quote unavailable";
+    }
   });
   return { data, providerErrors };
 }

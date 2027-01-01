@@ -53,3 +53,23 @@ test('API collector returns valid futures and leaves failed instruments unavaila
     globalThis.fetch = originalFetch;
   }
 });
+
+test('commodity provider failures expose only safe reason categories', async () => {
+  const originalFetch = globalThis.fetch;
+  globalThis.fetch = async url => {
+    const symbol = new URL(url).searchParams.get('symbols');
+    if (symbol === SYMBOLS.gold) return { ok: false, status: 429 };
+    if (symbol === SYMBOLS.brent) return { ok: true, json: async () => fixture(symbol, { previousClose: null }) };
+    return { ok: false, status: 503 };
+  };
+  try {
+    const { data, providerErrors } = await collectQuotes();
+    assert.equal(data.gold, null);
+    assert.equal(data.brent, null);
+    assert.equal(providerErrors.gold, 'Quote provider HTTP 429');
+    assert.equal(providerErrors.brent, 'Provider commodity fields are invalid');
+    assert.equal(providerErrors.nasdaq, 'Provider quote unavailable');
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
+});
