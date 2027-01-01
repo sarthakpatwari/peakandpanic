@@ -10,7 +10,7 @@ export default function IndiaMarketsPage() {
       <figure className="intro-art"><img src="/images/indian-city-banknote-cutout.png" width={1484} height={1060} style={{ aspectRatio: "3 / 2", objectFit: "contain" }} alt="Illustration of an Indian city skyline rising from an Indian banknote" /></figure>
     </div></div></section>
     <section className="market-shell snapshot" aria-labelledby="snapshot-title"><div className="wrap">
-      <div className="section-heading"><h2 id="snapshot-title">Market snapshot</h2><p>Major Indian indices and volatility, using the latest validated provider response.</p></div>
+      <div className="section-heading"><h2 id="snapshot-title">Market snapshot</h2><p>Major Indian indices and volatility, with observation times and availability shown for each quote.</p></div>
       <IndiaMarketGrid />
     </div></section>
     <section className="intelligence" aria-labelledby="intel-title"><div className="wrap"><div className="section-heading"><h2 id="intel-title">Macro-Market Intelligence</h2><p>Move from the daily market print to the forces shaping India’s economy and capital markets.</p></div><div className="intel-grid">

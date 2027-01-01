@@ -200,6 +200,7 @@
 
 /* Equal side tracks keep the artwork at the capsule's geometric center. */
 .nav__links { display: flex; align-items: center; justify-self: start; min-width: 0; gap: 2px; }
+.nav__mobile { display: none; }
 .nav.nav .nav__logo { grid-column: 2; grid-row: 1; justify-self: center; }
 .nav.nav .nav__sign-in-slot { grid-column: 3; grid-row: 1; }
 @media (max-width: 1000px) {
@@ -209,18 +210,20 @@
 }
 @media (max-width: 700px) {
   .nav.nav { gap: 5px; padding-inline: 8px; }
-  .nav__item { padding-inline: 7px; font-size: 12px; }
+  .nav__lighting, .nav__links { display: none; }
+  .nav__mobile { display: block; position: relative; z-index: 3; grid-column: 1; grid-row: 1; justify-self: start; }
+  .nav__mobile summary { display: grid; place-items: center; min-width: 48px; min-height: 44px; padding: 0 10px; border: 1px solid rgba(163,233,253,.5); border-radius: 22px; color: #e7f6ff; font: 600 14px/1.2 var(--font-site); cursor: pointer; list-style: none; }
+  .nav__mobile summary::-webkit-details-marker { display: none; }
+  .nav__mobile[open] summary { background: rgba(163,233,253,.22); }
+  .nav__mobile-links { position: absolute; top: calc(100% + 10px); left: 0; display: grid; min-width: 190px; padding: 8px; border: 1px solid rgba(163,233,253,.5); border-radius: 16px; background: #102b40; box-shadow: 0 12px 36px rgba(18,69,103,.24); }
+  .nav__mobile-links a { display: flex; align-items: center; min-height: 44px; padding: 8px 12px; border-radius: 10px; color: #e7f6ff; font: 600 14px/1.3 var(--font-site); text-decoration: none; }
+  .nav__mobile-links a:hover, .nav__mobile-links a:focus-visible { background: rgba(163,233,253,.2); }
   .nav.nav .nav__logo { --logo-art-width: 100px; width: 106px; }
 }
 @media (max-width: 480px) {
   .nav.nav { gap: 3px; padding-inline: 5px; }
   .nav.nav .nav__logo { --logo-art-width: 76px; width: 80px; }
-  .nav__links { width: 100%; }
-  .nav__item { padding-inline: 4px; font-size: 12px; white-space: normal; text-align: center; line-height: 1.25; }
-  .nav__item:first-child { flex: 1; }
-  .nav__item:last-child { flex: 1.35; }
 }
 @media (max-width: 370px) {
   .nav.nav .nav__logo { --logo-art-width: 60px; width: 64px; }
-  .nav__item { font-size: 11px; padding-inline: 3px; }
 }

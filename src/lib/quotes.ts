@@ -56,15 +56,18 @@ export function parseQuote(payload: unknown, symbol: string): Quote {
 
   const closes = Array.isArray(quote.close) ? quote.close : [];
   const timestamps = Array.isArray(response.timestamp) ? response.timestamp : [];
-  const points: Array<{ close: number; time: number }> = [];
+  const points: Array<{ close: number | null; time: number } | null> = [];
   for (let index = 0; index < Math.min(closes.length, timestamps.length); index += 1) {
-    if (finite(closes[index]) && finite(timestamps[index])) points.push({ close: closes[index] as number, time: timestamps[index] as number });
+    points.push(finite(timestamps[index]) ? { close: finite(closes[index]) ? closes[index] as number : null, time: timestamps[index] as number } : null);
   }
   const zone = typeof meta.exchangeTimezoneName === "string" ? meta.exchangeTimezoneName : "UTC";
   const quoteDate = sessionDate(time as number, zone);
-  const chartDate = points.length ? sessionDate(points.at(-1)!.time, zone) : null;
+  const first = points.findIndex((point) => point?.close !== null && point?.close !== undefined);
+  const last = points.findLastIndex((point) => point?.close !== null && point?.close !== undefined);
+  const chartDate = last >= 0 ? sessionDate(points[last]!.time, zone) : null;
+  const hasInternalGap = first >= 0 && points.slice(first, last + 1).some((point) => point?.close === null || point === null);
   return { price: price as number, previousClose, change: change as number, pct, time: time as number,
-    series: quoteDate && chartDate === quoteDate ? points.map((point) => point.close) : [] };
+    series: quoteDate && chartDate === quoteDate && !hasInternalGap ? points.slice(first, last + 1).map((point) => point!.close as number) : [] };
 }
 
 async function getQuote(symbol: string): Promise<Quote> {

@@ -1,9 +1,10 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import { getSessionState } from "@/lib/market-calendar";
 import type { Quote } from "@/lib/quotes";
 import { displayTimestamp } from "@/lib/display-date";
+import { quotePresentation } from "@/lib/quote-presentation";
 
 const MARKETS = [
   { id: "nifty50", name: "NIFTY 50", venue: "NSE · Index" },
@@ -31,7 +32,8 @@ export default function IndiaMarketGrid() {
   const [quotes, setQuotes] = useState<QuoteMap>({});
   const [stale, setStale] = useState<Record<string, boolean>>({});
   const [loading, setLoading] = useState(true);
-  const session = useMemo(() => getSessionState("IN"), []);
+  const [session, setSession] = useState<ReturnType<typeof getSessionState>>({ state: "unknown", reason: "initializing" });
+  const [now, setNow] = useState(0);
 
   useEffect(() => {
     let active = true;
@@ -55,32 +57,37 @@ export default function IndiaMarketGrid() {
       } catch {
         for (const market of MARKETS) { next[market.id] = savedQuote(market.id); nextStale[market.id] = Boolean(next[market.id]); }
       } finally {
-        if (active) { setQuotes(next); setStale(nextStale); setLoading(false); }
+        if (active) { setQuotes(next); setStale(nextStale); setSession(getSessionState("IN")); setNow(Date.now()); setLoading(false); }
       }
     }
     load(); const timer = window.setInterval(load, 30_000);
     return () => { active = false; window.clearInterval(timer); };
   }, []);
 
-  const available = MARKETS.filter((market) => validQuote(quotes[market.id])).length;
+  const available = MARKETS.filter((market) => {
+    const quote = quotes[market.id];
+    return validQuote(quote) && quotePresentation(quote.time, now, session.state, stale[market.id]).current;
+  }).length;
+  const lastAvailable = MARKETS.filter((market) => validQuote(quotes[market.id])).length;
   return <>
     <section className="state-strip" aria-label="Market and quote status">
       <div className="state-item"><span className="state-label">NSE session</span><span className="state-value">{session.state === "open" ? "Market open" : session.state === "closed" ? "Market closed" : "Status unknown"}</span></div>
-      <div className="state-item"><span className="state-label">Price status</span><span className="state-value">{loading ? "Loading verified quotes" : available ? `${available} of 4 available` : "Market data unavailable"}</span></div>
+      <div className="state-item"><span className="state-label">Price status</span><span className="state-value">{loading ? "Loading quotes" : available ? `${available} of 4 recent` : lastAvailable ? "Last available quotes only" : "Market data unavailable"}</span></div>
       <div className="state-item"><span className="state-label">Refresh</span><span className="state-value">Every 30 seconds</span></div>
     </section>
     <div className="market-grid market-grid--balanced">
       {MARKETS.map((market) => {
         const quote = quotes[market.id];
         const isValid = validQuote(quote);
+        const presentation = isValid ? quotePresentation(quote.time, now, session.state, stale[market.id]) : null;
         const direction: Direction = !isValid ? "unavailable" : quote.change > 0 ? "positive" : quote.change < 0 ? "negative" : "neutral";
         const sign = direction === "positive" ? "+" : "";
-        return <article className={`market-card market-card--equal market-card--${direction}`} key={market.id} aria-label={`${market.name}: ${isValid ? `${quote.price}, ${quote.pct}%` : "market data unavailable"}`}>
+        return <article className={`market-card market-card--equal market-card--${direction}`} key={market.id} aria-label={`${market.name}: ${isValid ? `${quote.price}, ${quote.pct}%. ${presentation!.label}. As of ${displayTimestamp(quote.time * 1000)}` : "market data unavailable"}`}>
           <div className="market-head"><span className="market-name">{market.name}</span><span className="card-session">{market.venue}</span></div>
           <div className="market-price">{isValid ? quote.price.toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : "Price unavailable"}</div>
           <div className="change-row">{isValid ? <><span className={`market-change ${direction}`}>{sign}{quote.change.toFixed(2)}</span><span className={`market-change ${direction}`}>({sign}{quote.pct.toFixed(2)}%)</span></> : <span className="market-change">Market data unavailable</span>}</div>
           <div className="chart"><Sparkline values={isValid ? quote.series : []} /></div>
-          <div className="market-meta"><time className="market-time" dateTime={isValid ? new Date(quote.time * 1000).toISOString() : undefined}>{isValid ? displayTimestamp(quote.time * 1000, "Timestamp unavailable") : "Timestamp unavailable"}</time><span className="quote-badge">{stale[market.id] ? "Stale · last available" : isValid ? "Latest provider quote" : "Unavailable"}</span></div>
+          <div className="market-meta"><time className="market-time" dateTime={isValid ? new Date(quote.time * 1000).toISOString() : undefined}>{isValid ? `As of ${displayTimestamp(quote.time * 1000, "Timestamp unavailable")}` : "Timestamp unavailable"}</time><span className="quote-badge">{presentation?.label ?? "Unavailable"}</span></div>
         </article>;
       })}
     </div>

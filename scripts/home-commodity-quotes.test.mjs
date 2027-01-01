@@ -2,6 +2,8 @@
 import assert from 'node:assert/strict';
 
 const { parseQuote, collectQuotes, SYMBOLS } = await import('../src/lib/quotes.ts');
+const { quotePresentation } = await import('../src/lib/quote-presentation.ts');
+const { observedSegments } = await import('../src/lib/chart-segments.ts');
 
 function fixture(symbol, overrides = {}) {
   return { spark: { result: [{ symbol, response: [{
@@ -31,6 +33,32 @@ for (const symbol of [SYMBOLS.gold, SYMBOLS.brent]) {
 
 test('index quotes still require provider full-day fields', () => {
   assert.throws(() => parseQuote(fixture(SYMBOLS.nasdaq), SYMBOLS.nasdaq));
+});
+
+test('quote presentation marks saved, old, closed-session and future quotes as last available', () => {
+  const now = 1_700_000_000_000;
+  const time = now / 1000 - 60;
+  assert.equal(quotePresentation(time, now, 'open').current, true);
+  assert.equal(quotePresentation(time, now, 'open', true).current, false);
+  assert.equal(quotePresentation(time, now, 'closed').current, false);
+  assert.equal(quotePresentation(time - 600, now, 'open').current, false);
+  assert.equal(quotePresentation(time + 180, now, 'open').current, false);
+});
+
+test('missing chart observations do not turn into an invented line segment', () => {
+  const points = [1, 2, null, 4, 5].map((value, index) => ({ label: String(index), value }));
+  assert.deepEqual(observedSegments(points).map((segment) => segment.map((point) => point.index)), [[0, 1], [3, 4]]);
+  assert.deepEqual(observedSegments([{ label: 'a', value: 1, kind: 'actual' }, { label: 'b', value: 2, kind: 'projection' }]).map((segment) => segment.length), [1, 1]);
+});
+
+test('provider chart with an internal missing observation is withheld while the quote remains available', () => {
+  const symbol = SYMBOLS.gold;
+  const sample = fixture(symbol);
+  const response = sample.spark.result[0].response[0];
+  response.timestamp = [1_700_000_000, 1_700_000_300, 1_700_000_600];
+  response.indicators.quote[0].close = [108, null, 110];
+  const quote = parseQuote(sample, symbol);
+  assert.deepEqual(quote.series, []);
 });
 
 test('API collector returns valid futures and leaves failed instruments unavailable', async () => {

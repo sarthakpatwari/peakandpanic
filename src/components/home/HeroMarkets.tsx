@@ -2,6 +2,8 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { getSessionState } from "@/lib/market-calendar";
+import { displayTimestamp } from "@/lib/display-date";
+import { quotePresentation } from "@/lib/quote-presentation";
 import "./MarketQuoteLight.css";
 
 interface HeroQuote { price: number; pct: number; time: number }
@@ -17,7 +19,7 @@ const nodes = [
 ] as const;
 const valid = (value: unknown): value is HeroQuote => { const q = value as HeroQuote; return Boolean(q) && [q.price, q.pct, q.time].every(Number.isFinite); };
 
-function EquityCard({ id, name, exchange, quote, primary = false, demo = false }: { id: string; name: string; exchange: "US" | "IN"; quote?: HeroQuote; primary?: boolean; demo?: boolean }) {
+function EquityCard({ id, name, exchange, quote, now, hasLoaded, primary = false, demo = false }: { id: string; name: string; exchange: "US" | "IN"; quote?: HeroQuote; now: number; hasLoaded: boolean; primary?: boolean; demo?: boolean }) {
   const [calculated, setCalculated] = useState<ReturnType<typeof getSessionState>>({ state: "unknown", reason: "initializing" });
   useEffect(() => {
     const refresh = () => setCalculated(getSessionState(exchange));
@@ -29,20 +31,26 @@ function EquityCard({ id, name, exchange, quote, primary = false, demo = false }
       document.removeEventListener("visibilitychange", refresh);
     };
   }, [exchange]);
-  const session = demo ? { state: DEMO_SESSIONS[id], reason: "simulated" } : calculated; const positive = quote ? quote.pct >= 0 : false;
-  const body = <><div className="m-header"><span className="m-name">{name}</span></div><div className="m-session"><span className="m-dot" aria-hidden="true" /><span>{session.state === "open" ? "Market open" : session.state === "closed" ? "Market closed" : "Status unknown"}</span></div><div className="m-body"><span className="m-price">{quote ? quote.price.toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : "—"}</span>{quote && <span className={`m-chg ${positive ? "pos" : "neg"}`}>{positive ? "+" : ""}{quote.pct.toFixed(2)}%</span>}</div></>;
-  return primary ? <Link href="/india-markets" className="m-node m-node--primary" data-session={session.state} data-state={quote ? "quote" : "unavailable"} aria-label={`${name}, ${quote ? `${quote.price}, ${quote.pct}%` : "market data unavailable"}`}>{body}</Link> : <div className="m-node" data-session={session.state} data-state={quote ? "quote" : "unavailable"}>{body}</div>;
+  const session = demo ? { state: DEMO_SESSIONS[id], reason: "simulated" } : calculated;
+  const positive = quote ? quote.pct >= 0 : false;
+  const presentation = quote && !demo ? quotePresentation(quote.time, now, session.state) : null;
+  const body = <><div className="m-header"><span className="m-name">{name}</span></div><div className="m-session"><span className="m-dot" aria-hidden="true" /><span>{session.state === "open" ? "Market open" : session.state === "closed" ? "Market closed" : "Status unknown"}</span></div><div className="m-body"><span className="m-price">{quote ? quote.price.toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : "—"}</span>{quote && <span className={`m-chg ${positive ? "pos" : "neg"}`}>{positive ? "+" : ""}{quote.pct.toFixed(2)}%</span>}</div>{quote && !demo ? <time className="m-quote-time" dateTime={new Date(quote.time * 1000).toISOString()}>{presentation!.label} · {displayTimestamp(quote.time * 1000)}</time> : !quote && !demo && <span className="m-quote-time">{hasLoaded ? "Data unavailable" : "Loading quotes"}</span>}</>;
+  return primary ? <Link href="/india-markets" className="m-node m-node--primary" data-session={session.state} data-state={quote ? "quote" : "unavailable"} aria-label={`${name}, ${quote ? `${quote.price}, ${quote.pct}%. ${presentation?.label ?? "Demo quote"}. ${demo ? "Simulated" : `As of ${displayTimestamp(quote.time * 1000)}`}` : "market data unavailable"}`}>{body}</Link> : <div className="m-node" data-session={session.state} data-state={quote ? "quote" : "unavailable"}>{body}</div>;
 }
 
 export default function HeroMarkets({ demo = false }: { demo?: boolean }) {
   const [quotes, setQuotes] = useState<Record<string, HeroQuote>>(demo ? DEMO_QUOTES : {});
   const [hasLoaded, setHasLoaded] = useState(demo);
-  useEffect(() => { let active = true; if (demo) return () => { active = false; }; async function load() { try { const response = await fetch("/api/quotes", { cache: "no-store" }); if (!response.ok) return; const payload = await response.json(); const next: Record<string, HeroQuote> = {}; for (const [key, value] of Object.entries(payload.data || {})) if (valid(value)) next[key] = value; if (active) setQuotes((current) => ({ ...current, ...next })); } catch {} finally { if (active) setHasLoaded(true); } } load(); const timer = window.setInterval(load, 30_000); return () => { active = false; window.clearInterval(timer); }; }, [demo]);
+  const [now, setNow] = useState(0);
+  useEffect(() => { let active = true; if (demo) return () => { active = false; }; async function load() { try { const response = await fetch("/api/quotes", { cache: "no-store" }); if (!response.ok) throw new Error("quotes unavailable"); const payload = await response.json(); const next: Record<string, HeroQuote> = {}; for (const [key, value] of Object.entries(payload.data || {})) if (valid(value)) next[key] = value; if (active) setQuotes(next); } catch { if (active) setQuotes({}); } finally { if (active) { setNow(Date.now()); setHasLoaded(true); } } } load(); const timer = window.setInterval(load, 30_000); return () => { active = false; window.clearInterval(timer); }; }, [demo]);
   return <div className="hero-image" id="hero-map-viewport"><div className="map-scroll"><div className="hero-map-stage"><img className="hero-base-bg" width={1774} height={887} src="/images/pp-world-map-navy-outlines.png" alt="Frosted world map with slate-blue coastlines" /></div></div>
     <div className="market-nodes-container" role="region" aria-label="Market snapshots">
-      <div className="m-group m-location--us">{nodes.slice(0, 2).map((node) => <EquityCard key={node.id} {...node} quote={quotes[node.id]} demo={demo} />)}</div>
-      <div className="m-location--india"><EquityCard {...nodes[2]} quote={quotes.nifty50} primary demo={demo} /></div>
-      <section className="m-benchmarks" style={{ bottom: "5%", left: "38%" }}><div className="m-panel-header"><h2 className="m-panel-title">COMMODITY BENCHMARKS</h2></div>{[{ id: "gold", name: "Gold futures" }, { id: "brent", name: "Brent futures" }].map((item) => { const quote = quotes[item.id]; const positive = quote ? quote.pct >= 0 : false; return <div className="m-benchmark-row" key={item.id}><div className="m-header"><span className="m-dot" aria-hidden="true" /><span className="m-name">{item.name}</span></div><div className="m-body"><span className="m-price">{quote ? `$${quote.price.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}` : hasLoaded ? "Data unavailable" : "Loading…"}</span>{quote && <span className={`m-chg ${positive ? "pos" : "neg"}`}>{positive ? "+" : ""}{quote.pct.toFixed(2)}%</span>}</div></div>; })}</section>
+      <div className="m-group m-location--us">{nodes.slice(0, 2).map((node) => <EquityCard key={node.id} {...node} quote={quotes[node.id]} now={now} hasLoaded={hasLoaded} demo={demo} />)}</div>
+      <div className="m-location--india"><EquityCard {...nodes[2]} quote={quotes.nifty50} now={now} hasLoaded={hasLoaded} primary demo={demo} /></div>
+      <section className="m-benchmarks" style={{ bottom: "5%", left: "38%" }}><div className="m-panel-header"><h2 className="m-panel-title">COMMODITY BENCHMARKS</h2></div>{[{ id: "gold", name: "Gold futures" }, { id: "brent", name: "Brent futures" }].map((item) => {
+        const quote = quotes[item.id]; const positive = quote ? quote.pct >= 0 : false;
+        return <div className="m-benchmark-row" key={item.id}><div className="m-header"><span className="m-dot" aria-hidden="true" /><span className="m-name">{item.name}</span></div><div className="m-body"><span className="m-price">{quote ? `$${quote.price.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}` : hasLoaded ? "Data unavailable" : "Loading…"}</span>{quote && <span className={`m-chg ${positive ? "pos" : "neg"}`}>{positive ? "+" : ""}{quote.pct.toFixed(2)}%</span>}</div>{quote && !demo && <time className="m-quote-time" dateTime={new Date(quote.time * 1000).toISOString()}>{quotePresentation(quote.time, now).label} · {displayTimestamp(quote.time * 1000)}</time>}</div>;
+      })}</section>
     </div>{demo && <p className="demo-notice">Demo — sample data. All session states are simulated.</p>}
   </div>;
 }

@@ -12,8 +12,18 @@ import "./spotlight/spotlight.css";
 export default function Header({ signInButton = <SignInButton /> }: { signInButton?: ReactNode }) {
   const pathname = usePathname();
   const headerRef = useRef<HTMLElement>(null);
+  const mobileMenuRef = useRef<HTMLDetailsElement>(null);
   useEffect(() => {
-    if (headerRef.current) return mountSpotlightTabs(headerRef.current);
+    const media = window.matchMedia("(min-width: 701px)");
+    let unmountSpotlight: (() => void) | undefined;
+    const sync = () => {
+      unmountSpotlight?.();
+      unmountSpotlight = media.matches && headerRef.current ? mountSpotlightTabs(headerRef.current) : undefined;
+      if (media.matches && mobileMenuRef.current) mobileMenuRef.current.open = false;
+    };
+    sync();
+    media.addEventListener("change", sync);
+    return () => { media.removeEventListener("change", sync); unmountSpotlight?.(); };
   }, [pathname]);
   const handleOfferingsClick = (event: React.MouseEvent<HTMLAnchorElement>) => {
     if (pathname !== "/") return;
@@ -43,6 +53,13 @@ export default function Header({ signInButton = <SignInButton /> }: { signInButt
           Our Offerings
         </Link>
       </nav>
+      <details className="nav__mobile" ref={mobileMenuRef} onKeyDown={(event) => { if (event.key === "Escape") { event.currentTarget.open = false; event.currentTarget.querySelector("summary")?.focus(); } }}>
+        <summary aria-label="Navigation menu">Menu</summary>
+        <nav className="nav__mobile-links" aria-label="Mobile primary navigation">
+          <Link href="/#about" onClick={() => { if (mobileMenuRef.current) mobileMenuRef.current.open = false; }}>About Us</Link>
+          <Link href="/#offerings" onClick={(event) => { handleOfferingsClick(event); if (mobileMenuRef.current) mobileMenuRef.current.open = false; }}>Our Offerings</Link>
+        </nav>
+      </details>
       <Link href="/" className="nav__logo" aria-label="Peak and Panic home">
         <img src="/images/04-horizontal-glacier.png" width="2172" height="724" alt="Peak and Panic" />
       </Link>

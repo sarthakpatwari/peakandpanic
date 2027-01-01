@@ -7,7 +7,7 @@ const offerings = [
 ];
 
 export default function Offerings() {
-  return <><h2 className="section-title" id="offerings">Four ways to understand Markets</h2><p className="offerings-caption">Section artwork is illustrative and does not show live market data.</p>
+  return <><h2 className="section-title" id="offerings">{offerings.length === 3 ? "Three" : offerings.length} ways to understand Markets</h2><p className="offerings-caption">Section artwork is illustrative and does not show live market data.</p>
     {offerings.map((item, index) => <section key={item.title} className={`offer ${index === 1 ? "offer--2" : `offer--${index + 1}`}`}>
       {item.available && item.href
         ? <Link href={item.href} className="offer__link" aria-label={item.title}><img src={item.image} alt={item.alt} className={index === 1 ? "offer__india-image" : undefined} loading={index === 1 ? "lazy" : undefined} decoding={index === 1 ? "async" : undefined} /></Link>
