@@ -33,9 +33,21 @@ export function parseQuote(payload: unknown, symbol: string): Quote {
   if (!meta || !quote) throw new Error("Provider quote response is incomplete");
 
   const price = meta.regularMarketPrice;
-  const change = meta.fulldayChange;
-  const providerPct = meta.fulldayChangePercent;
+  const commodity = symbol === SYMBOLS.gold || symbol === SYMBOLS.brent;
+  const hasProviderChange = finite(meta.fulldayChange) && finite(meta.fulldayChangePercent);
+  const missingProviderChange = meta.fulldayChange === undefined && meta.fulldayChangePercent === undefined;
+  const previousCloseField = meta.previousClose;
+  const change = commodity && missingProviderChange && finite(previousCloseField) && finite(price)
+    ? price - previousCloseField : meta.fulldayChange;
+  const providerPct = commodity && missingProviderChange && finite(previousCloseField) && previousCloseField > 0 && finite(change)
+    ? change / previousCloseField * 100 : meta.fulldayChangePercent;
   const time = meta.regularMarketTime;
+  if (commodity && (meta.currency !== "USD" || !finite(price) || price <= 0 ||
+      !finite(previousCloseField) || previousCloseField <= 0 ||
+      (!hasProviderChange && !missingProviderChange) ||
+      (hasProviderChange && Math.abs(price - (meta.fulldayChange as number) - previousCloseField) > 0.02))) {
+    throw new Error("Provider commodity fields are invalid");
+  }
   if (![price, change, providerPct, time].every(finite)) throw new Error("Provider quote fields are invalid");
   const previousClose = (price as number) - (change as number);
   if (!finite(previousClose) || previousClose <= 0) throw new Error("Provider previous close is invalid");
