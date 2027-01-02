@@ -4,6 +4,8 @@ import rbiJson from "../../../rbi-data.json";
 import LineChart from "@/components/common/LineChart";
 import ExternalLinkIcon from "@/components/common/ExternalLinkIcon";
 import { displayDate, displayTimestamp } from "@/lib/display-date";
+import Image from "next/image";
+import styles from "./RbiHero.module.css";
 
 const STANCE_NAMES: Record<string, string> = {
   hawkish: "Hawkish",
@@ -38,8 +40,18 @@ export default function RbiPolicyTrackerPage() {
       <main className="rbi-page">
         {/* Intro */}
         <section className="intro tracker-hero" aria-labelledby="page-title">
-          <div className="wrap">
-            <div className="intro__copy">
+          <div className={`wrap ${styles.layout}`}>
+            <figure className={styles.art}>
+              <Image
+                src="/images/rbi-policy-hero.png"
+                width={1672}
+                height={941}
+                sizes="(max-width: 900px) calc(100vw - 40px), (max-width: 1440px) 40vw, 500px"
+                priority
+                alt="Cyan collage of the Reserve Bank of India building, rupee notes, its emblem and an Indian city skyline"
+              />
+            </figure>
+            <div className={`intro__copy ${styles.copy}`}>
               <span className="eyebrow">RBI Policy Tracker</span>
               <h1 id="page-title">India’s monetary-policy dashboard.</h1>
               <p>

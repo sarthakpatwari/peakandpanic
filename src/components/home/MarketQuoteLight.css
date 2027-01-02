@@ -4,9 +4,46 @@
   inherits: true;
 }
 
-.m-quote-time { display: block; color: #48677c; font-size: 12px; line-height: 1.3; overflow-wrap: anywhere; }
+.home-page .m-node { gap: 0; }
+.m-node-content { display: flex; flex-direction: column; gap: 4px; color: inherit; text-decoration: none; }
+.m-node-content .m-header { padding-right: 68px; }
+.home-page .m-node .m-price--unavailable { color: #48677c; font-size: 13px; font-weight: 500; }
+.m-quote-details { position: static; }
+.m-quote-details__trigger,
+.m-benchmark-times summary {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 5px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: #48677c;
+  cursor: pointer;
+  list-style: none;
+}
+.m-quote-details__trigger::-webkit-details-marker,
+.m-benchmark-times summary::-webkit-details-marker { display: none; }
+.m-quote-details__trigger::marker,
+.m-benchmark-times summary::marker { content: ""; }
+.m-quote-details__trigger:hover,
+.m-benchmark-times summary:hover { background: rgb(207 232 246 / .75); }
+.m-quote-details__time { display: block; margin-top: 4px; color: #48677c; font-size: 11px; line-height: 1.3; }
+.m-stale-data { display: inline-flex; align-items: center; padding: 2px 5px; border-radius: 5px; background: #e7f2f8; color: #315c73; font-size: 10px; font-weight: 700; white-space: nowrap; }
 .m-benchmark-row { flex-wrap: wrap; gap: 4px 6px; }
-.m-benchmark-row > .m-quote-time { flex: 0 0 100%; }
+.m-stale-data--commodity { margin-left: auto; }
+.home-page .m-benchmarks { gap: 0; }
+.m-benchmarks .m-panel-header { margin-bottom: 8px; padding-right: 34px; }
+.m-benchmarks .m-benchmark-row + .m-benchmark-row { margin-top: 8px; }
+.m-benchmark-times { position: static; }
+.m-benchmark-times[open] { margin-top: 8px; }
+.m-benchmark-times__content { display: flex; flex-direction: column; gap: 4px; color: #48677c; font-size: 11px; line-height: 1.3; }
+.m-benchmark-times summary { top: 1px; right: 1px; }
 
 /* The session attribute comes from the existing exchange calendar. Only an
    open session creates these decorative layers; no hover or price trigger. */
@@ -50,7 +87,7 @@
   clip-path: inset(0 round 12px);
 }
 
-.home-page .m-node[data-session="open"] > * {
+.home-page .m-node[data-session="open"] > :not(.m-quote-details) {
   position: relative;
   z-index: 1;
 }

@@ -1,0 +1,42 @@
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+  grid-template-areas: "copy art";
+  align-items: center;
+  gap: clamp(32px, 4vw, 56px);
+}
+
+.art {
+  grid-area: art;
+  min-width: 0;
+  width: 100%;
+  max-width: 500px;
+  justify-self: end;
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid rgba(56, 201, 245, 0.38);
+  border-radius: var(--radius-card);
+}
+
+.art img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.copy {
+  grid-area: copy;
+  min-width: 0;
+}
+
+@media (max-width: 900px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "art" "copy";
+    gap: clamp(24px, 4vw, 32px);
+  }
+
+  .art {
+    max-width: none;
+  }
+}
