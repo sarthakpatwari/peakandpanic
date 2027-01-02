@@ -7,7 +7,7 @@ Deployment: none
 ## Phase 1: data trust
 
 - Quote cards now show an observation timestamp and distinguish recent provider values from last available values. Saved fallback quotes are explicitly labeled and are excluded from the recent quote count.
-- The homepage clears a previous snapshot when a refresh fails or an instrument is absent. Unavailable values are visible as unavailable.
+- When a provider refresh fails or omits an instrument, the homepage retains only that instrument's last validated quote, keeps its original observation timestamp, and labels it `Stale · last validated quote`. A fresh validated response replaces the retained quote. With no validated quote available, the card shows unavailable data.
 - Provider chart series with an internal missing observation are withheld. Shared line charts keep missing slots blank and do not connect across them.
 - RBI actual and derived values use solid chart segments; RBI projections use separate dashed segments and a visible key. The existing source tables still identify each observation.
 
@@ -23,12 +23,12 @@ Deployment: none
 
 | Check | Result |
 | --- | --- |
-| Existing and added tests (`npm.cmd test`) | 152 passed, 0 failed |
-| Provider failures | Collector tests cover partial and total failures; local browser showed explicit unavailable cards |
+| Existing and added tests (`npm.cmd test`) | 153 passed, 0 failed |
+| Provider failures | Collector and homepage-state tests cover partial and total failures, saved quote restoration, invalid saved values, and recovery. A local production-mode browser test returned validated quotes, then HTTP 503; all five cards retained their values and timestamps with a stale label. |
 | Missing chart observations | New test confirms no segment crosses a gap; parser withholds a gapped provider chart |
 | Quote freshness | New test covers saved, old, closed-session and future-dated values |
 | Mobile navigation | Inspected at 400px; menu opened, links appeared, Escape dismissed it |
-| Responsive layout | Inspected desktop at 1142px and mobile at 400px; no visible horizontal clipping in the reviewed sections |
+| Responsive layout | Inspected desktop at 1142px and mobile at 400px; no visible horizontal clipping in the reviewed sections. Rechecked the desktop commodity rows after adding the stale label. |
 | Keyboard/deep links | Menu used native summary semantics; Escape and heading clearance verified |
 | Lint / typecheck / production build / `git diff --check` | Passed |
 

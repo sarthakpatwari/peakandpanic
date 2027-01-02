@@ -5,6 +5,8 @@
 }
 
 .m-quote-time { display: block; color: #48677c; font-size: 12px; line-height: 1.3; overflow-wrap: anywhere; }
+.m-benchmark-row { flex-wrap: wrap; gap: 4px 6px; }
+.m-benchmark-row > .m-quote-time { flex: 0 0 100%; }
 
 /* The session attribute comes from the existing exchange calendar. Only an
    open session creates these decorative layers; no hover or price trigger. */

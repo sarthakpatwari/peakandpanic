@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 const { parseQuote, collectQuotes, SYMBOLS } = await import('../src/lib/quotes.ts');
 const { quotePresentation } = await import('../src/lib/quote-presentation.ts');
 const { observedSegments } = await import('../src/lib/chart-segments.ts');
+const { mergeHeroQuoteSnapshot } = await import('../src/lib/home-quote-state.ts');
 
 function fixture(symbol, overrides = {}) {
   return { spark: { result: [{ symbol, response: [{
@@ -40,9 +41,44 @@ test('quote presentation marks saved, old, closed-session and future quotes as l
   const time = now / 1000 - 60;
   assert.equal(quotePresentation(time, now, 'open').current, true);
   assert.equal(quotePresentation(time, now, 'open', true).current, false);
+  assert.match(quotePresentation(time, now, 'open', true).label, /Stale/);
   assert.equal(quotePresentation(time, now, 'closed').current, false);
   assert.equal(quotePresentation(time - 600, now, 'open').current, false);
   assert.equal(quotePresentation(time + 180, now, 'open').current, false);
+});
+
+test('partial and total provider failures retain each last validated homepage quote with a stale label', () => {
+  const nasdaq = { price: 100, pct: 1, time: 1_700_000_000 };
+  const nifty50 = { price: 20_000, pct: -0.4, time: 1_700_000_030 };
+  const gold = { price: 2_000, pct: 0.2, time: 1_700_000_040 };
+  const empty = { quotes: {}, retained: {} };
+  const first = mergeHeroQuoteSnapshot(empty, { nasdaq, nifty50 }, {});
+  assert.equal(first.retained.nasdaq, undefined);
+
+  const partial = mergeHeroQuoteSnapshot(first, { nasdaq: null, nifty50: { ...nifty50, price: 20_100 }, gold }, {});
+  assert.deepEqual(partial.quotes.nasdaq, nasdaq);
+  assert.equal(partial.retained.nasdaq, true);
+  assert.equal(partial.retained.nifty50, undefined);
+  assert.deepEqual(partial.quotes.nifty50.price, 20_100);
+
+  const failed = mergeHeroQuoteSnapshot(partial, undefined, {});
+  assert.deepEqual(failed.quotes.nasdaq, nasdaq);
+  assert.deepEqual(failed.quotes.nifty50.price, 20_100);
+  assert.deepEqual(failed.quotes.gold, gold);
+  assert.equal(failed.retained.nasdaq, true);
+  assert.equal(failed.retained.nifty50, true);
+  assert.equal(failed.retained.gold, true);
+  assert.match(quotePresentation(failed.quotes.nasdaq.time, 1_700_000_060_000, 'open', failed.retained.nasdaq).label, /Stale/);
+
+  const recovered = mergeHeroQuoteSnapshot(failed, { nasdaq: { ...nasdaq, price: 101 } }, {});
+  assert.equal(recovered.quotes.nasdaq.price, 101);
+  assert.equal(recovered.retained.nasdaq, undefined);
+  assert.equal(recovered.retained.nifty50, true);
+
+  const restored = mergeHeroQuoteSnapshot(empty, undefined, { gold });
+  assert.deepEqual(restored.quotes.gold, gold);
+  assert.equal(restored.retained.gold, true);
+  assert.equal(mergeHeroQuoteSnapshot(empty, undefined, { gold: { ...gold, price: NaN } }).quotes.gold, undefined);
 });
 
 test('missing chart observations do not turn into an invented line segment', () => {
