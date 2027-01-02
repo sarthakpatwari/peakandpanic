@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "sectorId": "it-digital-economy",
   "status": "partially-live",
-  "generatedAt": "2026-12-07T09:10:11.201Z",
+  "generatedAt": "2027-01-01T12:42:54.862Z",
   "indicators": {
     "upiVolume": {
       "id": "upiVolume",
@@ -118,8 +118,8 @@
           "sourceUrl": "https://rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=63625"
         }
       ],
-      "availabilityStatus": "current",
-      "statusDisclosure": null,
+      "availabilityStatus": "last-known-good",
+      "statusDisclosure": "Official source refresh unavailable; retained the last validated observation.",
       "lastKnownGood": {
         "reportingPeriod": "FY2025-26",
         "verifiedAt": "2026-12-07T09:10:11.201Z",
@@ -144,8 +144,8 @@
       "displayChange": 0.57,
       "changeType": "month-on-month",
       "publicationDate": "2026-12-02",
-      "fetchedAt": "2026-12-07T09:10:11.201Z",
-      "verifiedAt": "2026-12-07T09:10:11.201Z",
+      "fetchedAt": "2027-01-01T12:42:54.862Z",
+      "verifiedAt": "2027-01-01T12:42:54.862Z",
       "revisionStatus": "official-release",
       "sourceName": "Telecom Regulatory Authority of India",
       "sourceUrl": "https://www.trai.gov.in/sites/default/files/2026-12/PR_No166of2026.pdf",
@@ -169,7 +169,7 @@
       "statusDisclosure": null,
       "lastKnownGood": {
         "reportingPeriod": "2026-10",
-        "verifiedAt": "2026-12-07T09:10:11.201Z",
+        "verifiedAt": "2027-01-01T12:42:54.862Z",
         "sourceUrl": "https://www.trai.gov.in/sites/default/files/2026-12/PR_No166of2026.pdf"
       }
     },
@@ -191,8 +191,8 @@
       "displayChange": 5.17,
       "changeType": "quarter-on-quarter",
       "publicationDate": "2026-12-01",
-      "fetchedAt": "2026-12-07T09:10:11.201Z",
-      "verifiedAt": "2026-12-07T09:10:11.201Z",
+      "fetchedAt": "2027-01-01T12:42:54.862Z",
+      "verifiedAt": "2027-01-01T12:42:54.862Z",
       "revisionStatus": "official-performance-indicator",
       "sourceName": "Telecom Regulatory Authority of India — Performance Indicators",
       "sourceUrl": "https://www.trai.gov.in/sites/default/files/2026-12/QPIR_01122026.pdf",
@@ -216,7 +216,7 @@
       "statusDisclosure": null,
       "lastKnownGood": {
         "reportingPeriod": "2026-Q3",
-        "verifiedAt": "2026-12-07T09:10:11.201Z",
+        "verifiedAt": "2027-01-01T12:42:54.862Z",
         "sourceUrl": "https://www.trai.gov.in/sites/default/files/2026-12/QPIR_01122026.pdf"
       }
     },
@@ -238,8 +238,8 @@
       "displayChange": 3.49,
       "changeType": "quarter-on-quarter",
       "publicationDate": "2026-12-01",
-      "fetchedAt": "2026-12-07T09:10:11.201Z",
-      "verifiedAt": "2026-12-07T09:10:11.201Z",
+      "fetchedAt": "2027-01-01T12:42:54.862Z",
+      "verifiedAt": "2027-01-01T12:42:54.862Z",
       "revisionStatus": "official-performance-indicator",
       "sourceName": "Telecom Regulatory Authority of India — Performance Indicators",
       "sourceUrl": "https://www.trai.gov.in/sites/default/files/2026-12/QPIR_01122026.pdf",
@@ -263,7 +263,7 @@
       "statusDisclosure": null,
       "lastKnownGood": {
         "reportingPeriod": "2026-Q3",
-        "verifiedAt": "2026-12-07T09:10:11.201Z",
+        "verifiedAt": "2027-01-01T12:42:54.862Z",
         "sourceUrl": "https://www.trai.gov.in/sites/default/files/2026-12/QPIR_01122026.pdf"
       }
     }
