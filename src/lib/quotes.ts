@@ -70,6 +70,14 @@ export function parseQuote(payload: unknown, symbol: string): Quote {
     series: quoteDate && chartDate === quoteDate && !hasInternalGap ? points.slice(first, last + 1).map((point) => point!.close as number) : [] };
 }
 
+export function parseChartQuote(payload: unknown, symbol: string): Quote {
+  const root = payload as { chart?: { result?: Array<Record<string, unknown>> } };
+  const result = Array.isArray(root?.chart?.result) ? root.chart.result[0] : null;
+  const meta = result?.meta as Record<string, unknown> | undefined;
+  if (!meta || meta.symbol !== symbol) throw new Error("Provider quote response is incomplete");
+  return parseQuote({ spark: { result: [{ symbol, response: [{ meta, indicators: result?.indicators, timestamp: result?.timestamp }] }] } }, symbol);
+}
+
 async function getQuote(symbol: string): Promise<Quote> {
   const commodity = symbol === SYMBOLS.gold || symbol === SYMBOLS.brent;
   const hosts = commodity ? ["query2.finance.yahoo.com", "query1.finance.yahoo.com"] : ["query1.finance.yahoo.com"];
@@ -83,6 +91,17 @@ async function getQuote(symbol: string): Promise<Quote> {
       if (!response.ok) throw new Error(commodity ? `Quote provider HTTP ${response.status}` : "Quote provider request failed");
       return parseQuote(await response.json(), symbol);
     } catch (error) { lastError = error; }
+    finally { clearTimeout(timer); }
+  }
+  if (commodity) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 4_000);
+    try {
+      const url = `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(symbol)}?range=1d&interval=5m`;
+      const response = await fetch(url, { headers: { "User-Agent": "Mozilla/5.0" }, signal: controller.signal, cache: "no-store" });
+      if (!response.ok) throw new Error(`Quote provider HTTP ${response.status}`);
+      return parseChartQuote(await response.json(), symbol);
+    } catch (error) { lastError ??= error; }
     finally { clearTimeout(timer); }
   }
   throw lastError;

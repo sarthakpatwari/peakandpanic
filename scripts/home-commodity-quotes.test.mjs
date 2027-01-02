@@ -1,7 +1,7 @@
 ﻿import test from 'node:test';
 import assert from 'node:assert/strict';
 
-const { parseQuote, collectQuotes, SYMBOLS } = await import('../src/lib/quotes.ts');
+const { parseQuote, parseChartQuote, collectQuotes, SYMBOLS } = await import('../src/lib/quotes.ts');
 const { quotePresentation } = await import('../src/lib/quote-presentation.ts');
 const { observedSegments } = await import('../src/lib/chart-segments.ts');
 const { mergeHeroQuoteSnapshot } = await import('../src/lib/home-quote-state.ts');
@@ -12,6 +12,11 @@ function fixture(symbol, overrides = {}) {
       currency: 'USD', exchangeTimezoneName: 'America/New_York', ...overrides },
     indicators: { quote: [{}] },
   }] }] } };
+}
+
+function chartFixture(symbol, overrides = {}) {
+  const response = fixture(symbol, { symbol, ...overrides }).spark.result[0].response[0];
+  return { chart: { result: [{ meta: response.meta, indicators: response.indicators }] } };
 }
 
 for (const symbol of [SYMBOLS.gold, SYMBOLS.brent]) {
@@ -156,4 +161,32 @@ test('commodity quote falls back to the second Yahoo host without changing other
   } finally {
     globalThis.fetch = originalFetch;
   }
+});
+
+test('commodity quote uses validated Yahoo chart data when both spark hosts fail', async () => {
+  const originalFetch = globalThis.fetch;
+  const paths = [];
+  globalThis.fetch = async url => {
+    const parsed = new URL(url);
+    paths.push(parsed.pathname);
+    const symbol = decodeURIComponent(parsed.pathname.split('/').at(-1));
+    return parsed.pathname.includes('/v8/finance/chart/')
+      ? { ok: true, json: async () => chartFixture(symbol) }
+      : { ok: false, status: 503 };
+  };
+  try {
+    const { data } = await collectQuotes();
+    assert.equal(data.gold?.price, 110);
+    assert.equal(data.brent?.previousClose, 100);
+    assert.ok(paths.some(path => path.includes('/v8/finance/chart/GC%3DF')));
+    assert.ok(paths.some(path => path.includes('/v8/finance/chart/BZ%3DF')));
+    assert.equal(data.nasdaq, null);
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
+});
+
+test('Yahoo chart fallback rejects wrong symbols and missing commodity baselines', () => {
+  assert.throws(() => parseChartQuote(chartFixture(SYMBOLS.gold), SYMBOLS.brent));
+  assert.throws(() => parseChartQuote(chartFixture(SYMBOLS.gold, { previousClose: undefined }), SYMBOLS.gold));
 });
